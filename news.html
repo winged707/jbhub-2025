@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Новости — Jailbreak Hub 2025</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="preloader">
+        <div class="preloader-icon">🔓</div>
+        <div class="preloader-text">JB Hub</div>
+    </div>
+
+       <header class="header">
+        <div class="container header-inner">
+            <a href="index.html" class="logo">🔓 JB <span>Hub</span></a>
+            <nav class="nav">
+                <a href="index.html">Главная</a>
+                <a href="models.html">Модели</a>
+                <a href="tutorials.html">Гайды</a>
+                <a href="tweaks.html">Твики</a>
+                <div class="nav-dropdown">
+                    <button class="nav-dropdown-btn">Ещё <span style="font-size:10px;margin-left:4px;">▼</span></button>
+                    <div class="nav-dropdown-content">
+                        <a href="about.html">📖 О проекте</a>
+                        <a href="news.html">📰 Новости</a>
+                        <a href="timeline.html">📜 История</a>
+                        <a href="stats.html">📊 Статистика</a>
+                        <a href="bypass.html">🛡️ Обход детекта</a>
+                        <a href="backup.html" class="active">💾 Бэкап</a>
+                    </div>
+                </div>
+                <a href="index.html#repos">Репо</a>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="container">
+            <div class="hero-badge">📰 Latest News</div>
+            <h1>Новости <span>Jailbreak</span></h1>
+            <p class="hero-subtitle">Последние обновления из мира jailbreak: инструменты, твики, подписи iOS</p>
+        </div>
+    </section>
+
+    <!-- ФИЛЬТРЫ НОВОСТЕЙ -->
+    <section class="section" style="padding-top:0;">
+        <div class="container">
+            <div class="news-filters" style="display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-bottom:40px;">
+                <button class="tweak-filter-btn active" data-filter="all">Все новости</button>
+                <button class="tweak-filter-btn" data-filter="updates">Обновления</button>
+                <button class="tweak-filter-btn" data-filter="releases">Релизы</button>
+                <button class="tweak-filter-btn" data-filter="signing">Подписи iOS</button>
+                <button class="tweak-filter-btn" data-filter="tweaks">Твики</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ЛЕНТА НОВОСТЕЙ -->
+    <section class="section" style="padding-top:0;">
+        <div class="container">
+            <div class="news-grid" style="display:grid;grid-template-columns:repeat(2,1fr);gap:30px;">
+
+                <!-- НОВОСТЬ 1 -->
+                <article class="glass-card news-card" data-category="releases">
+                    <div class="news-badge" style="display:inline-block;padding:6px 12px;border-radius:8px;background:rgba(52,199,89,0.15);color:#34c759;font-size:12px;font-weight:600;margin-bottom:16px;">🚀 Релиз</div>
+                    <h3 style="font-size:20px;margin-bottom:12px;">Dopamine 2.0 — Обновление для iOS 16.6.1</h3>
+                    <p style="color:var(--text-soft);line-height:1.6;margin-bottom:16px;">
+                        Вышло крупное обновление Dopamine с улучшенной стабильностью и поддержкой новых устройств...
+                    </p>
+                    <div class="news-meta" style="display:flex;justify-content:space-between;align-items:center;color:var(--text-muted);font-size:13px;">
+                        <span>📅 15 Января 2025</span>
+                        <button class="btn btn-outline btn-mini" data-news-id="1">Читать далее</button>
+                    </div>
+                </article>
+
+                <!-- НОВОСТЬ 2 -->
+                <article class="glass-card news-card" data-category="signing">
+                    <div class="news-badge" style="display:inline-block;padding:6px 12px;border-radius:8px;background:rgba(255,159,10,0.15);color:#ff9f0a;font-size:12px;font-weight:600;margin-bottom:16px;">⚠️ Подписи</div>
+                    <h3 style="font-size:20px;margin-bottom:12px;">Apple закрыла подпись iOS 17.3</h3>
+                    <p style="color:var(--text-soft);line-height:1.6;margin-bottom:16px;">
+                        Apple прекратила подписывать iOS 17.3. Откат с 17.4+ больше невозможен...
+                    </p>
+                    <div class="news-meta" style="display:flex;justify-content:space-between;align-items:center;color:var(--text-muted);font-size:13px;">
+                        <span>📅 12 Января 2025</span>
+                        <button class="btn btn-outline btn-mini" data-news-id="2">Читать далее</button>
+                    </div>
+                </article>
+
+                <!-- НОВОСТЬ 3 -->
+                <article class="glass-card news-card" data-category="updates">
+                    <div class="news-badge" style="display:inline-block;padding:6px 12px;border-radius:8px;background:rgba(10,132,255,0.15);color:#0a84ff;font-size:12px;font-weight:600;margin-bottom:16px;">🔄 Обновление</div>
+                    <h3 style="font-size:20px;margin-bottom:12px;">checkra1n 0.12.0 — Поддержка macOS Sonoma</h3>
+                    <p style="color:var(--text-soft);line-height:1.6;margin-bottom:16px;">
+                        Новая версия checkra1n добавляет поддержку macOS Sonoma и исправляет баги на Linux...
+                    </p>
+                    <div class="news-meta" style="display:flex;justify-content:space-between;align-items:center;color:var(--text-muted);font-size:13px;">
+                        <span>📅 10 Января 2025</span>
+                        <button class="btn btn-outline btn-mini" data-news-id="3">Читать далее</button>
+                    </div>
+                </article>
+
+                <!-- НОВОСТЬ 4 -->
+                <article class="glass-card news-card" data-category="tweaks">
+                    <div class="news-badge" style="display:inline-block;padding:6px 12px;border-radius:8px;background:rgba(191,90,242,0.15);color:#bf5af2;font-size:12px;font-weight:600;margin-bottom:16px;">🧩 Твики</div>
+                    <h3 style="font-size:20px;margin-bottom:12px;">SnowBoard 2.0 — Новый движок тем</h3>
+                    <p style="color:var(--text-soft);line-height:1.6;margin-bottom:16px;">
+                        Популярный менеджер тем получил крупное обновление с поддержкой iOS 17 и новыми эффектами...
+                    </p>
+                    <div class="news-meta" style="display:flex;justify-content:space-between;align-items:center;color:var(--text-muted);font-size:13px;">
+                        <span>📅 8 Января 2025</span>
+                        <button class="btn btn-outline btn-mini" data-news-id="4">Читать далее</button>
+                    </div>
+                </article>
+
+                <!-- НОВОСТЬ 5 -->
+                <article class="glass-card news-card" data-category="releases">
+                    <div class="news-badge" style="display:inline-block;padding:6px 12px;border-radius:8px;background:rgba(52,199,89,0.15);color:#34c759;font-size:12px;font-weight:600;margin-bottom:16px;">🚀 Релиз</div>
+                    <h3 style="font-size:20px;margin-bottom:12px;">palera1n 2.0 — Rootful режим вернулся</h3>
+                    <p style="color:var(--text-soft);line-height:1.6;margin-bottom:16px;">
+                        Команда palera1n анонсировала возврат rootful режима для устройств A11 и старше...
+                    </p>
+                    <div class="news-meta" style="display:flex;justify-content:space-between;align-items:center;color:var(--text-muted);font-size:13px;">
+                        <span>📅 5 Января 2025</span>
+                        <button class="btn btn-outline btn-mini" data-news-id="5">Читать далее</button>
+                    </div>
+                </article>
+
+                <!-- НОВОСТЬ 6 -->
+                <article class="glass-card news-card" data-category="signing">
+                    <div class="news-badge" style="display:inline-block;padding:6px 12px;border-radius:8px;background:rgba(255,159,10,0.15);color:#ff9f0a;font-size:12px;font-weight:600;margin-bottom:16px;">⚠️ Подписи</div>
+                    <h3 style="font-size:20px;margin-bottom:12px;">iOS 16.5.1 всё ещё подписывается!</h3>
+                    <p style="color:var(--text-soft);line-height:1.6;margin-bottom:16px;">
+                        Apple продолжает подписывать iOS 16.5.1 — это шанс для jailbreak на старых устройствах...
+                    </p>
+                    <div class="news-meta" style="display:flex;justify-content:space-between;align-items:center;color:var(--text-muted);font-size:13px;">
+                        <span>📅 3 Января 2025</span>
+                        <button class="btn btn-outline btn-mini" data-news-id="6">Читать далее</button>
+                    </div>
+                </article>
+
+            </div>
+
+            <!-- КНОПКА ЗАГРУЗИТЬ ЕЩЁ -->
+            <div style="text-align:center;margin-top:50px;">
+                <button class="btn btn-outline" id="loadMoreNews">Загрузить ещё</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- МОДАЛКА НОВОСТИ -->
+    <div class="modal-overlay" id="newsModal">
+        <div class="modal-content">
+            <button class="modal-close" id="newsModalClose">&times;</button>
+            <div id="newsModalBody"></div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="container">
+            <p>JB Hub 2025 — Только в образовательных целях</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        // База новостей
+        const newsData = {
+            1: {
+                title: "Dopamine 2.0 — Обновление для iOS 16.6.1",
+                badge: "🚀 Релиз",
+                badgeColor: "rgba(52,199,89,0.15)",
+                badgeText: "#34c759",
+                date: "15 Января 2025",
+                author: "Официальный блог Dopamine",
+                content: `
+                    <p>Команда Dopamine выпустила крупное обновление 2.0 с рядом важных улучшений:</p>
+                    <ul style="padding-left:20px;margin:16px 0;">
+                        <li>Улучшена стабильность на iPhone XR и XS</li>
+                        <li>Добавлена поддержка iOS 16.6.1</li>
+                        <li>Исправлены проблемы с некоторыми твиками</li>
+                        <li>Улучшена совместимость с TrollStore</li>
+                    </ul>
+                    <p>Обновление уже доступно в официальном репозитории. Рекомендуется всем пользователям Dopamine 1.x.</p>
+                    <p style="margin-top:20px;"><strong>Скачать:</strong> <a href="https://ellekit.space/dopamine/" target="_blank" style="color:var(--accent);">ellekit.space/dopamine</a></p>
+                `
+            },
+            2: {
+                title: "Apple закрыла подпись iOS 17.3",
+                badge: "⚠️ Подписи",
+                badgeColor: "rgba(255,159,10,0.15)",
+                badgeText: "#ff9f0a",
+                date: "12 Января 2025",
+                author: "Apple Inc.",
+                content: `
+                    <p>Apple прекратила подписывать iOS 17.3 примерно через 2 недели после выхода 17.4.</p>
+                    <p style="margin-top:16px;"><strong>Что это значит:</strong></p>
+                    <ul style="padding-left:20px;margin:16px 0;">
+                        <li>Откат с iOS 17.4+ на 17.3 больше невозможен</li>
+                        <li>iOS 17.3 была уязвима для некоторых эксплойтов</li>
+                        <li>Теперь доступна только 17.4 и новее</li>
+                    </ul>
+                    <p>Следите за страницей <a href="#" style="color:var(--accent);">подписей iOS</a> для актуальной информации.</p>
+                `
+            },
+            3: {
+                title: "checkra1n 0.12.0 — Поддержка macOS Sonoma",
+                badge: "🔄 Обновление",
+                badgeColor: "rgba(10,132,255,0.15)",
+                badgeText: "#0a84ff",
+                date: "10 Января 2025",
+                author: "checkra1n team",
+                content: `
+                    <p>Вышла новая версия checkra1n с важными улучшениями:</p>
+                    <ul style="padding-left:20px;margin:16px 0;">
+                        <li>Полная поддержка macOS Sonoma 14.x</li>
+                        <li>Исправлены проблемы с некоторыми устройствами A11</li>
+                        <li>Улучшена работа на Linux (Ubuntu 23.10+)</li>
+                        <li>Добавлен новый GUI для Windows (beta)</li>
+                    </ul>
+                    <p style="margin-top:20px;"><strong>Скачать:</strong> <a href="https://checkra.in/" target="_blank" style="color:var(--accent);">checkra.in</a></p>
+                `
+            },
+            4: {
+                title: "SnowBoard 2.0 — Новый движок тем",
+                badge: "🧩 Твики",
+                badgeColor: "rgba(191,90,242,0.15)",
+                badgeText: "#bf5af2",
+                date: "8 Января 2025",
+                author: "SparkDev",
+                content: `
+                    <p>Популярный менеджер тем SnowBoard получил крупное обновление:</p>
+                    <ul style="padding-left:20px;margin:16px 0;">
+                        <li>Новый движок рендеринга иконок</li>
+                        <li>Поддержка iOS 17</li>
+                        <li>Анимированные иконки (experimental)</li>
+                        <li>Интеграция с новым магазином тем</li>
+                    </ul>
+                    <p>Обновление доступно в репозитории SparkDev.</p>
+                `
+            },
+            5: {
+                title: "palera1n 2.0 — Rootful режим вернулся",
+                badge: "🚀 Релиз",
+                badgeColor: "rgba(52,199,89,0.15)",
+                badgeText: "#34c759",
+                date: "5 Января 2025",
+                author: "palera1n team",
+                content: `
+                    <p>Команда palera1n анонсировала возврат rootful режима:</p>
+                    <ul style="padding-left:20px;margin:16px 0;">
+                        <li>Доступно для устройств A8-A11</li>
+                        <li>Полный доступ к системному разделу</li>
+                        <li>Совместимость со старыми твиками</li>
+                        <li>Требует больше осторожности при использовании</li>
+                    </ul>
+                    <p style="margin-top:20px;"><strong>Важно:</strong> Rootless остаётся рекомендуемым для большинства пользователей.</p>
+                `
+            },
+            6: {
+                title: "iOS 16.5.1 всё ещё подписывается!",
+                badge: "⚠️ Подписи",
+                badgeColor: "rgba(255,159,10,0.15)",
+                badgeText: "#ff9f0a",
+                date: "3 Января 2025",
+                author: "ipsw.me",
+                content: `
+                    <p>Apple продолжает подписывать iOS 16.5.1 — это редкая возможность:</p>
+                    <ul style="padding-left:20px;margin:16px 0;">
+                        <li>Доступно для всех устройств с A12 и новее</li>
+                        <li>iOS 16.5.1 уязвима для некоторых эксплойтов</li>
+                        <li>Идеально для подготовки к будущему jailbreak</li>
+                    </ul>
+                    <p style="margin-top:20px;"><strong>Проверить:</strong> <a href="https://ipsw.me/" target="_blank" style="color:var(--accent);">ipsw.me</a></p>
+                `
+            }
+        };
+
+        // Фильтры
+        document.querySelectorAll('.news-filters .tweak-filter-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.news-filters .tweak-filter-btn').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                const filter = btn.dataset.filter;
+                document.querySelectorAll('.news-card').forEach(card => {
+                    card.style.display = filter === 'all' || card.dataset.category === filter ? '' : 'none';
+                });
+            });
+        });
+
+        // Модалка новостей
+        const newsModal = document.getElementById('newsModal');
+        const newsModalBody = document.getElementById('newsModalBody');
+        const newsModalClose = document.getElementById('newsModalClose');
+
+        document.querySelectorAll('[data-news-id]').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const id = btn.dataset.newsId;
+                const news = newsData[id];
+                if (!news) return;
+
+                newsModalBody.innerHTML = `
+                    <div style="margin-bottom:20px;">
+                        <span style="display:inline-block;padding:6px 12px;border-radius:8px;background:${news.badgeColor};color:${news.badgeText};font-size:12px;font-weight:600;margin-bottom:16px;">${news.badge}</span>
+                    </div>
+                    <h2 style="font-size:26px;margin-bottom:12px;">${news.title}</h2>
+                    <div style="display:flex;gap:20px;color:var(--text-muted);font-size:13px;margin-bottom:24px;">
+                        <span>📅 ${news.date}</span>
+                        <span>✍️ ${news.author}</span>
+                    </div>
+                    <div style="color:var(--text-soft);line-height:1.8;">${news.content}</div>
+                `;
+                newsModal.classList.add('active');
+                document.body.style.overflow = 'hidden';
+            });
+        });
+
+        newsModalClose?.addEventListener('click', () => {
+            newsModal.classList.remove('active');
+            document.body.style.overflow = '';
+        });
+
+        newsModal?.addEventListener('click', e => {
+            if (e.target === newsModal) {
+                newsModal.classList.remove('active');
+                document.body.style.overflow = '';
+            }
+        });
+
+        // Загрузить ещё (демо)
+        document.getElementById('loadMoreNews')?.addEventListener('click', () => {
+            alert('Это демо-версия. В полной версии здесь будут старые новости.');
+        });
+    </script>
+</body>
+</html>

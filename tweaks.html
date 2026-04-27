@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Твики — Jailbreak Hub 2025</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="preloader">
+        <div class="preloader-icon">🔓</div>
+        <div class="preloader-text">JB Hub</div>
+    </div>
+
+     <header class="header">
+        <div class="container header-inner">
+            <a href="index.html" class="logo">🔓 JB <span>Hub</span></a>
+            <nav class="nav">
+                <a href="index.html">Главная</a>
+                <a href="models.html">Модели</a>
+                <a href="tutorials.html">Гайды</a>
+                <a href="tweaks.html">Твики</a>
+                <div class="nav-dropdown">
+                    <button class="nav-dropdown-btn">Ещё <span style="font-size:10px;margin-left:4px;">▼</span></button>
+                    <div class="nav-dropdown-content">
+                        <a href="about.html">📖 О проекте</a>
+                        <a href="news.html">📰 Новости</a>
+                        <a href="timeline.html">📜 История</a>
+                        <a href="stats.html">📊 Статистика</a>
+                        <a href="bypass.html">🛡️ Обход детекта</a>
+                        <a href="backup.html" class="active">💾 Бэкап</a>
+                    </div>
+                </div>
+                <a href="index.html#repos">Репо</a>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="container">
+            <div class="hero-badge">🧩 Tweaks Database 2025</div>
+            <h1>База <span>Твиков</span></h1>
+            <p class="hero-subtitle">60 лучших твиков для кастомизации и расширения возможностей вашего iPhone</p>
+        </div>
+    </section>
+
+    <section class="section">
+        <div class="container">
+
+            <div class="tweaks-controls" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:20px;margin-bottom:30px;">
+                <div class="tweak-filter">
+                    <button class="tweak-filter-btn active" data-filter="all">Все (60)</button>
+                    <button class="tweak-filter-btn" data-filter="ui">Интерфейс (15)</button>
+                    <button class="tweak-filter-btn" data-filter="design">Дизайн (15)</button>
+                    <button class="tweak-filter-btn" data-filter="functional">Функциональность (15)</button>
+                    <button class="tweak-filter-btn" data-filter="extra">Плюшки (15)</button>
+                </div>
+                <div class="tweak-sort">
+                    <select class="custom-select" id="tweakSort" style="padding:10px 14px;border-radius:10px;background:var(--glass);border:1px solid var(--border);color:var(--text);font-size:13px;">
+                        <option value="name">По названию</option>
+                        <option value="rating">По рейтингу</option>
+                        <option value="popular">Популярные</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="search-container" style="margin-bottom:40px;">
+                <input type="text" class="search-input" id="tweakSearch" placeholder="Поиск по названию твика...">
+                <span class="search-icon">🔍</span>
+            </div>
+
+            <div class="grid-3" id="tweakGrid">
+
+                <!-- ===== ИНТЕРФЕЙС (15) ===== -->
+                <div class="glass-card tweak-card" data-category="ui" data-name="Choicy" data-rating="4.8" data-repo="https://apt.elucubratus.com/">
+                    <h3>Choicy</h3>
+                    <p>Контроль инъекции твиков в отдельных приложениях. Помогает скрыть jailbreak.</p>
+                    <div class="tweak-meta" style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap;">
+                        <span class="badge badge-blue">Интерфейс</span>
+                        <span class="badge badge-green">Бесплатно</span>
+                    </div>
+                </div>
+
+                <div class="glass-card tweak-card" data-category="ui" data-name="Shuffle" data-rating="4.6" data-repo="https://repo.chariz.com/">
+                    <h3>Shuffle</h3>
+                    <p>Организация настроек твиков по категориям в одном удобном месте.</p>
+                    <div class="tweak-meta" style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap;">
+                        <span class="badge badge-blue">Интерфейс</span>
+                        <span class="badge badge-green">Бесплатно</span>
+                    </div>
+                </div>
+
+                <div class="glass-card tweak-card" data-category="ui" data-name="Prysm" data-rating="4.7" data-repo="https://havoc.app/">
+                    <h3>Prysm</h3>
+                    <p>Полностью кастомный центр управления в стиле iOS 15+.</p>
+                    <div class="tweak-meta" style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap;">
+                        <span class="badge badge-blue">Интерфейс</span>
+                        <span class="badge badge-orange">$2.99</span>
+                    </div>
+                </div>
+
+                <div class="glass-card tweak-card" data-category="ui" data-name="NiceBarX" data-rating="4.5" data-repo="https://repo.niceios.com/">
+                    <h3>NiceBarX</h3>
+                    <p>Настройка статус-бара: иконки, текст, расположение.</p>
+                    <div class="tweak-meta" style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap;">
+                        <span class="badge badge-blue">Интерфейс</span>
+                        <span class="badge badge-orange">$1.99</span>
+                    </div>
+                </div>
+
+                <div class="glass-card tweak-card" data-category="ui" data-name="DockX" data-rating="4.4" data-repo="https://repo.packix.com/">
+                    <h3>DockX</h3>
+                    <p>Расширенный Dock с дополнительными кнопками и функциями.</p>
+                    <div class="tweak-meta" style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap;">
+                        <span class="badge badge-blue">Интерфейс</span>
+                        <span class="badge badge-orange">$1.99</span>
+                    </div>
+                </div>
+
+                <div class="glass-card tweak-card" data-category="ui" data-name="PowerSelector" data-rating="4.8" data-repo="https://repo.ichitaso.com/">
+                    <h3>PowerSelector</h3>
+                    <p>Расширенное меню питания: respring, safe mode, ldrestart.</p>
+                    <div class="tweak-meta" style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap;">
+                        <span class="badge badge-blue">Интерфейс</span>
+                        <span class="badge badge-green">Бесплатно</span>
+                    </div>
+                </div>
+
+                <div class="glass-card tweak-card" data-category="ui" data-name="CallBar XS" data-rating="4.6" data-repo="https://repo.niceios.com/">
+                    <h3>CallBar XS</h3>
+                    <p>Входящие звонки в виде панели сверху вместо полноэкранного окна.</p>
+                    <div class="tweak-meta" style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap;">
+                        <span class="badge badge-blue">Интерфейс</span>
+                        <span class="badge badge-orange">$3.99</span>
+                    </div>
+                </div>
+
+                <div class="glass-card tweak-card" data-category="ui" data-name="GestureX" data-rating="4.3" data-repo="https://repo.chariz.com/">
+                    <h3>GestureX</h3>
+                    <p>Дополнительные жесты навигации для старых моделей.</p>
+                    <div class="tweak-meta" style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap;">
+                        <span class="badge badge-blue">Интерфейс</span>
+                        <span class="badge badge-orange">$1.99</span>
+                    </div>
+                </div>
+
+                <div class="glass-card tweak-card" data-category="ui" data-name="HapticKeys" data-rating="4.7" data-repo="https://repo.twickd.com/">
+                    <h3>HapticKeys</h3>
+                    <p>Тактильная обратная связь при наборе текста на клавиатуре.</p>
+                    <div class="tweak-meta" style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap;">
+                        <span class="badge badge-blue">Интерфейс</span>
+                        <span class="badge badge-orange">$0.99</span>
+                    </div>
+                </div>
+
+                <div class="glass-card tweak-card" data-category="ui" data-name="Snapper 2" data-rating="4.8" data-repo="https://repo.twickd.com/">
+                    <h3>Snapper 2</h3>
+                    <p>Выделение области экрана и прикрепление скриншота поверх других приложений.</p>
+                    <div class="tweak-meta" style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap;">
+                        <span class="badge badge-blue">Интерфейс</span>
+                        <span class="badge badge-orange">$2.99</span>
+                    </div>
+                </div>
+
+                <div class="glass-card tweak-card" data-category="ui" data-name="AutoUnlockX" data-rating="4.9" data-repo="https://repo.twickd.com/">
+                    <h3>AutoUnlockX</h3>
+                    <p>Автоматическая разблокировка при поднятии устройства.</p>
+                    <div class="tweak-meta" style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap;">
+                        <span class="badge badge-blue">Интерфейс</span>
+                        <span class="badge badge-green">Бесплатно</span>
+                    </div>
+                </div>
+
+                <div class="glass-card tweak-card" data-category="ui" data-name="Notchification" data-rating="4.5" data-repo="https://repo.chariz.com/">
+                    <h3>Notchification</h3>
+                    <p>Красивые анимации уведомлений в стиле Dynamic Island.</p>
+                    <div class="tweak-meta" style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap;">
+                        <span class="badge badge-blue">Интерфейс</span>
+                        <span class="badge badge-orange">$1.99</span>
+                    </div>
+                </div>
+
+                <div class="glass-card tweak-card" data-category="ui" data-name="Activator" data-rating="4.7" data-repo="https://rpetri.ch/repo/">
+                    <h3>Activator</h3>
+                    <p>Горячие действия: настройка жестов, кнопок, событий.</p>
+                    <div class="tweak-meta" style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap;">
+                        <span class="badge badge-blue">Интерфейс</span>
+                        <span class="badge badge-green">Бесплатно</span>
+                    </div>
+                </div>
+
+                <div class="glass-card tweak-card" data-category="ui" data-name="ShortLook" data-rating="4.8" data-repo="https://repo.dynastic.co/">
+                    <h3>ShortLook</h3>
+                    <p>Элегантные уведомления на экране блокировки.</p>
+                    <div class="tweak-meta" style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap;">
+                        <span class="badge badge-blue">Интерфейс</span>
+                        <span class="badge badge-orange">$4.99</span>
+                    </div>
+                </div>
+
+                <div class="glass-card tweak-card" data-category="ui" data-name="MessageColors" data-rating="4.4" data-repo="https://repo.chariz.com/">
+                    <h3>MessageColors</h3>
+                    <p>Кастомизация цветов сообщений в iMessage.</p>
+                    <div class="tweak-meta" style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap;">
+                        <span class="badge badge-blue">Интерфейс</span>
+                        <span class="badge badge-orange">$1.99</span>
+                    </div>
+                </div>
+
+                <!-- ===== ДИЗАЙН (15) ===== -->
+                <div class="glass-card tweak-card" data-category="design" data-name="SnowBoard" data-rating="4.9" data-repo="https://repo.sparkdev.me/">
+                    <h3>SnowBoard</h3>
+                    <p>Менеджер тем: замена иконок, бейджей, дока и обоев.</p>
+                    <div class="tweak-meta" style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap;">
+                        <span class="badge badge-purple">Дизайн</span>
+                        <span class="badge badge-green">Бесплатно</span>
+                    </div>
+                </div>
+
+                <div class="glass-card tweak-card" data-category="design" data-name="Velvet" data-rating="4.6" data-repo="https://repo.dynastic.co/">
+                    <h3>Velvet</h3>
+                    <p>Настройка цвета и стиля уведомлений.</p>
+                    <div class="tweak-meta" style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap;">
+                        <span class="badge badge-purple">Дизайн</span>
+                        <span class="badge badge-orange">$2.99</span>
+                    </div>
+                </div>
+
+                <div class="glass-card tweak-card" data-category="design" data-name="Atria" data-rating="4.5" data-repo="https://repo.packix.com/">
+                    <h3>Atria</h3>
+                    <p>Гибкая настройка расположения иконок на домашнем экране.</p>
+                    <div class="tweak-meta" style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap;">
+                        <span class="badge badge-purple">Дизайн</span>
+                        <span class="badge badge-orange">$3.99</span>
+                    </div>
+                </div>
+
+                <div class="glass-card tweak-card" data-category="design" data-name="ColorBadges" data-rating="4.8" data-repo="https://repo.gmoran.me/">
+                    <h3>ColorBadges</h3>
+                    <p>Цветные бейджи уведомлений в цвет приложения.</p>
+                    <div class="tweak-meta" style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap;">
+                        <span class="badge badge-purple">Дизайн</span>
+                        <span class="badge badge-green">Бесплатно</span>
+                    </div>
+                </div>
+
+                <div class="glass-card tweak-card" data-category="design" data-name="Zenith" data-rating="4.7" data-repo="https://repo.sparkdev.me/">
+                    <h3>Zenith</h3>
+                    <p>Многооконность: открывай приложения в окнах.</p>
+                    <div class="tweak-meta" style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap;">
+                        <span class="badge badge-purple">Дизайн</span>
+                        <span class="badge badge-orange">$4.99</span>
+                    </div>
+                </div>
+
+                <div class="glass-card tweak-card" data-category="design" data-name="Viola" data-rating="4.6" data-repo="https://repo.twickd.com/">
+                    <h3>Viola</h3>
+                    <p>Популярная тема иконок в минималистичном стиле.</p>
+                    <div class="tweak-meta" style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap;">
+                        <span class="badge badge-purple">Дизайн</span>
+                        <span class="badge badge-orange">$3.99</span>
+                    </div>
+                </div>
+
+                <div class="glass-card tweak-card" data-category="design" data-name="Lotus" data-rating="4.5" data-repo="https://repo.chariz.com/">
+                    <h3>Lotus</h3>
+                    <p>Минималистичная тема с мягкими цветами.</p>
+                    <div class="tweak-meta" style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap;">
+                        <span class="badge badge-purple">Дизайн</span>
+                        <span class="badge badge-orange">$2.99</span>
+                    </div>
+                </div>
+
+                <div class="glass-card tweak-card" data-category="design" data-name="Felicity" data-rating="4.4" data-repo="https://repo.packix.com/">
+                    <h3>Felicity</h3>
+                    <p>Пастельная тема с закруглёнными иконками.</p>
+                    <div class="tweak-meta" style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap;">
+                        <span class="badge badge-purple">Дизайн</span>
+                        <span class="badge badge-orange">$3.99</span>
+                    </div>
+                </div>
+
+                <div class="glass-card tweak-card" data-category="design" data-name="Laetus" data-rating="4.3" data-repo="https://repo.sparkdev.me/">
+                    <h3>Laetus</h3>
+                    <p>Темы клавиатуры: цвета, шрифты, расположение.</p>
+                    <div class="tweak-meta" style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap;">
+                        <span class="badge badge-purple">Дизайн</span>
+                        <span class="badge badge-orange">$1.99</span>
+                    </div>
+                </div>
+
+                <div class="glass-card tweak-card" data-category="design" data-name="Juice" data-rating="4.5" data-repo="https://repo.chariz.com/">
+                    <h3>Juice</h3>
+                    <p>Кастомизация индикатора батареи.</p>
+                    <div class="tweak-meta" style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap;">
+                        <span class="badge badge-purple">Дизайн</span>
+                        <span class="badge badge-orange">$1.99</span>
+                    </div>
+                </div>
+
+                <div class="glass-card tweak-card" data-category="design" data-name="Dockify" data-rating="4.4" data-repo="https://repo.packix.com/">
+                    <h3>Dockify</h3>
+                    <p>Полная настройка Dock: прозрачность, цвет, форма.</p>
+                    <div class="tweak-meta" style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap;">
+                        <span class="badge badge-purple">Дизайн</span>
+                        <span class="badge badge-green">Бесплатно</span>
+                    </div>
+                </div>
+
+                <div class="glass-card tweak-card" data-category="design" data-name="RoundedDock" data-rating="4.3" data-repo="https://repo.chariz.com/">
+                    <h3>RoundedDock</h3>
+                    <p>Закруглённый Dock в стиле macOS.</p>
+                    <div class="tweak-meta" style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap;">
+                        <span class="badge badge-purple">Дизайн</span>
+                        <span class="badge badge-green">Бесплатно</span>
+                    </div>
+                </div>
+
+                <div class="glass-card tweak-card" data-category="design" data-name="Cylinder Reborn" data-rating="4.7" data-repo="https://repo.sparkdev.me/">
+                    <h3>Cylinder Reborn</h3>
+                    <p>Красивые 3D анимации при листании рабочего стола.</p>
+                    <div class="tweak-meta" style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap;">
+                        <span class="badge badge-purple">Дизайн</span>
+                        <span class="badge badge-green">Бесплатно</span>
+                    </div>
+                </div>
+
+                <div class="glass-card tweak-card" data-category="design" data-name="DarkMessages" data-rating="4.6" data-repo="https://repo.twickd.com/">
+                    <h3>DarkMessages</h3>
+                    <p>Тёмный режим для приложения Сообщения.</p>
+                    <div class="tweak-meta" style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap;">
+                        <span class="badge badge-purple">Дизайн</span>
+                        <span class="badge badge-green">Бесплатно</span>
+                    </div>
+                </div>
+
+                <div class="glass-card tweak-card" data-category="design" data-name="IconShadow" data-rating="4.4" data-repo="https://repo.chariz.com/">
+                    <h3>IconShadow</h3>
+                    <p>Мягкая тень под иконками для эффекта глубины.</p>
+                    <div class="tweak-meta" style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap;">
+                        <span class="badge badge-purple">Дизайн</span>
+                        <span class="badge badge-green">Бесплатно</span>
+                    </div>
+                </div>
+
+                <!-- ===== ФУНКЦИОНАЛЬНОСТЬ (15) ===== -->
+                <div class="glass-card tweak-card" data-category="functional" data-name="Filza" data-rating="4.9" data-repo="https://tigisoftware.com/">
+                    <h3>Filza</h3>
+                    <p>Полноценный файловый менеджер: просмотр, редактирование, перемещение файлов.</p>
+                    <div class="tweak-meta" style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap;">
+                        <span class="badge badge-green">Функциональность</span>
+                        <span class="badge badge-orange">$19.99</span>
+                    </div>
+                </div>
+
+                <div class="glass-card tweak-card" data-category="functional" data-name="iCleaner Pro" data-rating="4.8" data-repo="https://ibatonsoft.com/">
+                    <h3>iCleaner Pro</h3>
+                    <p>Очистка системы от мусора, кэша, неиспользуемых файлов.</p>
+                    <div class="tweak-meta" style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap;">
+                        <span class="badge badge-green">Функциональность</span>
+                        <span class="badge badge-orange">$9.99</span>
+                    </div>
+                </div>
+
+                <div class="glass-card tweak-card" data-category="functional" data-name="NewTerm 3" data-rating="4.7" data-repo="https://henriques.me/">
+                    <h3>NewTerm 3</h3>
+                    <p>Полноценный терминал для выполнения команд и скриптов.</p>
+                    <div class="tweak-meta" style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap;">
+                        <span class="badge badge-green">Функциональность</span>
+                        <span class="badge badge-orange">$3.99</span>
+                    </div>
+                </div>
+
+                <div class="glass-card tweak-card" data-category="functional" data-name="Crane" data-rating="4.6" data-repo="https://repo.twickd.com/">
+                    <h3>Crane</h3>
+                    <p>Клонирование приложений: несколько аккаунтов в одном приложении.</p>
+                    <div class="tweak-meta" style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap;">
+                        <span class="badge badge-green">Функциональность</span>
+                        <span class="badge badge-orange">$4.99</span>
+                    </div>
+                </div>
+
+                <div class="glass-card tweak-card" data-category="functional" data-name="Safari Plus" data-rating="4.7" data-repo="https://repo.opa334.io/">
+                    <h3>Safari Plus</h3>
+                    <p>Расширенные возможности Safari: загрузки, жесты, настройки.</p>
+                    <div class="tweak-meta" style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap;">
+                        <span class="badge badge-green">Функциональность</span>
+                        <span class="badge badge-green">Бесплатно</span>
+                    </div>
+                </div>
+
+                <div class="glass-card tweak-card" data-category="functional" data-name="CopyLog" data-rating="4.5" data-repo="https://repo.packix.com/">
+                    <h3>CopyLog</h3>
+                    <p>Буфер обмена: история всех скопированных текстов.</p>
+                    <div class="tweak-meta" style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap;">
+                        <span class="badge badge-green">Функциональность</span>
+                        <span class="badge badge-orange">$2.99</span>
+                    </div>
+                </div>
+
+                <div class="glass-card tweak-card" data-category="functional" data-name="MilkyWay" data-rating="4.4" data-repo="https://repo.chariz.com/">
+                    <h3>MilkyWay</h3>
+                    <p>Многозадачность: несколько приложений на экране одновременно.</p>
+                    <div class="tweak-meta" style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap;">
+                        <span class="badge badge-green">Функциональность</span>
+                        <span class="badge badge-orange">$3.99</span>
+                    </div>
+                </div>
+
+                <div class="glass-card tweak-card" data-category="functional" data-name="CocoaTop" data-rating="4.6" data-repo="http://cydia.domo.info/">
+                    <h3>CocoaTop</h3>
+                    <p>Монитор процессов: CPU, RAM, сеть в реальном времени.</p>
+                    <div class="tweak-meta" style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap;">
+                        <span class="badge badge-green">Функциональность</span>
+                        <span class="badge badge-green">Бесплатно</span>
+                    </div>
+                </div>
+
+                <div class="glass-card tweak-card" data-category="functional" data-name="AppSync" data-rating="4.7" data-repo="https://cydia.akemi.ai/">
+                    <h3>AppSync</h3>
+                    <p>Установка IPA файлов без подписи.</p>
+                    <div class="tweak-meta" style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap;">
+                        <span class="badge badge-green">Функциональность</span>
+                        <span class="badge badge-green">Бесплатно</span>
+                    </div>
+                </div>
+
+                <div class="glass-card tweak-card" data-category="functional" data-name="Shadow" data-rating="4.8" data-repo="https://shadow-the-game.github.io/">
+                    <h3>Shadow</h3>
+                    <p>Скрытие jailbreak от банковских приложений и игр.</p>
+                    <div class="tweak-meta" style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap;">
+                        <span class="badge badge-green">Функциональность</span>
+                        <span class="badge badge-green">Бесплатно</span>
+                    </div>
+                </div>
+
+                <div class="glass-card tweak-card" data-category="functional" data-name="LocationFaker" data-rating="4.5" data-repo="https://repo.packix.com/">
+                    <h3>LocationFaker</h3>
+                    <p>Смена геолокации GPS для любых приложений.</p>
+                    <div class="tweak-meta" style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap;">
+                        <span class="badge badge-green">Функциональность</span>
+                        <span class="badge badge-orange">$4.99</span>
+                    </div>
+                </div>
+
+                <div class="glass-card tweak-card" data-category="functional" data-name="BetterSQLite" data-rating="4.3" data-repo="https://repo.chariz.com/">
+                    <h3>BetterSQLite</h3>
+                    <p>Работа с базами данных SQLite на устройстве.</p>
+                    <div class="tweak-meta" style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap;">
+                        <span class="badge badge-green">Функциональность</span>
+                        <span class="badge badge-green">Бесплатно</span>
+                    </div>
+                </div>
+
+                <div class="glass-card tweak-card" data-category="functional" data-name="AppFirewall" data-rating="4.4" data-repo="https://repo.twickd.com/">
+                    <h3>AppFirewall</h3>
+                    <p>Блокировка сетевых соединений для отдельных приложений.</p>
+                    <div class="tweak-meta" style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap;">
+                        <span class="badge badge-green">Функциональность</span>
+                        <span class="badge badge-orange">$2.99</span>
+                    </div>
+                </div>
+
+                <div class="glass-card tweak-card" data-category="functional" data-name="ReProvision" data-rating="4.7" data-repo="https://repo.incendo.ws/">
+                    <h3>ReProvision</h3>
+                    <p>Авто-подпись IPA файлов прямо на устройстве.</p>
+                    <div class="tweak-meta" style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap;">
+                        <span class="badge badge-green">Функциональность</span>
+                        <span class="badge badge-green">Бесплатно</span>
+                    </div>
+                </div>
+
+                <div class="glass-card tweak-card" data-category="functional" data-name="Terminal SSH" data-rating="4.6" data-repo="https://apt.bingner.com/">
+                    <h3>Terminal SSH</h3>
+                    <p>Легковесный терминал с поддержкой SSH.</p>
+                    <div class="tweak-meta" style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap;">
+                        <span class="badge badge-green">Функциональность</span>
+                        <span class="badge badge-green">Бесплатно</span>
+                    </div>
+                </div>
+
+                <!-- ===== ПЛЮШКИ (15) ===== -->
+                <div class="glass-card tweak-card" data-category="extra" data-name="BioProtect XS" data-rating="4.8" data-repo="https://repo.twickd.com/">
+                    <h3>BioProtect XS</h3>
+                    <p>Блокировка приложений и настроек через Face ID / Touch ID.</p>
+                    <div class="tweak-meta" style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap;">
+                        <span class="badge badge-orange">Плюшки</span>
+                        <span class="badge badge-orange">$3.99</span>
+                    </div>
+                </div>
+
+                <div class="glass-card tweak-card" data-category="extra" data-name="HiddenAlbum" data-rating="4.5" data-repo="https://repo.chariz.com/">
+                    <h3>HiddenAlbum</h3>
+                    <p>Скрытые фото и альбомы, невидимые для других.</p>
+                    <div class="tweak-meta" style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap;">
+                        <span class="badge badge-orange">Плюшки</span>
+                        <span class="badge badge-orange">$1.99</span>
+                    </div>
+                </div>
+
+                <div class="glass-card tweak-card" data-category="extra" data-name="FlashyHUD" data-rating="4.6" data-repo="https://repo.twickd.com/">
+                    <h3>FlashyHUD</h3>
+                    <p>Новый HUD громкости с анимацией.</p>
+                    <div class="tweak-meta" style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap;">
+                        <span class="badge badge-orange">Плюшки</span>
+                        <span class="badge badge-green">Бесплатно</span>
+                    </div>
+                </div>
+
+                <div class="glass-card tweak-card" data-category="extra" data-name="EmojiPort" data-rating="4.7" data-repo="https://repo.twickd.com/">
+                    <h3>EmojiPort</h3>
+                    <p>Новые эмодзи от Apple без обновления iOS.</p>
+                    <div class="tweak-meta" style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap;">
+                        <span class="badge badge-orange">Плюшки</span>
+                        <span class="badge badge-orange">$4.99</span>
+                    </div>
+                </div>
+
+                <div class="glass-card tweak-card" data-category="extra" data-name="iGameGod" data-rating="4.5" data-repo="http://repogamegod.com/">
+                    <h3>iGameGod</h3>
+                    <p>Модификации для мобильных игр: читы, трейнеры.</p>
+                    <div class="tweak-meta" style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap;">
+                        <span class="badge badge-orange">Плюшки</span>
+                        <span class="badge badge-orange">Подписка</span>
+                    </div>
+                </div>
+
+                <div class="glass-card tweak-card" data-category="extra" data-name="ScreenRecorder+" data-rating="4.4" data-repo="https://repo.packix.com/">
+                    <h3>ScreenRecorder+</h3>
+                    <p>Расширенная запись экрана с звуком микрофона.</p>
+                    <div class="tweak-meta" style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap;">
+                        <span class="badge badge-orange">Плюшки</span>
+                        <span class="badge badge-orange">$2.99</span>
+                    </div>
+                </div>
+
+                <div class="glass-card tweak-card" data-category="extra" data-name="BatteryPercentX" data-rating="4.6" data-repo="https://repo.sparkdev.me/">
+                    <h3>BatteryPercentX</h3>
+                    <p>Процент батареи прямо в иконке батареи.</p>
+                    <div class="tweak-meta" style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap;">
+                        <span class="badge badge-orange">Плюшки</span>
+                        <span class="badge badge-green">Бесплатно</span>
+                    </div>
+                </div>
+
+                <div class="glass-card tweak-card" data-category="extra" data-name="RespringLogo" data-rating="4.3" data-repo="https://repo.chariz.com/">
+                    <h3>RespringLogo</h3>
+                    <p>Кастомная иконка при перезагрузке SpringBoard.</p>
+                    <div class="tweak-meta" style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap;">
+                        <span class="badge badge-orange">Плюшки</span>
+                        <span class="badge badge-green">Бесплатно</span>
+                    </div>
+                </div>
+
+                <div class="glass-card tweak-card" data-category="extra" data-name="AudioRecorder" data-rating="4.5" data-repo="https://repo.twickd.com/">
+                    <h3>AudioRecorder</h3>
+                    <p>Запись входящих и исходящих звонков.</p>
+                    <div class="tweak-meta" style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap;">
+                        <span class="badge badge-orange">Плюшки</span>
+                        <span class="badge badge-orange">$9.99</span>
+                    </div>
+                </div>
+
+                <div class="glass-card tweak-card" data-category="extra" data-name="CallBlocker" data-rating="4.4" data-repo="https://repo.twickd.com/">
+                    <h3>CallBlocker</h3>
+                    <p>Блокировка нежелательных номеров и спама.</p>
+                    <div class="tweak-meta" style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap;">
+                        <span class="badge badge-orange">Плюшки</span>
+                        <span class="badge badge-orange">$2.99</span>
+                    </div>
+                </div>
+
+                <div class="glass-card tweak-card" data-category="extra" data-name="VideoWallpaper" data-rating="4.6" data-repo="https://repo.packix.com/">
+                    <h3>VideoWallpaper</h3>
+                    <p>Живые обои из видео на экране блокировки.</p>
+                    <div class="tweak-meta" style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap;">
+                        <span class="badge badge-orange">Плюшки</span>
+                        <span class="badge badge-orange">$3.99</span>
+                    </div>
+                </div>
+
+                <div class="glass-card tweak-card" data-category="extra" data-name="TrueCuts" data-rating="4.5" data-repo="https://repo.chariz.com/">
+                    <h3>TrueCuts</h3>
+                    <p>Отключение лимитов и ограничений iOS.</p>
+                    <div class="tweak-meta" style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap;">
+                        <span class="badge badge-orange">Плюшки</span>
+                        <span class="badge badge-green">Бесплатно</span>
+                    </div>
+                </div>
+
+                <div class="glass-card tweak-card" data-category="extra" data-name="Lynx" data-rating="4.7" data-repo="https://repo.twickd.com/">
+                    <h3>Lynx</h3>
+                    <p>Множество мелких настроек: убирает мелочи которые бесят.</p>
+                    <div class="tweak-meta" style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap;">
+                        <span class="badge badge-orange">Плюшки</span>
+                        <span class="badge badge-orange">$2.99</span>
+                    </div>
+                </div>
+
+                <div class="glass-card tweak-card" data-category="extra" data-name="Dodo" data-rating="4.4" data-repo="https://repo.packix.com/">
+                    <h3>Dodo</h3>
+                    <p>Красивый экран блокировки с виджетами.</p>
+                    <div class="tweak-meta" style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap;">
+                        <span class="badge badge-orange">Плюшки</span>
+                        <span class="badge badge-orange">$4.99</span>
+                    </div>
+                </div>
+
+                <div class="glass-card tweak-card" data-category="extra" data-name="Orion" data-rating="4.6" data-repo="https://repo.twickd.com/">
+                    <h3>Orion</h3>
+                    <p>Улучшение UI каждого твика в настройках.</p>
+                    <div class="tweak-meta" style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap;">
+                        <span class="badge badge-orange">Плюшки</span>
+                        <span class="badge badge-green">Бесплатно</span>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- МОДАЛКА ТВИКА -->
+    <div class="modal-overlay" id="tweakModal">
+        <div class="modal-content">
+            <button class="modal-close" id="tweakModalClose">&times;</button>
+            <div id="tweakModalBody"></div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="container">
+            <p>JB Hub 2025 — Только в образовательных целях</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
