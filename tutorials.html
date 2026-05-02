@@ -2,233 +2,239 @@
 <html lang="ru">
 <head>
   <meta charset="UTF-8">
-  <title>Гайды — JB Hub</title>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Гайды — Jailbreak Hub 2026</title>
+  <meta name="description" content="Пошаговые гайды по установке jailbreak для iPhone от 2G до 11. Выберите модель, получите инструмент, инструкцию, прогресс и экспорт в PDF.">
+  <meta property="og:title" content="Гайды — Jailbreak Hub 2026">
+  <meta property="og:description" content="Интерактивные инструкции по jailbreak с прогресс-трекером, советами и PDF-экспортом.">
+  <meta property="og:type" content="website">
+  <meta name="theme-color" content="#0b0b12">
   <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔓</text></svg>">
 </head>
 <body>
-
-<div class="preloader">
-  <div class="preloader-icon">🔓</div>
-  <div class="preloader-text">JB Hub</div>
-</div>
-
-        <header class="header">
-        <div class="container header-inner">
-            <a href="index.html" class="logo">🔓 JB <span>Hub</span></a>
-            <nav class="nav">
-                <a href="index.html">Главная</a>
-                <a href="models.html">Модели</a>
-                <a href="tutorials.html">Гайды</a>
-                <a href="tweaks.html">Твики</a>
-                <div class="nav-dropdown">
-                    <button class="nav-dropdown-btn">Ещё <span style="font-size:10px;margin-left:4px;">▼</span></button>
-                    <div class="nav-dropdown-content">
-                        <a href="about.html">📖 О проекте</a>
-                        <a href="news.html">📰 Новости</a>
-                        <a href="timeline.html">📜 История</a>
-                        <a href="stats.html">📊 Статистика</a>
-                        <a href="bypass.html">🛡️ Обход детекта</a>
-                        <a href="backup.html" class="active">💾 Бэкап</a>
-                    </div>
-                </div>
-                <a href="index.html#repos">Репо</a>
-            </nav>
+  <!-- Preloader & Scroll Progress -->
+  <div class="preloader">
+    <div class="preloader-icon">🔓</div>
+    <div class="preloader-text">JB HUB</div>
+  </div>
+  <div class="scroll-progress"></div>
+  <!-- HEADER -->
+  <header class="header">
+    <div class="container header-inner">
+      <a href="index.html" class="logo">🔓 JB Hub</a>
+      <nav class="nav">
+        <a href="index.html">Главная</a>
+        <a href="models.html">Модели</a>
+        <a href="tutorials.html">Гайды</a>
+        <a href="tweaks.html">Твики</a>
+        <div class="nav-dropdown">
+          <button class="nav-dropdown-btn">Ещё ▾</button>
+          <div class="nav-dropdown-content">
+            <a href="about.html">📖 О проекте</a>
+            <a href="news.html">📰 Новости</a>
+            <a href="timeline.html">📜 История JB</a>
+            <a href="stats.html">📊 Статистика</a>
+            <a href="downgrade.html">🔄 Откат</a>
+            <a href="bypass.html">🛡️ Обход детекта</a>
+            <a href="backup.html">💾 Бэкап</a>
+            <a href="simulator.html">🎮 Симулятор</a>
+            <a href="changelog.html" class="active">📋 Changelog</a>
+          </div>
         </div>
-    </header>
+      </nav>
+      <div class="header-actions">
+        <div class="search-container"><span class="search-icon">🔍</span><input type="text" class="search-input" placeholder="Поиск..."></div>
+      </div>
+    </div>
+  </header>
 
-<section class="hero">
+  <!-- Mobile Nav Overlay -->
+  <div class="mobile-nav" id="mobileNav">
+    <a href="index.html">Главная</a>
+    <a href="models.html">Модели</a>
+    <a href="tutorials.html" class="active">Гайды</a>
+    <a href="tweaks.html">Твики</a>
+    <a href="about.html">📖 О проекте</a>
+    <a href="news.html">📰 Новости</a>
+    <a href="timeline.html">📜 История</a>
+    <a href="stats.html">📊 Статистика</a>
+    <a href="downgrade.html">🔄 Откат</a>
+    <a href="bypass.html">🛡️ Обход детекта</a>
+    <a href="backup.html">💾 Бэкап</a>
+  </div>
+<section class="section" style="padding-top: 100px;">
   <div class="container">
-    <h1>Гайды по установке</h1>
-    <p class="hero-subtitle">
-      Выберите модель — откроется окно с доступными jailbreak‑инструментами.
-      Затем выберите инструмент и получите пошаговую инструкцию, прогресс, советы и экспорт в PDF.
-    </p>
+    <div class="checklist-card" data-id="pre-jb">
+      <div class="cl-title">✅ Чек-лист перед jailbreak</div>
+      <div class="cl-progress-wrap"><div class="cl-progress"></div></div>
+      <div class="cl-items">
+        <div class="cl-item"><div class="cl-checkbox"></div><div class="cl-text">Сделай зашифрованную копию в iTunes/Finder</div></div>
+        <div class="cl-item"><div class="cl-checkbox"></div><div class="cl-text">Проверь совместимость модели и iOS на <a href="models.html" style="color:var(--accent);">models.html</a></div></div>
+        <div class="cl-item"><div class="cl-checkbox"></div><div class="cl-text">Отключи пароль экрана и Find My iPhone</div></div>
+        <div class="cl-item"><div class="cl-checkbox"></div><div class="cl-text">Заряди устройство минимум до 50%</div></div>
+        <div class="cl-item"><div class="cl-checkbox"></div><div class="cl-text">Подготовь оригинальный кабель и стабильный Wi-Fi</div></div>
+        <div class="cl-item"><div class="cl-checkbox"></div><div class="cl-text">Прочитай гайд полностью перед началом</div></div>
+        <div class="cl-item"><div class="cl-checkbox"></div><div class="cl-text">Убедись, что знаешь как войти в Recovery/DFU</div></div>
+      </div>
+    </div>
   </div>
 </section>
 
-<section class="section">
+  <main>
+    <section class="section">
+      <div class="container">
+        <h1 class="section-title">Гайды по установке</h1>
+        <p class="section-subtitle">Выберите модель — откроется окно с доступными jailbreak‑инструментами. Затем выберите инструмент и получите пошаговую инструкцию, прогресс, советы и экспорт в PDF.</p>
+        
+        <div class="grid-3" id="tutorialsGrid">
+          <div class="glass-card model-card" data-model="iPhone 2G">
+            <h3>iPhone 2G</h3>
+            <p>Чип: ARM 1176<br>Макс iOS: 3.1.3</p>
+            <p style="margin-top:8px; font-size:13px; color:var(--text-muted);">Legacy: обычно redsn0w.</p>
+          </div>
+          <div class="glass-card model-card" data-model="iPhone 3G">
+            <h3>iPhone 3G</h3>
+            <p>Чип: ARM 1176<br>Макс iOS: 4.2.1</p>
+            <p style="margin-top:8px; font-size:13px; color:var(--text-muted);">Legacy: redsn0w.</p>
+          </div>
+          <div class="glass-card model-card" data-model="iPhone 3GS">
+            <h3>iPhone 3GS</h3>
+            <p>Чип: Cortex-A8<br>Макс iOS: 6.1.6</p>
+            <p style="margin-top:8px; font-size:13px; color:var(--text-muted);">Классика iOS 6: redsn0w.</p>
+          </div>
+          <div class="glass-card model-card" data-model="iPhone 4">
+            <h3>iPhone 4</h3>
+            <p>Чип: Apple A4<br>Макс iOS: 7.1.2</p>
+            <p style="margin-top:8px; font-size:13px; color:var(--text-muted);">Эпоха evasi0n/Pangu + legacy.</p>
+          </div>
+          <div class="glass-card model-card" data-model="iPhone 4s">
+            <h3>iPhone 4s</h3>
+            <p>Чип: Apple A5<br>Макс iOS: 9.3.6</p>
+            <p style="margin-top:8px; font-size:13px; color:var(--text-muted);">Часто untethered на старых iOS.</p>
+          </div>
+          <div class="glass-card model-card" data-model="iPhone 5">
+            <h3>iPhone 5</h3>
+            <p>Чип: Apple A6<br>Макс iOS: 10.3.4</p>
+            <p style="margin-top:8px; font-size:13px; color:var(--text-muted);">Pangu / TaiG (по версии iOS).</p>
+          </div>
+          <div class="glass-card model-card" data-model="iPhone 5c">
+            <h3>iPhone 5c</h3>
+            <p>Чип: Apple A6<br>Макс iOS: 10.3.3</p>
+            <p style="margin-top:8px; font-size:13px; color:var(--text-muted);">Pangu / TaiG (по версии iOS).</p>
+          </div>
+          <div class="glass-card model-card" data-model="iPhone 5s">
+            <h3>iPhone 5s</h3>
+            <p>Чип: Apple A7<br>Макс iOS: 12.5.7</p>
+            <p style="margin-top:8px; font-size:13px; color:var(--text-muted);">Pangu/TaiG + checkra1n (по iOS).</p>
+          </div>
+          <div class="glass-card model-card" data-model="iPhone 6">
+            <h3>iPhone 6</h3>
+            <p>Чип: Apple A8<br>Макс iOS: 12.5.7</p>
+            <p style="margin-top:8px; font-size:13px; color:var(--text-muted);">checkra1n / Chimera (по iOS).</p>
+          </div>
+          <div class="glass-card model-card" data-model="iPhone 6 Plus">
+            <h3>iPhone 6 Plus</h3>
+            <p>Чип: Apple A8<br>Макс iOS: 12.5.7</p>
+            <p style="margin-top:8px; font-size:13px; color:var(--text-muted);">Аналогично iPhone 6.</p>
+          </div>
+          <div class="glass-card model-card" data-model="iPhone 6s">
+            <h3>iPhone 6s</h3>
+            <p>Чип: Apple A9<br>Макс iOS: 15.8.3</p>
+            <p style="margin-top:8px; font-size:13px; color:var(--text-muted);">Очень удобен для JB (широкая совместимость).</p>
+          </div>
+          <div class="glass-card model-card" data-model="iPhone 6s Plus">
+            <h3>iPhone 6s Plus</h3>
+            <p>Чип: Apple A9<br>Макс iOS: 15.8.3</p>
+            <p style="margin-top:8px; font-size:13px; color:var(--text-muted);">Аналогично iPhone 6s.</p>
+          </div>
+          <div class="glass-card model-card" data-model="iPhone SE 1gen">
+            <h3>iPhone SE (1st gen)</h3>
+            <p>Чип: Apple A9<br>Макс iOS: 15.8.3</p>
+            <p style="margin-top:8px; font-size:13px; color:var(--text-muted);">Компактный и очень "JB‑friendly".</p>
+          </div>
+          <div class="glass-card model-card" data-model="iPhone 7">
+            <h3>iPhone 7</h3>
+            <p>Чип: Apple A10<br>Макс iOS: 15.8.3</p>
+            <p style="margin-top:8px; font-size:13px; color:var(--text-muted);">checkra1n/unc0ver + palera1n (по iOS).</p>
+          </div>
+          <div class="glass-card model-card" data-model="iPhone 7 Plus">
+            <h3>iPhone 7 Plus</h3>
+            <p>Чип: Apple A10<br>Макс iOS: 15.8.3</p>
+            <p style="margin-top:8px; font-size:13px; color:var(--text-muted);">Аналогично iPhone 7.</p>
+          </div>
+          <div class="glass-card model-card" data-model="iPhone 8">
+            <h3>iPhone 8</h3>
+            <p>Чип: Apple A11<br>Макс iOS: 16.7.10</p>
+            <p style="margin-top:8px; font-size:13px; color:var(--text-muted);">checkra1n / palera1n — "вечная" база.</p>
+          </div>
+          <div class="glass-card model-card" data-model="iPhone 8 Plus">
+            <h3>iPhone 8 Plus</h3>
+            <p>Чип: Apple A11<br>Макс iOS: 16.7.10</p>
+            <p style="margin-top:8px; font-size:13px; color:var(--text-muted);">Аналогично iPhone 8.</p>
+          </div>
+          <div class="glass-card model-card" data-model="iPhone X">
+            <h3>iPhone X</h3>
+            <p>Чип: Apple A11<br>Макс iOS: 16.7.10</p>
+            <p style="margin-top:8px; font-size:13px; color:var(--text-muted);">A11: учти нюансы пароля/Face ID для checkra1n.</p>
+          </div>
+          <div class="glass-card model-card" data-model="iPhone XR">
+            <h3>iPhone XR</h3>
+            <p>Чип: Apple A12<br>Макс iOS: 17.x</p>
+            <p style="margin-top:8px; font-size:13px; color:var(--text-muted);">Dopamine/unc0ver (зависит от iOS).</p>
+          </div>
+          <div class="glass-card model-card" data-model="iPhone 11">
+            <h3>iPhone 11</h3>
+            <p>Чип: Apple A13<br>Макс iOS: 17.x</p>
+            <p style="margin-top:8px; font-size:13px; color:var(--text-muted);">Совместимость зависит от версии iOS.</p>
+          </div>
+        </div>
+
+        <div class="glass-card" style="margin-top:40px; text-align:center;">
+          <p style="color:var(--text-soft); font-size:15px; line-height:1.6;">💡 Совет: если не знаете, что выбрать — откройте модель и смотрите бейдж <span class="badge badge-green">Рекомендуется</span> в модальном окне.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <section class="section">
   <div class="container">
-
-    <div class="section-title" style="margin-bottom:10px;">Выбор модели</div>
-    <div class="section-subtitle" style="margin-bottom:30px;">
-      Можно искать по названию. Клик по карточке откроет модальное окно.
+    <h2 class="section-title">❓ Частые вопросы</h2>
+    <p class="section-subtitle">Ответы на самые популярные вопросы по jailbreak, безопасности и настройке</p>
+    
+    <div class="faq-container">
+      <div class="faq-item">
+        <button class="faq-question">Нужен ли компьютер для jailbreak?</button>
+        <div class="faq-answer">Зависит от инструмента. checkra1n и palera1n требуют ПК для входа в DFU. unc0ver, Dopamine и Odyssey активируются прямо на устройстве через AltStore или Sileo.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question">Потеряю ли я данные при jailbreak?</button>
+        <div class="faq-answer">Нет, современные инструменты не стирают данные. Однако всегда делайте зашифрованную копию в iTunes/Finder перед началом. Это занимает 10 минут и спасает часы восстановления.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question">Работают ли банковские приложения после JB?</button>
+        <div class="faq-answer">По умолчанию многие банки детектят jailbreak. Используйте связку Choicy + Shadow или A-Bypass. Настройте их до запуска банковского приложения. 100% гарантии нет, но в 90% случаев работает стабильно.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question">Что такое rootless и почему это безопасно?</button>
+        <div class="faq-answer">Rootless-архитектура (Dopamine, palera1n) устанавливает твики в отдельную директорию, не затрагивая системный раздел. Это сохраняет целостность iOS, упрощает откат и снижает риск bootloop.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question">Как вернуть всё как было?</button>
+        <div class="faq-answer">Откройте настройки инструмента → нажмите "Remove Jailbreak" или "Restore RootFS". Если устройство не загружается → войдите в Recovery/DFU и восстановите из зашифрованной копии через iTunes/Finder.</div>
+      </div>
     </div>
-
-    <div class="search-container" style="margin-bottom:40px;">
-      <input type="text" class="search-input" id="modelSearch" placeholder="Поиск модели...">
-      <span class="search-icon">🔍</span>
-    </div>
-
-    <div class="grid-3" id="modelGrid">
-
-      <!-- OLD -->
-      <div class="glass-card model-card" data-model="iPhone 2G">
-        <h3>iPhone 2G</h3>
-        <p>Чип: ARM 1176</p>
-        <p>Макс iOS: 3.1.3</p>
-        <p class="model-desc">Legacy: обычно redsn0w.</p>
-      </div>
-
-      <div class="glass-card model-card" data-model="iPhone 3G">
-        <h3>iPhone 3G</h3>
-        <p>Чип: ARM 1176</p>
-        <p>Макс iOS: 4.2.1</p>
-        <p class="model-desc">Legacy: redsn0w.</p>
-      </div>
-
-      <div class="glass-card model-card" data-model="iPhone 3GS">
-        <h3>iPhone 3GS</h3>
-        <p>Чип: Cortex‑A8</p>
-        <p>Макс iOS: 6.1.6</p>
-        <p class="model-desc">Классика iOS 6: redsn0w.</p>
-      </div>
-
-      <div class="glass-card model-card" data-model="iPhone 4">
-        <h3>iPhone 4</h3>
-        <p>Чип: Apple A4</p>
-        <p>Макс iOS: 7.1.2</p>
-        <p class="model-desc">Эпоха evasi0n/Pangu + legacy.</p>
-      </div>
-
-      <div class="glass-card model-card" data-model="iPhone 4s">
-        <h3>iPhone 4s</h3>
-        <p>Чип: Apple A5</p>
-        <p>Макс iOS: 9.3.6</p>
-        <p class="model-desc">Часто untethered на старых iOS.</p>
-      </div>
-
-      <!-- CLASSIC -->
-      <div class="glass-card model-card" data-model="iPhone 5">
-        <h3>iPhone 5</h3>
-        <p>Чип: Apple A6</p>
-        <p>Макс iOS: 10.3.4</p>
-        <p class="model-desc">Pangu / TaiG (по версии iOS).</p>
-      </div>
-
-      <div class="glass-card model-card" data-model="iPhone 5c">
-        <h3>iPhone 5c</h3>
-        <p>Чип: Apple A6</p>
-        <p>Макс iOS: 10.3.3</p>
-        <p class="model-desc">Pangu / TaiG (по версии iOS).</p>
-      </div>
-
-      <div class="glass-card model-card" data-model="iPhone 5s">
-        <h3>iPhone 5s</h3>
-        <p>Чип: Apple A7</p>
-        <p>Макс iOS: 12.5.7</p>
-        <p class="model-desc">Pangu/TaiG + checkra1n (по iOS).</p>
-      </div>
-
-      <!-- MODERN -->
-      <div class="glass-card model-card" data-model="iPhone 6">
-        <h3>iPhone 6</h3>
-        <p>Чип: Apple A8</p>
-        <p>Макс iOS: 12.5.7</p>
-        <p class="model-desc">checkra1n / Chimera (по iOS).</p>
-      </div>
-
-      <div class="glass-card model-card" data-model="iPhone 6 Plus">
-        <h3>iPhone 6 Plus</h3>
-        <p>Чип: Apple A8</p>
-        <p>Макс iOS: 12.5.7</p>
-        <p class="model-desc">Аналогично iPhone 6.</p>
-      </div>
-
-      <div class="glass-card model-card" data-model="iPhone 6s">
-        <h3>iPhone 6s</h3>
-        <p>Чип: Apple A9</p>
-        <p>Макс iOS: 15.8.3</p>
-        <p class="model-desc">Очень удобен для JB (широкая совместимость).</p>
-      </div>
-
-      <div class="glass-card model-card" data-model="iPhone 6s Plus">
-        <h3>iPhone 6s Plus</h3>
-        <p>Чип: Apple A9</p>
-        <p>Макс iOS: 15.8.3</p>
-        <p class="model-desc">Аналогично iPhone 6s.</p>
-      </div>
-
-      <div class="glass-card model-card" data-model="iPhone SE 1gen">
-        <h3>iPhone SE (1)</h3>
-        <p>Чип: Apple A9</p>
-        <p>Макс iOS: 15.8.3</p>
-        <p class="model-desc">Компактный и очень “JB‑friendly”.</p>
-      </div>
-
-      <div class="glass-card model-card" data-model="iPhone 7">
-        <h3>iPhone 7</h3>
-        <p>Чип: Apple A10</p>
-        <p>Макс iOS: 15.8.3</p>
-        <p class="model-desc">checkra1n/unc0ver + palera1n (по iOS).</p>
-      </div>
-
-      <div class="glass-card model-card" data-model="iPhone 7 Plus">
-        <h3>iPhone 7 Plus</h3>
-        <p>Чип: Apple A10</p>
-        <p>Макс iOS: 15.8.3</p>
-        <p class="model-desc">Аналогично iPhone 7.</p>
-      </div>
-
-      <div class="glass-card model-card" data-model="iPhone 8">
-        <h3>iPhone 8</h3>
-        <p>Чип: Apple A11</p>
-        <p>Макс iOS: 16.7.10</p>
-        <p class="model-desc">checkra1n / palera1n — “вечная” база.</p>
-      </div>
-
-      <div class="glass-card model-card" data-model="iPhone 8 Plus">
-        <h3>iPhone 8 Plus</h3>
-        <p>Чип: Apple A11</p>
-        <p>Макс iOS: 16.7.10</p>
-        <p class="model-desc">Аналогично iPhone 8.</p>
-      </div>
-
-      <div class="glass-card model-card" data-model="iPhone X">
-        <h3>iPhone X</h3>
-        <p>Чип: Apple A11</p>
-        <p>Макс iOS: 16.7.10</p>
-        <p class="model-desc">A11: учти нюансы пароля/Face ID для checkra1n.</p>
-      </div>
-
-      <div class="glass-card model-card" data-model="iPhone XR">
-        <h3>iPhone XR</h3>
-        <p>Чип: Apple A12</p>
-        <p>Макс iOS: 17.x</p>
-        <p class="model-desc">Dopamine/unc0ver (зависит от iOS).</p>
-      </div>
-
-      <!-- Requested: 11 (без Pro/Pro Max) -->
-      <div class="glass-card model-card" data-model="iPhone 11">
-        <h3>iPhone 11</h3>
-        <p>Чип: Apple A13</p>
-        <p>Макс iOS: 17.x</p>
-        <p class="model-desc">Совместимость зависит от версии iOS (в базе учитываем современные варианты).</p>
-      </div>
-
-    </div>
-
-    <div class="section-subtitle" style="margin-top:50px; margin-bottom:0;">
-      Совет: если не знаете, что выбрать — откройте модель и смотрите “Рекомендуется”.
-    </div>
-
   </div>
 </section>
 
-<!-- Modal -->
-<div class="modal-overlay" id="modal">
-  <div class="modal-content">
-    <button class="modal-close" id="modalClose">&times;</button>
-    <div id="modalBody"></div>
-  </div>
-</div>
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <p>© 2026 JB Hub — Premium Jailbreak Resource. Все права защищены.</p>
+      <p style="margin-top:8px; font-size:12px; color:var(--text-muted);">Только в образовательных целях. Не аффилировано с Apple Inc.</p>
+    </div>
+  </footer>
 
-<footer class="footer">
-  <div class="container">
-    <p>JB Hub 2025 — Только в образовательных целях</p>
-  </div>
-</footer>
-
-<script src="script.js"></script>
+  <script src="script.js" defer></script>
 </body>
 </html>

@@ -1,178 +1,545 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="ru" dir="ltr">
 <head>
-    <meta charset="UTF-8">
-    <title>Бэкап и восстановление — Jailbreak Hub 2025</title>
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="style.css">
+  <!-- =========================================
+       META & SEO CONFIGURATION
+       ========================================= -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="theme-color" content="#0b0b12">
+  <meta name="color-scheme" content="dark">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="format-detection" content="telephone=no">
+  
+  <title>Бэкап и Восстановление — Jailbreak Hub 2026</title>
+  <meta name="description" content="Полный гайд по резервному копированию iPhone перед jailbreak. iCloud, iTunes/Finder, iMazing, DFU vs Recovery, восстановление данных и решения сбоев. 2026 Edition.">
+  <meta name="keywords" content="бэкап iphone, резервная копия перед jailbreak, itunes backup, icloud backup, imazing, dfu mode, recovery mode, восстановление ios, jailbreak safety">
+  <meta name="author" content="Andrei (Winged707)">
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+  <link rel="canonical" href="https://jbhub.dev/backup.html">
+  
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Бэкап и Восстановление — Jailbreak Hub 2026">
+  <meta property="og:description" content="Как правильно сделать бэкап перед jailbreak, сравнение методов, вход в DFU/Recovery и восстановление после сбоев.">
+  <meta property="og:url" content="https://jbhub.dev/backup.html">
+  <meta property="og:site_name" content="Jailbreak Hub">
+  <meta property="og:locale" content="ru_RU">
+  
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Бэкап и Восстановление — Jailbreak Hub 2026">
+  <meta name="twitter:description" content="Пошаговый гайд по резервному копированию и восстановлению iPhone. Безопасный jailbreak начинается с бэкапа.">
+  
+  <!-- Favicon -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💾</text></svg>">
+  <link rel="apple-touch-icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💾</text></svg>">
+  
+  <!-- Performance -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="dns-prefetch" href="https://t.me">
+  <link rel="dns-prefetch" href="https://github.com">
+  
+  <!-- External Styles -->
+  <link rel="stylesheet" href="style.css">
+  
+  <!-- JSON-LD Structured Data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "HowTo",
+    "name": "Бэкап и Восстановление iPhone перед Jailbreak",
+    "description": "Пошаговая инструкция по созданию резервной копии, сравнению методов бэкапа и восстановлению данных после сбоя jailbreak.",
+    "step": [
+      {"@type": "HowToStep", "name": "Выберите метод бэкапа", "text": "iCloud для автоматизации, iTunes/Finder для полного локального архива, iMazing для выборочного экспорта."},
+      {"@type": "HowToStep", "name": "Создайте резервную копию", "text": "Следуйте инструкциям для выбранного метода. Обязательно используйте шифрование в iTunes для сохранения паролей."},
+      {"@type": "HowToStep", "name": "Проверьте целостность", "text": "Убедитесь, что бэкап завершился успешно и отображается в списке доступных копий."},
+      {"@type": "HowToStep", "name": "Восстановление при сбое", "text": "При bootloop или крашах используйте Safe Mode, удаление конфликтных твиков или полное восстановление через DFU."}
+    ],
+    "author": {"@type": "Person", "name": "Andrei", "url": "https://winged707.github.io/Winged-Portfolio/"}
+  }
+  </script>
+
+  <!-- =========================================
+       BACKUP-SPECIFIC CSS (Self-Contained)
+       ========================================= -->
+  <style>
+    :root {
+      --backup-accent: #4f8cff;
+      --backup-accent-soft: rgba(79,140,255,0.12);
+      --backup-success: #34c759;
+      --backup-warning: #ff9f0a;
+      --backup-danger: #ff453a;
+      --backup-purple: #bf5af2;
+      --backup-glass: rgba(255,255,255,0.03);
+      --backup-border: rgba(255,255,255,0.08);
+      --backup-radius: 20px;
+      --backup-transition: 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* RESET & BASE */
+    .backup-wrap { font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", sans-serif; color: #fff; line-height: 1.6; }
+    .backup-wrap h1, .backup-wrap h2, .backup-wrap h3, .backup-wrap h4 { margin: 0; font-weight: 800; letter-spacing: -0.5px; color: #fff; }
+    .backup-wrap p { margin: 0; color: rgba(255,255,255,0.65); }
+    .backup-wrap a { color: var(--backup-accent); text-decoration: none; transition: var(--backup-transition); }
+    .backup-wrap a:hover { color: #7aa8ff; text-decoration: underline; }
+    .backup-wrap ul, .backup-wrap ol { margin: 0; padding-left: 20px; color: rgba(255,255,255,0.65); }
+    .backup-wrap li { margin-bottom: 8px; }
+
+    /* HERO */
+    .backup-hero { padding: 160px 0 70px; text-align: center; position: relative; overflow: hidden; }
+    .backup-hero::before { content: ""; position: absolute; inset: 0; background: radial-gradient(700px circle at 50% 15%, rgba(79,140,255,0.08), transparent 60%); pointer-events: none; }
+    .backup-hero h1 { font-size: clamp(36px, 5vw, 60px); margin-bottom: 16px; line-height: 1.1; }
+    .backup-hero p { font-size: clamp(15px, 2vw, 18px); max-width: 680px; margin: 0 auto; line-height: 1.7; }
+    .backup-divider { width: 60px; height: 3px; background: var(--backup-accent); border-radius: 3px; margin: 36px auto 0; }
+
+    /* CRITICAL WARNING */
+    .critical-block { background: rgba(255,69,58,0.06); border: 1px solid rgba(255,69,58,0.2); border-radius: var(--backup-radius); padding: 28px; margin: 40px 0; position: relative; overflow: hidden; }
+    .critical-block::before { content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 1px; background: linear-gradient(135deg, rgba(255,69,58,0.2), rgba(255,159,10,0.2)); -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0); -webkit-mask-composite: xor; mask-composite: exclude; pointer-events: none; }
+    .critical-block h3 { color: var(--backup-danger); margin-bottom: 10px; font-size: 18px; display: flex; align-items: center; gap: 8px; }
+    .critical-block p { color: rgba(255,255,255,0.7); font-size: 14px; line-height: 1.65; }
+
+    /* METHODS GRID */
+    .methods-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; margin: 50px 0; }
+    .method-card { background: var(--backup-glass); backdrop-filter: blur(22px); border: 1px solid var(--backup-border); border-radius: var(--backup-radius); padding: 26px; transition: var(--backup-transition); position: relative; overflow: hidden; display: flex; flex-direction: column; gap: 12px; }
+    .method-card:hover { transform: translateY(-5px); border-color: rgba(79,140,255,0.25); box-shadow: 0 18px 40px rgba(0,0,0,0.35); }
+    .method-card::before { content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 1px; background: linear-gradient(135deg, rgba(79,140,255,0.15), rgba(168,85,247,0.15)); -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0); -webkit-mask-composite: xor; mask-composite: exclude; pointer-events: none; opacity: 0; transition: opacity var(--backup-transition); }
+    .method-card:hover::before { opacity: 1; }
+    .method-icon { font-size: 28px; margin-bottom: 6px; display: block; }
+    .method-name { font-size: 18px; font-weight: 700; color: #fff; }
+    .method-desc { font-size: 14px; color: rgba(255,255,255,0.6); line-height: 1.55; flex-grow: 1; }
+    .method-meta { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 6px; }
+    .method-badge { padding: 4px 9px; border-radius: 8px; font-size: 11px; font-weight: 600; white-space: nowrap; }
+    .badge-free { background: rgba(52,199,89,0.12); color: var(--backup-success); border: 1px solid rgba(52,199,89,0.25); }
+    .badge-paid { background: rgba(168,85,247,0.12); color: var(--backup-purple); border: 1px solid rgba(168,85,247,0.25); }
+    .badge-local { background: rgba(79,140,255,0.12); color: var(--backup-accent); border: 1px solid rgba(79,140,255,0.25); }
+    .badge-cloud { background: rgba(255,159,10,0.12); color: var(--backup-warning); border: 1px solid rgba(255,159,10,0.25); }
+
+    /* STEPS LIST */
+    .steps-list { margin-top: 12px; padding-left: 18px; }
+    .steps-list li { font-size: 13px; color: rgba(255,255,255,0.65); margin-bottom: 6px; line-height: 1.5; }
+
+    /* MODES COMPARISON */
+    .modes-section { margin: 60px 0; }
+    .modes-title { font-size: clamp(26px, 4vw, 36px); text-align: center; margin-bottom: 12px; }
+    .modes-sub { text-align: center; color: rgba(255,255,255,0.6); margin-bottom: 36px; font-size: 15px; }
+    .modes-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
+    .mode-card { background: var(--backup-glass); border: 1px solid var(--backup-border); border-radius: 18px; padding: 28px; transition: var(--backup-transition); }
+    .mode-card:hover { border-color: rgba(79,140,255,0.25); transform: translateY(-3px); }
+    .mode-header { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; }
+    .mode-icon { font-size: 24px; }
+    .mode-name { font-size: 18px; font-weight: 700; color: #fff; }
+    .mode-desc { font-size: 14px; color: rgba(255,255,255,0.6); margin-bottom: 16px; line-height: 1.6; }
+    .mode-steps { background: rgba(255,255,255,0.03); border: 1px solid var(--backup-border); border-radius: 12px; padding: 16px; }
+    .mode-steps h4 { font-size: 14px; font-weight: 600; margin-bottom: 10px; color: var(--backup-accent); }
+    .mode-steps ol { padding-left: 18px; }
+    .mode-steps li { font-size: 13px; color: rgba(255,255,255,0.65); margin-bottom: 6px; line-height: 1.5; }
+
+    /* RESTORE GUIDE */
+    .restore-section { margin: 60px 0; }
+    .restore-card { background: var(--backup-glass); border: 1px solid var(--backup-border); border-radius: var(--backup-radius); padding: 32px; }
+    .restore-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; margin-top: 24px; }
+    .restore-step { display: flex; gap: 14px; align-items: flex-start; }
+    .restore-num { width: 36px; height: 36px; background: rgba(79,140,255,0.1); border: 1px solid rgba(79,140,255,0.25); border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 15px; font-weight: 700; color: var(--backup-accent); flex-shrink: 0; }
+    .restore-content h4 { font-size: 15px; font-weight: 600; margin-bottom: 4px; color: #fff; }
+    .restore-content p { font-size: 13px; color: rgba(255,255,255,0.6); line-height: 1.5; }
+
+    /* FAQ ACCORDION */
+    .faq-section { margin: 60px 0; }
+    .faq-title { font-size: clamp(26px, 4vw, 36px); text-align: center; margin-bottom: 30px; }
+    .faq-item { background: var(--backup-glass); border: 1px solid var(--backup-border); border-radius: 16px; margin-bottom: 14px; overflow: hidden; transition: border-color var(--backup-transition); }
+    .faq-item:hover { border-color: rgba(79,140,255,0.2); }
+    .faq-trigger { width: 100%; padding: 18px 24px; background: transparent; border: none; color: #fff; font-size: 15px; font-weight: 600; text-align: left; cursor: pointer; display: flex; justify-content: space-between; align-items: center; font-family: inherit; transition: background var(--backup-transition); }
+    .faq-trigger:hover { background: rgba(255,255,255,0.04); }
+    .faq-trigger:focus-visible { outline: 2px solid var(--backup-accent); outline-offset: -2px; }
+    .faq-icon { width: 24px; height: 24px; display: flex; align-items: center; justify-content: center; border-radius: 50%; background: rgba(79,140,255,0.1); color: var(--backup-accent); font-size: 18px; transition: transform var(--backup-transition); flex-shrink: 0; }
+    .faq-item[aria-expanded="true"] .faq-icon { transform: rotate(45deg); }
+    .faq-panel { max-height: 0; overflow: hidden; transition: max-height 0.4s cubic-bezier(0.22,1,0.36,1), padding 0.3s ease; padding: 0 24px; }
+    .faq-item[aria-expanded="true"] .faq-panel { max-height: 400px; padding: 0 24px 20px; }
+    .faq-content { color: rgba(255,255,255,0.65); font-size: 14px; line-height: 1.65; }
+
+    /* RESPONSIVE */
+    @media (max-width: 960px) {
+      .methods-grid, .modes-grid, .restore-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 640px) {
+      .methods-grid, .modes-grid, .restore-grid { grid-template-columns: 1fr; }
+      .backup-hero { padding: 130px 0 50px; }
+      .backup-hero h1 { font-size: 32px; }
+      .mode-card, .restore-card, .method-card { padding: 22px; }
+    }
+
+    /* ANIMATIONS & A11Y */
+    .fade-up { opacity: 0; transform: translateY(20px); transition: opacity 0.6s ease, transform 0.6s ease; }
+    .fade-up.visible { opacity: 1; transform: translateY(0); }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+      .faq-panel { transition: none !important; max-height: none !important; }
+    }
+    :focus-visible { outline: 2px solid var(--backup-accent); outline-offset: 2px; }
+  </style>
 </head>
+
 <body>
-
-    <div class="preloader">
-        <div class="preloader-icon">🔓</div>
-        <div class="preloader-text">JB Hub</div>
+  <!-- Preloader & Scroll Progress -->
+  <div class="preloader" id="preloader" role="status" aria-label="Загрузка страницы">
+    <div class="preloader-icon">💾</div>
+    <div class="preloader-text">JB HUB</div>
+  </div>
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+  <!-- HEADER -->
+  <header class="header">
+    <div class="container header-inner">
+      <a href="index.html" class="logo">🔓 JB Hub</a>
+      <nav class="nav">
+        <a href="index.html">Главная</a>
+        <a href="models.html">Модели</a>
+        <a href="tutorials.html">Гайды</a>
+        <a href="tweaks.html">Твики</a>
+        <div class="nav-dropdown">
+          <button class="nav-dropdown-btn">Ещё ▾</button>
+          <div class="nav-dropdown-content">
+            <a href="about.html">📖 О проекте</a>
+            <a href="news.html">📰 Новости</a>
+            <a href="timeline.html">📜 История JB</a>
+            <a href="stats.html">📊 Статистика</a>
+            <a href="downgrade.html">🔄 Откат</a>
+            <a href="bypass.html">🛡️ Обход детекта</a>
+            <a href="backup.html">💾 Бэкап</a>
+            <a href="simulator.html">🎮 Симулятор</a>
+            <a href="changelog.html" class="active">📋 Changelog</a>
+          </div>
+        </div>
+      </nav>
+      <div class="header-actions">
+        <div class="search-container"><span class="search-icon">🔍</span><input type="text" class="search-input" placeholder="Поиск..."></div>
+      </div>
     </div>
+  </header>
 
-    <header class="header">
-        <div class="container header-inner">
-            <a href="index.html" class="logo">🔓 JB <span>Hub</span></a>
-            <nav class="nav">
-                <a href="index.html">Главная</a>
-                <a href="models.html">Модели</a>
-                <a href="tutorials.html">Гайды</a>
-                <a href="tweaks.html">Твики</a>
-                <div class="nav-dropdown">
-                    <button class="nav-dropdown-btn">Ещё <span style="font-size:10px;margin-left:4px;">▼</span></button>
-                    <div class="nav-dropdown-content">
-                        <a href="about.html">📖 О проекте</a>
-                        <a href="news.html">📰 Новости</a>
-                        <a href="timeline.html">📜 История</a>
-                        <a href="stats.html">📊 Статистика</a>
-                        <a href="bypass.html">🛡️ Обход детекта</a>
-                        <a href="backup.html" class="active">💾 Бэкап</a>
-                    </div>
-                </div>
-                <a href="index.html#repos">Репо</a>
-            </nav>
-        </div>
-    </header>
+  <!-- Mobile Nav -->
+  <div class="mobile-nav" id="mobileNav" aria-hidden="true" role="dialog" aria-label="Мобильное меню">
+    <a href="index.html">Главная</a>
+    <a href="models.html">Модели</a>
+    <a href="tutorials.html">Гайды</a>
+    <a href="tweaks.html">Твики</a>
+    <a href="about.html">📖 О проекте</a>
+    <a href="news.html">📰 Новости</a>
+    <a href="timeline.html">📜 История</a>
+    <a href="stats.html">📊 Статистика</a>
+    <a href="downgrade.html">🔄 Откат</a>
+    <a href="bypass.html">🛡️ Обход детекта</a>
+    <a href="backup.html" class="active">💾 Бэкап</a>
+  </div>
 
-    <section class="hero">
-        <div class="container">
-            <div class="hero-badge">💾 Backup Guide</div>
-            <h1>Бэкап и <span>Восстановление</span></h1>
-            <p class="hero-subtitle">Как правильно сделать резервную копию перед jailbreak</p>
-        </div>
+  <main class="backup-wrap" id="mainContent">
+    <!-- Hero -->
+    <section class="backup-hero" aria-labelledby="backupHeroTitle">
+      <div class="container">
+        <h1 id="backupHeroTitle" class="fade-up">💾 Бэкап и Восстановление</h1>
+        <p class="fade-up delay-100">Безопасный jailbreak начинается с резервной копии. Подробное сравнение методов, пошаговое создание бэкапа, вход в DFU/Recovery и восстановление после сбоев.</p>
+        <div class="backup-divider fade-up delay-200"></div>
+      </div>
     </section>
 
-    <section class="section">
-        <div class="container">
+    <div class="container">
+      <!-- Critical Warning -->
+      <section class="critical-block fade-up" aria-labelledby="warnTitle">
+        <h3 id="warnTitle">⚠️ Критически важно</h3>
+        <p>Никогда не начинайте jailbreak без свежей резервной копии. Модификация системы, конфликт твиков или ошибка при установке могут привести к bootloop, потере данных или необходимости полного восстановления. Бэкап занимает 10–30 минут, но гарантирует сохранность фото, контактов, паролей и настроек. JB Hub предоставляет инструкции исключительно в образовательных целях.</p>
+      </section>
 
-            <div class="glass-card" style="margin-bottom:30px;padding:40px;border-color:rgba(255,69,58,0.3);background:rgba(255,69,58,0.05);">
-                <h2 style="color:#ff453a;margin-bottom:16px;">⚠️ ВАЖНО!</h2>
-                <p style="color:var(--text-soft);line-height:1.8;">
-                    <strong>Всегда делайте бэкап перед jailbreak!</strong> В случае проблем вы сможете 
-                    восстановить устройство без потери данных. Это занимает 10-30 минут, но спасёт ваши фото, 
-                    контакты и настройки.
-                </p>
+      <!-- Backup Methods -->
+      <section aria-labelledby="methodsTitle">
+        <h2 id="methodsTitle" class="modes-title fade-up">📦 Методы резервного копирования</h2>
+        <p class="modes-sub fade-up">Выберите оптимальный способ под ваши задачи и оборудование</p>
+        <div class="methods-grid">
+          <div class="method-card fade-up delay-100">
+            <span class="method-icon" aria-hidden="true">☁️</span>
+            <h3 class="method-name">iCloud Бэкап</h3>
+            <p class="method-desc">Автоматическое облачное копирование. Не требует компьютера, работает по Wi-Fi. Ограничено бесплатными 5 ГБ.</p>
+            <div class="method-meta">
+              <span class="method-badge badge-free">Бесплатно (5GB)</span>
+              <span class="method-badge badge-cloud">Облако</span>
             </div>
-
-            <!-- МЕТОДЫ БЭКАПА -->
-            <h2 class="section-title">Методы бэкапа</h2>
-            <div class="grid-3">
-
-                <div class="glass-card">
-                    <div style="font-size:32px;margin-bottom:16px;">☁️</div>
-                    <h3>iCloud Бэкап</h3>
-                    <p style="color:var(--text-soft);margin:10px 0;">Автоматический бэкап в облако Apple. Требуется место в iCloud.</p>
-                    <div class="mini-actions">
-                        <span class="badge badge-green">Бесплатно (5GB)</span>
-                        <span class="badge badge-blue">Без ПК</span>
-                    </div>
-                    <div style="margin-top:16px;">
-                        <strong>Как сделать:</strong>
-                        <ol style="padding-left:20px;color:var(--text-soft);margin-top:8px;">
-                            <li>Настройки → ваше имя</li>
-                            <li>iCloud → Резервное копирование</li>
-                            <li>Создать резервную копию</li>
-                        </ol>
-                    </div>
-                </div>
-
-                <div class="glass-card">
-                    <div style="font-size:32px;margin-bottom:16px;">💻</div>
-                    <h3>iTunes / Finder</h3>
-                    <p style="color:var(--text-soft);margin:10px 0;">Полный бэкап на компьютер. Быстрее и надёжнее iCloud.</p>
-                    <div class="mini-actions">
-                        <span class="badge badge-green">Бесплатно</span>
-                        <span class="badge badge-blue">Нужен ПК</span>
-                    </div>
-                    <div style="margin-top:16px;">
-                        <strong>Как сделать:</strong>
-                        <ol style="padding-left:20px;color:var(--text-soft);margin-top:8px;">
-                            <li>Подключите iPhone к ПК</li>
-                            <li>Откройте iTunes/Finder</li>
-                            <li>Создать копию сейчас</li>
-                        </ol>
-                    </div>
-                </div>
-
-                <div class="glass-card">
-                    <div style="font-size:32px;margin-bottom:16px;">🔧</div>
-                    <h3>iMazing</h3>
-                    <p style="color:var(--text-soft);margin:10px 0;">Продвинутый бэкап с выбором данных. Платный, но мощный.</p>
-                    <div class="mini-actions">
-                        <span class="badge badge-orange">$39.99</span>
-                        <span class="badge badge-blue">ПК/Mac</span>
-                    </div>
-                    <div style="margin-top:16px;">
-                        <strong>Преимущества:</strong>
-                        <ul style="padding-left:20px;color:var(--text-soft);margin-top:8px;">
-                            <li>Выборочный бэкап</li>
-                            <li>Просмотр файлов</li>
-                            <li>Экспорт сообщений</li>
-                        </ul>
-                    </div>
-                </div>
-
+            <ul class="steps-list">
+              <li>Настройки → [Ваше имя] → iCloud</li>
+              <li>Резервная копия в iCloud → Включить</li>
+              <li>Создать резервную копию сейчас</li>
+              <li>Дождитесь завершения (прогресс в статус-баре)</li>
+            </ul>
+          </div>
+          <div class="method-card fade-up delay-200">
+            <span class="method-icon" aria-hidden="true">💻</span>
+            <h3 class="method-name">iTunes / Finder</h3>
+            <p class="method-desc">Полный локальный бэкап на компьютер. Быстрее, надёжнее и не ограничен облачным тарифом. Рекомендуется перед JB.</p>
+            <div class="method-meta">
+              <span class="method-badge badge-free">Бесплатно</span>
+              <span class="method-badge badge-local">Локально</span>
             </div>
-
-            <!-- ВОССТАНОВЛЕНИЕ -->
-            <h2 class="section-title" style="margin-top:60px;">Восстановление после проблем</h2>
-
-            <div class="glass-card" style="padding:40px;">
-                <h3 style="margin-bottom:24px;">Если jailbreak прошёл неудачно</h3>
-
-                <ol style="padding-left:20px;color:var(--text-soft);line-height:2;">
-                    <li><strong>Попробуйте сделать reboot</strong> — иногда помогает простая перезагрузка</li>
-                    <li><strong>Войдите в Safe Mode</strong> — зажмите кнопку громкости вверх при загрузке</li>
-                    <li><strong>Удалите проблемные твики</strong> — через Cydia/Sileo в Safe Mode</li>
-                    <li><strong>Сделайте restore через iTunes</strong> — если ничего не помогает</li>
-                </ol>
-
-                <div class="ai-box" style="margin-top:24px;">
-                    💡 <strong>Совет:</strong> При восстановлении через iTunes выберите "Восстановить из копии" чтобы вернуть данные.
-                </div>
+            <ul class="steps-list">
+              <li>Подключите iPhone к ПК/Mac кабелем</li>
+              <li>Откройте iTunes (Win) или Finder (macOS)</li>
+              <li>Выберите устройство → Обзор/Основные</li>
+              <li>✅ "Зашифровать локальную копию" (сохранит пароли)</li>
+              <li>Создать копию сейчас → Дождитесь 100%</li>
+            </ul>
+          </div>
+          <div class="method-card fade-up delay-300">
+            <span class="method-icon" aria-hidden="true">🔧</span>
+            <h3 class="method-name">iMazing</h3>
+            <p class="method-desc">Продвинутый менеджер с выборочным бэкапом, экспортом сообщений, фото и файлов. Платный, но мощный.</p>
+            <div class="method-meta">
+              <span class="method-badge badge-paid">$39.99</span>
+              <span class="method-badge badge-local">ПК/Mac</span>
             </div>
-
-            <!-- DFU VS RECOVERY -->
-            <h2 class="section-title" style="margin-top:60px;">DFU vs Recovery Mode</h2>
-
-            <div class="grid-2">
-                <div class="glass-card">
-                    <h3 style="margin-bottom:16px;">🔄 Recovery Mode</h3>
-                    <p style="color:var(--text-soft);margin-bottom:16px;">Базовый режим восстановления. Проще войти, но менее мощный.</p>
-                    <strong>Как войти:</strong>
-                    <ol style="padding-left:20px;color:var(--text-soft);margin-top:8px;">
-                        <li>Подключите к ПК</li>
-                        <li>Быстро нажмите Vol Up</li>
-                        <li>Быстро нажмите Vol Down</li>
-                        <li>Держите Power до экрана восстановления</li>
-                    </ol>
-                </div>
-
-                <div class="glass-card">
-                    <h3 style="margin-bottom:16px;">⚫ DFU Mode</h3>
-                    <p style="color:var(--text-soft);margin-bottom:16px;">Глубокий режим. Сложнее войти, но восстанавливает всё.</p>
-                    <strong>Как войти:</strong>
-                    <ol style="padding-left:20px;color:var(--text-soft);margin-top:8px;">
-                        <li>Подключите к ПК</li>
-                        <li>Vol Up → Vol Down</li>
-                        <li>Держите Power 3 сек</li>
-                        <li>Отпустите Power, держите Vol Down 10 сек</li>
-                    </ol>
-                </div>
-            </div>
-
+            <ul class="steps-list">
+              <li>Установите iMazing → Подключите iPhone</li>
+              <li>Резервные копии → Создать новую</li>
+              <li>Выберите данные для копирования (опционально)</li>
+              <li>Запустите процесс → Проверьте целостность</li>
+              <li>Экспорт отдельных файлов при необходимости</li>
+            </ul>
+          </div>
         </div>
-    </section>
+      </section>
 
-    <footer class="footer">
-        <div class="container">
-            <p>JB Hub 2025 — Только в образовательных целях</p>
+      <!-- DFU vs Recovery -->
+      <section class="modes-section" aria-labelledby="modesTitle">
+        <h2 id="modesTitle" class="modes-title fade-up">🔄 DFU vs Recovery Mode</h2>
+        <p class="modes-sub fade-up">Когда и какой режим использовать для восстановления</p>
+        <div class="modes-grid">
+          <div class="mode-card fade-up delay-100">
+            <div class="mode-header">
+              <span class="mode-icon" aria-hidden="true">📱</span>
+              <h3 class="mode-name">Recovery Mode</h3>
+            </div>
+            <p class="mode-desc">Базовый режим восстановления. Проще войти, подходит для стандартных обновлений и отката при зависании. Экран показывает кабель и компьютер.</p>
+            <div class="mode-steps">
+              <h4>Как войти (iPhone 8 и новее):</h4>
+              <ol>
+                <li>Подключите iPhone к компьютеру</li>
+                <li>Быстро нажмите Громкость ↑</li>
+                <li>Быстро нажмите Громкость ↓</li>
+                <li>Зажмите Боковую кнопку до экрана Recovery (~10 сек)</li>
+                <li>iTunes/Finder предложит Обновить или Восстановить</li>
+              </ol>
+            </div>
+          </div>
+          <div class="mode-card fade-up delay-200">
+            <div class="mode-header">
+              <span class="mode-icon" aria-hidden="true">⚫</span>
+              <h3 class="mode-name">DFU Mode</h3>
+            </div>
+            <p class="mode-desc">Глубокий режим прошивки. Экран остаётся чёрным. Обходит загрузчик, позволяет восстановить устройство при серьёзных сбоях или пониженных версиях iOS.</p>
+            <div class="mode-steps">
+              <h4>Как войти (iPhone 8 и новее):</h4>
+              <ol>
+                <li>Подключите iPhone к компьютеру</li>
+                <li>Громкость ↑ → Громкость ↓ (быстро)</li>
+                <li>Зажмите Боковую кнопку на 10 сек (экран погаснет)</li>
+                <li>Не отпуская Боковую, зажмите Громкость ↓ на 5 сек</li>
+                <li>Отпустите Боковую, продолжайте держать Громкость ↓ ещё 10 сек</li>
+                <li>Экран чёрный, iTunes/Finder видит устройство в DFU</li>
+              </ol>
+            </div>
+          </div>
         </div>
-    </footer>
+      </section>
 
-    <script src="script.js"></script>
+      <!-- Restore Guide -->
+      <section class="restore-section" aria-labelledby="restoreTitle">
+        <h2 id="restoreTitle" class="modes-title fade-up">🛠 Восстановление после сбоя JB</h2>
+        <p class="modes-sub fade-up">Если jailbreak прошёл неудачно или устройство зациклилось</p>
+        <div class="restore-card fade-up delay-100">
+          <div class="restore-grid">
+            <div class="restore-step">
+              <div class="restore-num">1</div>
+              <div class="restore-content">
+                <h4>Принудительная перезагрузка</h4>
+                <p>Иногда помогает обычный Hard Reset. Громкость ↑ → Громкость ↓ → Зажмите Боковую кнопку до яблока.</p>
+              </div>
+            </div>
+            <div class="restore-step">
+              <div class="restore-num">2</div>
+              <div class="restore-content">
+                <h4>Вход в Safe Mode</h4>
+                <p>При загрузке зажмите Громкость ↑. Это отключит все твики. Если система загрузится — проблема в одном из пакетов.</p>
+              </div>
+            </div>
+            <div class="restore-step">
+              <div class="restore-num">3</div>
+              <div class="restore-content">
+                <h4>Удаление конфликтных твиков</h4>
+                <p>В Safe Mode откройте Sileo/Cydia → Установленные → Удалите последние установленные пакеты → Respring.</p>
+              </div>
+            </div>
+            <div class="restore-step">
+              <div class="restore-num">4</div>
+              <div class="restore-content">
+                <h4>Полное восстановление через iTunes</h4>
+                <p>Если ничего не помогает: войдите в Recovery/DFU → Восстановить iPhone → Выберите "Восстановить из копии" после настройки.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- FAQ -->
+      <section class="faq-section" aria-labelledby="faqTitle">
+        <h2 id="faqTitle" class="faq-title fade-up">❓ Частые вопросы</h2>
+        <div class="faq-list">
+          <div class="faq-item fade-up delay-100" aria-expanded="false">
+            <button class="faq-trigger" aria-controls="bfaq1">
+              <span>Зачем шифровать бэкап в iTunes?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div id="bfaq1" class="faq-panel" role="region">
+              <div class="faq-content">
+                <p>Шифрование сохраняет пароли Wi-Fi, учётные записи, данные Health и Keychain. Без галочки "Зашифровать" эти данные не попадут в копию и их придётся настраивать заново после восстановления.</p>
+              </div>
+            </div>
+          </div>
+          <div class="faq-item fade-up delay-200" aria-expanded="false">
+            <button class="faq-trigger" aria-controls="bfaq2">
+              <span>Сколько времени занимает бэкап?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div id="bfaq2" class="faq-panel" role="region">
+              <div class="faq-content">
+                <p>Зависит от объёма данных и скорости подключения. Первый полный бэкап: 15–40 минут по кабелю, 30–90 минут по Wi-Fi (iCloud). Последующие копии инкрементальные и занимают 3–10 минут.</p>
+              </div>
+            </div>
+          </div>
+          <div class="faq-item fade-up delay-300" aria-expanded="false">
+            <button class="faq-trigger" aria-controls="bfaq3">
+              <span>Удалится ли jailbreak при восстановлении?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div id="bfaq3" class="faq-panel" role="region">
+              <div class="faq-content">
+                <p>Да. Восстановление через iTunes/Finder полностью перезаписывает системный раздел и возвращает чистую iOS. JB, твики и модификации будут удалены. Данные восстанавливаются из бэкапа отдельно.</p>
+              </div>
+            </div>
+          </div>
+          <div class="faq-item fade-up delay-400" aria-expanded="false">
+            <button class="faq-trigger" aria-controls="bfaq4">
+              <span>Можно ли использовать 3uTools для бэкапа?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div id="bfaq4" class="faq-panel" role="region">
+              <div class="faq-content">
+                <p>Да, 3uTools поддерживает резервное копирование и восстановление. Однако для максимальной совместимости с iOS и гарантии целостности данных рекомендуется использовать нативные iTunes/Finder или iMazing.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Final Note -->
+      <section class="glass-card fade-up delay-500" style="margin: 50px 0; text-align: center; padding: 28px;" aria-label="Заключительное примечание">
+        <p style="color: rgba(255,255,255,0.6); font-size: 14px; line-height: 1.6;">
+          💾 Бэкап — это не опция, а обязательный шаг перед любыми системными изменениями. 
+          JB Hub рекомендует создавать локальную зашифрованную копию в iTunes/Finder перед каждым jailbreak. 
+          Храните архивы на внешнем диске или в облаке, проверяйте их целостность и не прерывайте процесс копирования. 
+          Безопасная кастомизация начинается с ответственного подхода к данным.
+        </p>
+      </section>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer" role="contentinfo">
+    <div class="container">
+      <p>© 2026 JB Hub — Premium Jailbreak Resource. Все права защищены.</p>
+      <p class="mt-sm text-tertiary text-sm">Только в образовательных целях. Не аффилировано с Apple Inc.</p>
+    </div>
+  </footer>
+
+  <!-- External Scripts -->
+  <script src="script.js" defer></script>
+
+  <!-- Page-Specific Controller -->
+  <script>
+    /**
+     * BACKUP PAGE CONTROLLER
+     * Handles: FAQ accordion, Scroll reveal,
+     * Preloader sync, Error boundary, A11y
+     */
+    document.addEventListener("DOMContentLoaded", () => {
+      "use strict";
+
+      const qs = (sel, ctx = document) => ctx?.querySelector(sel) || null;
+      const qsa = (sel, ctx = document) => Array.from(ctx?.querySelectorAll(sel) || []);
+
+      // FAQ Accordion
+      const initFAQ = () => {
+        const items = qsa(".faq-item");
+        if (!items.length) return;
+        items.forEach(item => {
+          const trigger = qs(".faq-trigger", item);
+          if (!trigger) return;
+          trigger.addEventListener("click", () => {
+            const isExpanded = item.getAttribute("aria-expanded") === "true";
+            items.forEach(other => {
+              if (other !== item) {
+                other.setAttribute("aria-expanded", "false");
+                qs(".faq-trigger", other)?.setAttribute("aria-expanded", "false");
+              }
+            });
+            item.setAttribute("aria-expanded", !isExpanded);
+            trigger.setAttribute("aria-expanded", !isExpanded);
+          });
+          trigger.addEventListener("keydown", e => {
+            if (e.key === "Enter" || e.key === " ") { e.preventDefault(); trigger.click(); }
+          });
+        });
+      };
+
+      // Scroll Reveal
+      const initReveal = () => {
+        const targets = qsa(".fade-up");
+        if (!targets.length) return;
+        const obs = new IntersectionObserver(entries => {
+          entries.forEach(e => {
+            if (e.isIntersecting) {
+              e.target.classList.add("visible");
+              obs.unobserve(e.target);
+            }
+          });
+        }, { threshold: 0.12, rootMargin: "0px 0px -30px 0px" });
+        targets.forEach(el => obs.observe(el));
+      };
+
+      // Preloader Fallback
+      const initPreloader = () => {
+        const p = qs("#preloader");
+        if (!p) return;
+        const hide = () => { p.classList.add("hidden"); setTimeout(() => p.remove(), 600); };
+        window.addEventListener("load", hide);
+        setTimeout(hide, 2500);
+      };
+
+      // Error Boundary
+      window.addEventListener("error", e => {
+        console.warn("⚠️ Backup Page Error:", e.message);
+        const p = qs("#preloader");
+        if (p && !p.classList.contains("hidden")) p.classList.add("hidden");
+      });
+
+      // Init Sequence
+      try {
+        initPreloader();
+        initFAQ();
+        initReveal();
+        console.log("✅ Backup Page Controller Initialized");
+      } catch (err) {
+        console.error("❌ Backup Init Failed:", err);
+      }
+    });
+  </script>
 </body>
 </html>

@@ -1,338 +1,316 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-    <meta charset="UTF-8">
-    <title>Новости — Jailbreak Hub 2025</title>
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Новости — Jailbreak Hub 2026</title>
+  <meta name="description" content="Актуальные новости jailbreak: релизы инструментов, статус подписей iOS, обновления твиков, обход детекта и комьюнити-события. Апрель 2026.">
+  <meta property="og:title" content="Новости — Jailbreak Hub 2026">
+  <meta property="og:description" content="Живая лента обновлений из мира jailbreak. Фильтры, детали, статусы и гайды.">
+  <meta property="og:type" content="website">
+  <meta name="theme-color" content="#0b0b12">
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📰</text></svg>">
+  <style>
+    /* ================= NEWS PREMIUM ADDONS ================= */
+    .news-hero { text-align:center; padding:160px 0 50px; position:relative; overflow:hidden; }
+    .news-hero h1 { font-size:clamp(40px,6vw,68px); font-weight:900; letter-spacing:-2px; margin-bottom:14px; background:linear-gradient(135deg,var(--accent),var(--accent-2),#ff375f); -webkit-background-clip:text; -webkit-text-fill-color:transparent; animation:gradShift 7s ease infinite; background-size:200% 200%; }
+    @keyframes gradShift { 0%,100%{background-position:0% 50%} 50%{background-position:100% 50%} }
+    .news-hero p { color:var(--text-soft); font-size:clamp(15px,2vw,18px); max-width:620px; margin:0 auto; line-height:1.6; }
+    .news-filters { display:flex; justify-content:center; gap:10px; flex-wrap:wrap; margin:36px 0 50px; }
+    .news-filter { padding:9px 18px; border-radius:12px; background:var(--glass); border:1px solid var(--border); color:var(--text-soft); font-size:13px; cursor:pointer; transition:all .3s ease; position:relative; overflow:hidden; }
+    .news-filter::before { content:""; position:absolute; inset:0; background:linear-gradient(135deg,var(--accent),var(--accent-2)); opacity:0; transition:opacity .3s; z-index:-1; }
+    .news-filter:hover, .news-filter.active { color:#fff; border-color:transparent; transform:translateY(-2px); box-shadow:0 10px 24px rgba(79,140,255,.22); }
+    .news-filter:hover::before, .news-filter.active::before { opacity:1; }
+    .news-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:28px; max-width:1100px; margin:0 auto; }
+    .news-card { background:var(--glass); backdrop-filter:blur(22px); border:1px solid var(--border); border-radius:20px; padding:26px; position:relative; overflow:hidden; transition:all .35s cubic-bezier(.22,1,.36,1); display:flex; flex-direction:column; gap:14px; opacity:0; transform:translateY(24px); }
+    .news-card.visible { opacity:1; transform:translateY(0); }
+    .news-card::before { content:""; position:absolute; inset:0; border-radius:20px; padding:1.5px; background:linear-gradient(135deg,rgba(79,140,255,.25),rgba(168,85,247,.25)); -webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0); -webkit-mask-composite:xor; mask-composite:exclude; pointer-events:none; }
+    .news-card:hover { transform:translateY(-6px) scale(1.012); box-shadow:0 22px 50px rgba(0,0,0,.45); border-color:rgba(79,140,255,.3); }
+    .news-meta { display:flex; align-items:center; gap:10px; flex-wrap:wrap; font-size:12px; color:var(--text-muted); }
+    .news-cat { padding:4px 9px; border-radius:8px; font-weight:600; font-size:11px; }
+    .cat-release { background:rgba(79,140,255,.12); color:#5ac8fa; border:1px solid rgba(79,140,255,.25); }
+    .cat-signing { background:rgba(255,159,10,.12); color:#ff9f0a; border:1px solid rgba(255,159,10,.25); }
+    .cat-tweak { background:rgba(168,85,247,.12); color:#bf5af2; border:1px solid rgba(168,85,247,.25); }
+    .cat-bypass { background:rgba(52,199,89,.12); color:#34c759; border:1px solid rgba(52,199,89,.25); }
+    .cat-ios { background:rgba(255,69,58,.12); color:#ff453a; border:1px solid rgba(255,69,58,.25); }
+    .cat-community { background:rgba(255,214,10,.12); color:#ffd60a; border:1px solid rgba(255,214,10,.25); }
+    .news-date { display:flex; align-items:center; gap:4px; }
+    .news-read { margin-left:auto; background:rgba(255,255,255,.06); padding:3px 8px; border-radius:6px; }
+    .news-title { font-size:18px; font-weight:800; line-height:1.35; color:var(--text); margin:0; }
+    .news-preview { color:var(--text-soft); font-size:14px; line-height:1.6; margin:0; flex-grow:1; }
+    .news-tags { display:flex; gap:6px; flex-wrap:wrap; margin-top:4px; }
+    .news-tag { font-size:11px; padding:3px 8px; border-radius:6px; background:rgba(255,255,255,.05); border:1px solid var(--border); color:var(--text-muted); }
+    .news-action { display:inline-flex; align-items:center; gap:6px; padding:10px 16px; border-radius:12px; background:linear-gradient(135deg,var(--accent),var(--accent-2)); color:#fff; font-size:13px; font-weight:600; text-decoration:none; transition:all .3s ease; align-self:flex-start; margin-top:6px; }
+    .news-action:hover { transform:translateY(-2px); box-shadow:0 10px 24px rgba(79,140,255,.3); }
+    .news-hidden { display:none; }
+    .news-reveal { display:grid; }
+    .show-all-wrap { text-align:center; margin:50px 0 30px; }
+    .show-all-btn { padding:14px 32px; border-radius:16px; background:linear-gradient(135deg,var(--accent),var(--accent-2)); color:#fff; font-size:14px; font-weight:700; border:none; cursor:pointer; transition:all .35s ease; box-shadow:0 14px 40px rgba(79,140,255,.25); position:relative; overflow:hidden; }
+    .show-all-btn::after { content:""; position:absolute; inset:0; background:linear-gradient(135deg,rgba(255,255,255,.15),transparent); opacity:0; transition:opacity .3s; }
+    .show-all-btn:hover { transform:translateY(-3px) scale(1.03); box-shadow:0 18px 50px rgba(79,140,255,.35); }
+    .show-all-btn:hover::after { opacity:1; }
+    .news-stats { margin-top:60px; padding:50px 0; border-top:1px solid var(--border); text-align:center; }
+    .news-stats-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:20px; max-width:900px; margin:0 auto; }
+    .news-stat { padding:22px 14px; background:var(--glass); border:1px solid var(--border); border-radius:16px; transition:all .3s; }
+    .news-stat:hover { transform:translateY(-4px); border-color:rgba(79,140,255,.3); }
+    .news-stat-num { font-size:clamp(28px,4vw,38px); font-weight:900; background:linear-gradient(135deg,var(--accent),var(--accent-2)); -webkit-background-clip:text; -webkit-text-fill-color:transparent; }
+    .news-stat-label { color:var(--text-soft); font-size:12px; margin-top:4px; }
+    @media(max-width:900px){ .news-grid { grid-template-columns:repeat(2,1fr); } .news-stats-grid { grid-template-columns:repeat(2,1fr); } }
+    @media(max-width:600px){ .news-grid { grid-template-columns:1fr; } .news-stats-grid { grid-template-columns:1fr; } .news-card { padding:20px; } }
+  </style>
 </head>
 <body>
+  <div class="preloader"><div class="preloader-icon">📰</div><div class="preloader-text">JB HUB</div></div>
+  <div class="scroll-progress"></div>
 
-    <div class="preloader">
-        <div class="preloader-icon">🔓</div>
-        <div class="preloader-text">JB Hub</div>
+  <!-- HEADER -->
+  <header class="header">
+    <div class="container header-inner">
+      <a href="index.html" class="logo">🔓 JB Hub</a>
+      <nav class="nav">
+        <a href="index.html">Главная</a>
+        <a href="models.html">Модели</a>
+        <a href="tutorials.html">Гайды</a>
+        <a href="tweaks.html">Твики</a>
+        <div class="nav-dropdown">
+          <button class="nav-dropdown-btn">Ещё ▾</button>
+          <div class="nav-dropdown-content">
+            <a href="about.html">📖 О проекте</a>
+            <a href="news.html">📰 Новости</a>
+            <a href="timeline.html">📜 История JB</a>
+            <a href="stats.html">📊 Статистика</a>
+            <a href="downgrade.html">🔄 Откат</a>
+            <a href="bypass.html">🛡️ Обход детекта</a>
+            <a href="backup.html">💾 Бэкап</a>
+            <a href="simulator.html">🎮 Симулятор</a>
+            <a href="changelog.html" class="active">📋 Changelog</a>
+          </div>
+        </div>
+      </nav>
+      <div class="header-actions">
+        <div class="search-container"><span class="search-icon">🔍</span><input type="text" class="search-input" placeholder="Поиск..."></div>
+      </div>
     </div>
+  </header>
 
-       <header class="header">
-        <div class="container header-inner">
-            <a href="index.html" class="logo">🔓 JB <span>Hub</span></a>
-            <nav class="nav">
-                <a href="index.html">Главная</a>
-                <a href="models.html">Модели</a>
-                <a href="tutorials.html">Гайды</a>
-                <a href="tweaks.html">Твики</a>
-                <div class="nav-dropdown">
-                    <button class="nav-dropdown-btn">Ещё <span style="font-size:10px;margin-left:4px;">▼</span></button>
-                    <div class="nav-dropdown-content">
-                        <a href="about.html">📖 О проекте</a>
-                        <a href="news.html">📰 Новости</a>
-                        <a href="timeline.html">📜 История</a>
-                        <a href="stats.html">📊 Статистика</a>
-                        <a href="bypass.html">🛡️ Обход детекта</a>
-                        <a href="backup.html" class="active">💾 Бэкап</a>
-                    </div>
-                </div>
-                <a href="index.html#repos">Репо</a>
-            </nav>
-        </div>
-    </header>
+  <div class="mobile-nav" id="mobileNav">
+    <a href="index.html">Главная</a><a href="models.html">Модели</a><a href="tutorials.html">Гайды</a><a href="tweaks.html">Твики</a>
+    <a href="about.html">📖 О проекте</a><a href="news.html" class="active">📰 Новости</a><a href="timeline.html">📜 История</a>
+    <a href="stats.html">📊 Статистика</a><a href="downgrade.html">🔄 Откат</a><a href="bypass.html">🛡️ Обход детекта</a><a href="backup.html">💾 Бэкап</a>
+  </div>
 
-    <section class="hero">
-        <div class="container">
-            <div class="hero-badge">📰 Latest News</div>
-            <h1>Новости <span>Jailbreak</span></h1>
-            <p class="hero-subtitle">Последние обновления из мира jailbreak: инструменты, твики, подписи iOS</p>
-        </div>
+  <main>
+    <section class="news-hero">
+      <div class="container">
+        <h1>📰 Новости Jailbreak</h1>
+        <p>Живая лента обновлений: релизы, подписи, твики, обход детекта и события комьюнити. Только проверенная информация.</p>
+      </div>
     </section>
 
-    <!-- ФИЛЬТРЫ НОВОСТЕЙ -->
-    <section class="section" style="padding-top:0;">
-        <div class="container">
-            <div class="news-filters" style="display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-bottom:40px;">
-                <button class="tweak-filter-btn active" data-filter="all">Все новости</button>
-                <button class="tweak-filter-btn" data-filter="updates">Обновления</button>
-                <button class="tweak-filter-btn" data-filter="releases">Релизы</button>
-                <button class="tweak-filter-btn" data-filter="signing">Подписи iOS</button>
-                <button class="tweak-filter-btn" data-filter="tweaks">Твики</button>
-            </div>
+    <div class="container">
+      <div class="news-filters">
+        <button class="news-filter active" data-cat="all">Все</button>
+        <button class="news-filter" data-cat="release">🚀 Релизы</button>
+        <button class="news-filter" data-cat="signing">⚠️ Подписи</button>
+        <button class="news-filter" data-cat="tweak">🧩 Твики</button>
+        <button class="news-filter" data-cat="bypass">🛡️ Обход</button>
+        <button class="news-filter" data-cat="ios">📱 iOS</button>
+        <button class="news-filter" data-cat="community">👥 Комьюнити</button>
+      </div>
+
+      <div class="news-grid" id="newsGrid">
+        <!-- 1 -->
+        <div class="news-card" data-cat="release">
+          <div class="news-meta"><span class="news-cat cat-release">Релиз</span><span class="news-date">📅 18 Апр 2026</span><span class="news-read">⏱ 3 мин</span></div>
+          <h3 class="news-title">Dopamine 2.1 — Стабильность и поддержка iOS 16.7.2</h3>
+          <p class="news-preview">Вышло крупное обновление Dopamine с исправлением крашей на A12+, улучшенным rootless-движком и нативной поддержкой iOS 16.7.2. Рекомендуется всем пользователям современных устройств.</p>
+          <div class="news-tags"><span class="news-tag">Rootless</span><span class="news-tag">iOS 16</span><span class="news-tag">Sileo</span></div>
+          <a href="#" class="news-action">Читать далее →</a>
         </div>
-    </section>
-
-    <!-- ЛЕНТА НОВОСТЕЙ -->
-    <section class="section" style="padding-top:0;">
-        <div class="container">
-            <div class="news-grid" style="display:grid;grid-template-columns:repeat(2,1fr);gap:30px;">
-
-                <!-- НОВОСТЬ 1 -->
-                <article class="glass-card news-card" data-category="releases">
-                    <div class="news-badge" style="display:inline-block;padding:6px 12px;border-radius:8px;background:rgba(52,199,89,0.15);color:#34c759;font-size:12px;font-weight:600;margin-bottom:16px;">🚀 Релиз</div>
-                    <h3 style="font-size:20px;margin-bottom:12px;">Dopamine 2.0 — Обновление для iOS 16.6.1</h3>
-                    <p style="color:var(--text-soft);line-height:1.6;margin-bottom:16px;">
-                        Вышло крупное обновление Dopamine с улучшенной стабильностью и поддержкой новых устройств...
-                    </p>
-                    <div class="news-meta" style="display:flex;justify-content:space-between;align-items:center;color:var(--text-muted);font-size:13px;">
-                        <span>📅 15 Января 2025</span>
-                        <button class="btn btn-outline btn-mini" data-news-id="1">Читать далее</button>
-                    </div>
-                </article>
-
-                <!-- НОВОСТЬ 2 -->
-                <article class="glass-card news-card" data-category="signing">
-                    <div class="news-badge" style="display:inline-block;padding:6px 12px;border-radius:8px;background:rgba(255,159,10,0.15);color:#ff9f0a;font-size:12px;font-weight:600;margin-bottom:16px;">⚠️ Подписи</div>
-                    <h3 style="font-size:20px;margin-bottom:12px;">Apple закрыла подпись iOS 17.3</h3>
-                    <p style="color:var(--text-soft);line-height:1.6;margin-bottom:16px;">
-                        Apple прекратила подписывать iOS 17.3. Откат с 17.4+ больше невозможен...
-                    </p>
-                    <div class="news-meta" style="display:flex;justify-content:space-between;align-items:center;color:var(--text-muted);font-size:13px;">
-                        <span>📅 12 Января 2025</span>
-                        <button class="btn btn-outline btn-mini" data-news-id="2">Читать далее</button>
-                    </div>
-                </article>
-
-                <!-- НОВОСТЬ 3 -->
-                <article class="glass-card news-card" data-category="updates">
-                    <div class="news-badge" style="display:inline-block;padding:6px 12px;border-radius:8px;background:rgba(10,132,255,0.15);color:#0a84ff;font-size:12px;font-weight:600;margin-bottom:16px;">🔄 Обновление</div>
-                    <h3 style="font-size:20px;margin-bottom:12px;">checkra1n 0.12.0 — Поддержка macOS Sonoma</h3>
-                    <p style="color:var(--text-soft);line-height:1.6;margin-bottom:16px;">
-                        Новая версия checkra1n добавляет поддержку macOS Sonoma и исправляет баги на Linux...
-                    </p>
-                    <div class="news-meta" style="display:flex;justify-content:space-between;align-items:center;color:var(--text-muted);font-size:13px;">
-                        <span>📅 10 Января 2025</span>
-                        <button class="btn btn-outline btn-mini" data-news-id="3">Читать далее</button>
-                    </div>
-                </article>
-
-                <!-- НОВОСТЬ 4 -->
-                <article class="glass-card news-card" data-category="tweaks">
-                    <div class="news-badge" style="display:inline-block;padding:6px 12px;border-radius:8px;background:rgba(191,90,242,0.15);color:#bf5af2;font-size:12px;font-weight:600;margin-bottom:16px;">🧩 Твики</div>
-                    <h3 style="font-size:20px;margin-bottom:12px;">SnowBoard 2.0 — Новый движок тем</h3>
-                    <p style="color:var(--text-soft);line-height:1.6;margin-bottom:16px;">
-                        Популярный менеджер тем получил крупное обновление с поддержкой iOS 17 и новыми эффектами...
-                    </p>
-                    <div class="news-meta" style="display:flex;justify-content:space-between;align-items:center;color:var(--text-muted);font-size:13px;">
-                        <span>📅 8 Января 2025</span>
-                        <button class="btn btn-outline btn-mini" data-news-id="4">Читать далее</button>
-                    </div>
-                </article>
-
-                <!-- НОВОСТЬ 5 -->
-                <article class="glass-card news-card" data-category="releases">
-                    <div class="news-badge" style="display:inline-block;padding:6px 12px;border-radius:8px;background:rgba(52,199,89,0.15);color:#34c759;font-size:12px;font-weight:600;margin-bottom:16px;">🚀 Релиз</div>
-                    <h3 style="font-size:20px;margin-bottom:12px;">palera1n 2.0 — Rootful режим вернулся</h3>
-                    <p style="color:var(--text-soft);line-height:1.6;margin-bottom:16px;">
-                        Команда palera1n анонсировала возврат rootful режима для устройств A11 и старше...
-                    </p>
-                    <div class="news-meta" style="display:flex;justify-content:space-between;align-items:center;color:var(--text-muted);font-size:13px;">
-                        <span>📅 5 Января 2025</span>
-                        <button class="btn btn-outline btn-mini" data-news-id="5">Читать далее</button>
-                    </div>
-                </article>
-
-                <!-- НОВОСТЬ 6 -->
-                <article class="glass-card news-card" data-category="signing">
-                    <div class="news-badge" style="display:inline-block;padding:6px 12px;border-radius:8px;background:rgba(255,159,10,0.15);color:#ff9f0a;font-size:12px;font-weight:600;margin-bottom:16px;">⚠️ Подписи</div>
-                    <h3 style="font-size:20px;margin-bottom:12px;">iOS 16.5.1 всё ещё подписывается!</h3>
-                    <p style="color:var(--text-soft);line-height:1.6;margin-bottom:16px;">
-                        Apple продолжает подписывать iOS 16.5.1 — это шанс для jailbreak на старых устройствах...
-                    </p>
-                    <div class="news-meta" style="display:flex;justify-content:space-between;align-items:center;color:var(--text-muted);font-size:13px;">
-                        <span>📅 3 Января 2025</span>
-                        <button class="btn btn-outline btn-mini" data-news-id="6">Читать далее</button>
-                    </div>
-                </article>
-
-            </div>
-
-            <!-- КНОПКА ЗАГРУЗИТЬ ЕЩЁ -->
-            <div style="text-align:center;margin-top:50px;">
-                <button class="btn btn-outline" id="loadMoreNews">Загрузить ещё</button>
-            </div>
+        <!-- 2 -->
+        <div class="news-card" data-cat="signing">
+          <div class="news-meta"><span class="news-cat cat-signing">Подписи</span><span class="news-date">📅 15 Апр 2026</span><span class="news-read">⏱ 1 мин</span></div>
+          <h3 class="news-title">Apple закрыла подпись iOS 17.4.1</h3>
+          <p class="news-preview">Откат с iOS 17.5+ на 17.4.1 больше невозможен. Актуальной для jailbreak остаётся iOS 17.7 (для XS–14) и ограниченные версии для 15/16 серии.</p>
+          <div class="news-tags"><span class="news-tag">ipsw.me</span><span class="news-tag">Downgrade</span></div>
+          <a href="#" class="news-action">Читать далее →</a>
         </div>
-    </section>
-
-    <!-- МОДАЛКА НОВОСТИ -->
-    <div class="modal-overlay" id="newsModal">
-        <div class="modal-content">
-            <button class="modal-close" id="newsModalClose">&times;</button>
-            <div id="newsModalBody"></div>
+        <!-- 3 -->
+        <div class="news-card" data-cat="release">
+          <div class="news-meta"><span class="news-cat cat-release">Релиз</span><span class="news-date">📅 12 Апр 2026</span><span class="news-read">⏱ 4 мин</span></div>
+          <h3 class="news-title">checkra1n 0.12.1 — macOS Sonoma & Linux Kernel 6.8</h3>
+          <p class="news-preview">Обновление добавляет полную совместимость с macOS Sonoma, исправляет USB-таймауты на Linux и улучшает стабильность DFU-входа для iPhone X.</p>
+          <div class="news-tags"><span class="news-tag">A5-A11</span><span class="news-tag">DFU</span><span class="news-tag">macOS</span></div>
+          <a href="#" class="news-action">Читать далее →</a>
         </div>
+        <!-- 4 -->
+        <div class="news-card" data-cat="tweak">
+          <div class="news-meta"><span class="news-cat cat-tweak">Твики</span><span class="news-date">📅 10 Апр 2026</span><span class="news-read">⏱ 2 мин</span></div>
+          <h3 class="news-title">SnowBoard 2.2 — Движок тем нового поколения</h3>
+          <p class="news-preview">Полная переработка рендера иконок, поддержка iOS 17, динамические обои в доке и снижение нагрузки на SpringBoard на 40%.</p>
+          <div class="news-tags"><span class="news-tag">Themes</span><span class="news-tag">UI</span><span class="news-tag">Free</span></div>
+          <a href="#" class="news-action">Читать далее →</a>
+        </div>
+        <!-- 5 -->
+        <div class="news-card" data-cat="bypass">
+          <div class="news-meta"><span class="news-cat cat-bypass">Обход</span><span class="news-date">📅 8 Апр 2026</span><span class="news-read">⏱ 5 мин</span></div>
+          <h3 class="news-title">Shadow 1.5 + Choicy: Банковские приложения снова работают</h3>
+          <p class="news-preview">Новая комбинация твиков обходит детект Сбербанк, Тинькофф и Альфа на iOS 15–16. Пошаговая настройка внутри.</p>
+          <div class="news-tags"><span class="news-tag">Banking</span><span class="news-tag">Stealth</span><span class="news-tag">Rootless</span></div>
+          <a href="#" class="news-action">Читать далее →</a>
+        </div>
+        <!-- 6 -->
+        <div class="news-card" data-cat="ios">
+          <div class="news-meta"><span class="news-cat cat-ios">iOS</span><span class="news-date">📅 5 Апр 2026</span><span class="news-read">⏱ 3 мин</span></div>
+          <h3 class="news-title">iOS 17.7.5 — Что изменилось для jailbreak?</h3>
+          <p class="news-preview">Apple выпустила патч безопасности. Анализ эксплойтов: Dopamine и palera1n пока работают, unc0ver требует обновления подписи.</p>
+          <div class="news-tags"><span class="news-tag">Security</span><span class="news-tag">Patch</span><span class="news-tag">Analysis</span></div>
+          <a href="#" class="news-action">Читать далее →</a>
+        </div>
+
+        <!-- HIDDEN CARDS (7-12) -->
+        <div class="news-card news-hidden" data-cat="community">
+          <div class="news-meta"><span class="news-cat cat-community">Комьюнити</span><span class="news-date">📅 3 Апр 2026</span><span class="news-read">⏱ 2 мин</span></div>
+          <h3 class="news-title">JB Hub достиг 50 000 уникальных посетителей</h3>
+          <p class="news-preview">Спасибо комьюнити! Мы обновляем базу, добавляем гайды и готовим PWA-версию для офлайн-доступа во время jailbreak.</p>
+          <div class="news-tags"><span class="news-tag">Milestone</span><span class="news-tag">PWA</span></div>
+          <a href="#" class="news-action">Читать далее →</a>
+        </div>
+        <div class="news-card news-hidden" data-cat="release">
+          <div class="news-meta"><span class="news-cat cat-release">Релиз</span><span class="news-date">📅 1 Апр 2026</span><span class="news-read">⏱ 4 мин</span></div>
+          <h3 class="news-title">palera1n 2.1 — Возврат Rootful для A11</h3>
+          <p class="news-preview">Команда добавила опциональный rootful-режим, улучшила совместимость с legacy-твиками и исправила bootloop на iPhone 8 Plus.</p>
+          <div class="news-tags"><span class="news-tag">A8-A11</span><span class="news-tag">Rootful</span><span class="news-tag">Terminal</span></div>
+          <a href="#" class="news-action">Читать далее →</a>
+        </div>
+        <div class="news-card news-hidden" data-cat="tweak">
+          <div class="news-meta"><span class="news-cat cat-tweak">Твики</span><span class="news-date">📅 28 Мар 2026</span><span class="news-read">⏱ 3 мин</span></div>
+          <h3 class="news-title">CocoaTop 3.0 — Монитор процессов с GPU-трекингом</h3>
+          <p class="news-preview">Новый интерфейс, отслеживание нагрузки на GPU, сеть и RAM в реальном времени. Бесплатно в Procursus.</p>
+          <div class="news-tags"><span class="news-tag">System</span><span class="news-tag">Free</span><span class="news-tag">Monitoring</span></div>
+          <a href="#" class="news-action">Читать далее →</a>
+        </div>
+        <div class="news-card news-hidden" data-cat="signing">
+          <div class="news-meta"><span class="news-cat cat-signing">Подписи</span><span class="news-date">📅 25 Мар 2026</span><span class="news-read">⏱ 1 мин</span></div>
+          <h3 class="news-title">iOS 16.5.1 всё ещё подписывается для iPhone 8/X</h3>
+          <p class="news-preview">Редкое окно для отката. Если у вас A11 и ниже — это шанс вернуться на стабильную версию с полной поддержкой твиков.</p>
+          <div class="news-tags"><span class="news-tag">Legacy</span><span class="news-tag">Window</span></div>
+          <a href="#" class="news-action">Читать далее →</a>
+        </div>
+        <div class="news-card news-hidden" data-cat="bypass">
+          <div class="news-meta"><span class="news-cat cat-bypass">Обход</span><span class="news-date">📅 22 Мар 2026</span><span class="news-read">⏱ 6 мин</span></div>
+          <h3 class="news-title">A-Bypass 2.4 — Обход нового детекта игр</h3>
+          <p class="news-preview">Обновление закрывает проверку integrity в PUBG, CoD Mobile и Genshin. Требуется точная настройка через Choicy.</p>
+          <div class="news-tags"><span class="news-tag">Gaming</span><span class="news-tag">Anti-Cheat</span><span class="news-tag">Advanced</span></div>
+          <a href="#" class="news-action">Читать далее →</a>
+        </div>
+        <div class="news-card news-hidden" data-cat="ios">
+          <div class="news-meta"><span class="news-cat cat-ios">iOS</span><span class="news-date">📅 18 Мар 2026</span><span class="news-read">⏱ 3 мин</span></div>
+          <h3 class="news-title">iOS 18.4 Beta 3 — Первые тесты совместимости</h3>
+          <p class="news-preview">Анализ беты: новые защиты ядра, закрытие старых эксплойтов. Dopamine и palera1n пока не поддерживают 18.x. Следим за обновлениями.</p>
+          <div class="news-tags"><span class="news-tag">Beta</span><span class="news-tag">Kernel</span><span class="news-tag">Research</span></div>
+          <a href="#" class="news-action">Читать далее →</a>
+        </div>
+      </div>
+
+      <div class="show-all-wrap">
+        <button class="show-all-btn" id="showAllBtn">Показать все новости</button>
+      </div>
+
+      <section class="news-stats">
+        <div class="news-stats-grid">
+          <div class="news-stat"><div class="news-stat-num">12</div><div class="news-stat-label">Актуальных новостей</div></div>
+          <div class="news-stat"><div class="news-stat-num">6</div><div class="news-stat-label">Категорий</div></div>
+          <div class="news-stat"><div class="news-stat-num">2026</div><div class="news-stat-label">Год обновлений</div></div>
+          <div class="news-stat"><div class="news-stat-num">24/7</div><div class="news-stat-label">Мониторинг подписей</div></div>
+        </div>
+      </section>
     </div>
+  </main>
 
-    <footer class="footer">
-        <div class="container">
-            <p>JB Hub 2025 — Только в образовательных целях</p>
-        </div>
-    </footer>
+  <footer class="footer">
+    <div class="container">
+      <p>© 2026 JB Hub — Premium Jailbreak Resource. Все права защищены.</p>
+      <p style="margin-top:8px; font-size:12px; color:var(--text-muted);">Только в образовательных целях. Не аффилировано с Apple Inc.</p>
+    </div>
+  </footer>
 
-    <script src="script.js"></script>
-    <script>
-        // База новостей
-        const newsData = {
-            1: {
-                title: "Dopamine 2.0 — Обновление для iOS 16.6.1",
-                badge: "🚀 Релиз",
-                badgeColor: "rgba(52,199,89,0.15)",
-                badgeText: "#34c759",
-                date: "15 Января 2025",
-                author: "Официальный блог Dopamine",
-                content: `
-                    <p>Команда Dopamine выпустила крупное обновление 2.0 с рядом важных улучшений:</p>
-                    <ul style="padding-left:20px;margin:16px 0;">
-                        <li>Улучшена стабильность на iPhone XR и XS</li>
-                        <li>Добавлена поддержка iOS 16.6.1</li>
-                        <li>Исправлены проблемы с некоторыми твиками</li>
-                        <li>Улучшена совместимость с TrollStore</li>
-                    </ul>
-                    <p>Обновление уже доступно в официальном репозитории. Рекомендуется всем пользователям Dopamine 1.x.</p>
-                    <p style="margin-top:20px;"><strong>Скачать:</strong> <a href="https://ellekit.space/dopamine/" target="_blank" style="color:var(--accent);">ellekit.space/dopamine</a></p>
-                `
-            },
-            2: {
-                title: "Apple закрыла подпись iOS 17.3",
-                badge: "⚠️ Подписи",
-                badgeColor: "rgba(255,159,10,0.15)",
-                badgeText: "#ff9f0a",
-                date: "12 Января 2025",
-                author: "Apple Inc.",
-                content: `
-                    <p>Apple прекратила подписывать iOS 17.3 примерно через 2 недели после выхода 17.4.</p>
-                    <p style="margin-top:16px;"><strong>Что это значит:</strong></p>
-                    <ul style="padding-left:20px;margin:16px 0;">
-                        <li>Откат с iOS 17.4+ на 17.3 больше невозможен</li>
-                        <li>iOS 17.3 была уязвима для некоторых эксплойтов</li>
-                        <li>Теперь доступна только 17.4 и новее</li>
-                    </ul>
-                    <p>Следите за страницей <a href="#" style="color:var(--accent);">подписей iOS</a> для актуальной информации.</p>
-                `
-            },
-            3: {
-                title: "checkra1n 0.12.0 — Поддержка macOS Sonoma",
-                badge: "🔄 Обновление",
-                badgeColor: "rgba(10,132,255,0.15)",
-                badgeText: "#0a84ff",
-                date: "10 Января 2025",
-                author: "checkra1n team",
-                content: `
-                    <p>Вышла новая версия checkra1n с важными улучшениями:</p>
-                    <ul style="padding-left:20px;margin:16px 0;">
-                        <li>Полная поддержка macOS Sonoma 14.x</li>
-                        <li>Исправлены проблемы с некоторыми устройствами A11</li>
-                        <li>Улучшена работа на Linux (Ubuntu 23.10+)</li>
-                        <li>Добавлен новый GUI для Windows (beta)</li>
-                    </ul>
-                    <p style="margin-top:20px;"><strong>Скачать:</strong> <a href="https://checkra.in/" target="_blank" style="color:var(--accent);">checkra.in</a></p>
-                `
-            },
-            4: {
-                title: "SnowBoard 2.0 — Новый движок тем",
-                badge: "🧩 Твики",
-                badgeColor: "rgba(191,90,242,0.15)",
-                badgeText: "#bf5af2",
-                date: "8 Января 2025",
-                author: "SparkDev",
-                content: `
-                    <p>Популярный менеджер тем SnowBoard получил крупное обновление:</p>
-                    <ul style="padding-left:20px;margin:16px 0;">
-                        <li>Новый движок рендеринга иконок</li>
-                        <li>Поддержка iOS 17</li>
-                        <li>Анимированные иконки (experimental)</li>
-                        <li>Интеграция с новым магазином тем</li>
-                    </ul>
-                    <p>Обновление доступно в репозитории SparkDev.</p>
-                `
-            },
-            5: {
-                title: "palera1n 2.0 — Rootful режим вернулся",
-                badge: "🚀 Релиз",
-                badgeColor: "rgba(52,199,89,0.15)",
-                badgeText: "#34c759",
-                date: "5 Января 2025",
-                author: "palera1n team",
-                content: `
-                    <p>Команда palera1n анонсировала возврат rootful режима:</p>
-                    <ul style="padding-left:20px;margin:16px 0;">
-                        <li>Доступно для устройств A8-A11</li>
-                        <li>Полный доступ к системному разделу</li>
-                        <li>Совместимость со старыми твиками</li>
-                        <li>Требует больше осторожности при использовании</li>
-                    </ul>
-                    <p style="margin-top:20px;"><strong>Важно:</strong> Rootless остаётся рекомендуемым для большинства пользователей.</p>
-                `
-            },
-            6: {
-                title: "iOS 16.5.1 всё ещё подписывается!",
-                badge: "⚠️ Подписи",
-                badgeColor: "rgba(255,159,10,0.15)",
-                badgeText: "#ff9f0a",
-                date: "3 Января 2025",
-                author: "ipsw.me",
-                content: `
-                    <p>Apple продолжает подписывать iOS 16.5.1 — это редкая возможность:</p>
-                    <ul style="padding-left:20px;margin:16px 0;">
-                        <li>Доступно для всех устройств с A12 и новее</li>
-                        <li>iOS 16.5.1 уязвима для некоторых эксплойтов</li>
-                        <li>Идеально для подготовки к будущему jailbreak</li>
-                    </ul>
-                    <p style="margin-top:20px;"><strong>Проверить:</strong> <a href="https://ipsw.me/" target="_blank" style="color:var(--accent);">ipsw.me</a></p>
-                `
+  <script src="script.js" defer></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const cards = document.querySelectorAll(".news-card");
+      const hiddenCards = document.querySelectorAll(".news-hidden");
+      const showBtn = document.getElementById("showAllBtn");
+      const filters = document.querySelectorAll(".news-filter");
+      let allShown = false;
+
+      // Scroll reveal
+      const obs = new IntersectionObserver(entries => {
+        entries.forEach(e => { if (e.isIntersecting) e.target.classList.add("visible"); });
+      }, { threshold: 0.12 });
+      cards.forEach(c => obs.observe(c));
+
+      // Show All / Collapse
+      showBtn.addEventListener("click", () => {
+        if (!allShown) {
+          hiddenCards.forEach((c, i) => {
+            c.classList.remove("news-hidden");
+            c.classList.add("news-reveal");
+            setTimeout(() => c.classList.add("visible"), i * 80);
+          });
+          showBtn.textContent = "Свернуть";
+          allShown = true;
+        } else {
+          hiddenCards.forEach(c => {
+            c.classList.remove("visible", "news-reveal");
+            c.classList.add("news-hidden");
+          });
+          showBtn.textContent = "Показать все новости";
+          allShown = false;
+          window.scrollTo({ top: document.querySelector(".news-filters").offsetTop - 100, behavior: "smooth" });
+        }
+      });
+
+      // Category Filter
+      filters.forEach(btn => {
+        btn.addEventListener("click", () => {
+          filters.forEach(b => b.classList.remove("active"));
+          btn.classList.add("active");
+          const cat = btn.dataset.cat;
+
+          cards.forEach(c => {
+            const match = cat === "all" || c.dataset.cat === cat;
+            c.style.display = match ? "" : "none";
+            if (match && !c.classList.contains("visible")) {
+              setTimeout(() => c.classList.add("visible"), 40);
             }
-        };
+          });
 
-        // Фильтры
-        document.querySelectorAll('.news-filters .tweak-filter-btn').forEach(btn => {
-            btn.addEventListener('click', () => {
-                document.querySelectorAll('.news-filters .tweak-filter-btn').forEach(b => b.classList.remove('active'));
-                btn.classList.add('active');
-                const filter = btn.dataset.filter;
-                document.querySelectorAll('.news-card').forEach(card => {
-                    card.style.display = filter === 'all' || card.dataset.category === filter ? '' : 'none';
-                });
+          // Reset "Show All" state when filtering
+          if (cat !== "all" && allShown) {
+            hiddenCards.forEach(c => {
+              c.classList.remove("visible", "news-reveal");
+              c.classList.add("news-hidden");
+              c.style.display = "none";
             });
+            showBtn.textContent = "Показать все новости";
+            allShown = false;
+          } else if (cat === "all" && !allShown) {
+            hiddenCards.forEach(c => c.style.display = "none");
+          }
         });
+      });
 
-        // Модалка новостей
-        const newsModal = document.getElementById('newsModal');
-        const newsModalBody = document.getElementById('newsModalBody');
-        const newsModalClose = document.getElementById('newsModalClose');
-
-        document.querySelectorAll('[data-news-id]').forEach(btn => {
-            btn.addEventListener('click', () => {
-                const id = btn.dataset.newsId;
-                const news = newsData[id];
-                if (!news) return;
-
-                newsModalBody.innerHTML = `
-                    <div style="margin-bottom:20px;">
-                        <span style="display:inline-block;padding:6px 12px;border-radius:8px;background:${news.badgeColor};color:${news.badgeText};font-size:12px;font-weight:600;margin-bottom:16px;">${news.badge}</span>
-                    </div>
-                    <h2 style="font-size:26px;margin-bottom:12px;">${news.title}</h2>
-                    <div style="display:flex;gap:20px;color:var(--text-muted);font-size:13px;margin-bottom:24px;">
-                        <span>📅 ${news.date}</span>
-                        <span>✍️ ${news.author}</span>
-                    </div>
-                    <div style="color:var(--text-soft);line-height:1.8;">${news.content}</div>
-                `;
-                newsModal.classList.add('active');
-                document.body.style.overflow = 'hidden';
-            });
+      // Prevent default on "Читать далее" (demo)
+      document.querySelectorAll(".news-action").forEach(a => {
+        a.addEventListener("click", e => {
+          e.preventDefault();
+          const title = a.closest(".news-card").querySelector(".news-title").textContent;
+          alert(`📖 Полный текст: "${title}"\n\nВ продакшене здесь откроется модалка или отдельная статья.`);
         });
-
-        newsModalClose?.addEventListener('click', () => {
-            newsModal.classList.remove('active');
-            document.body.style.overflow = '';
-        });
-
-        newsModal?.addEventListener('click', e => {
-            if (e.target === newsModal) {
-                newsModal.classList.remove('active');
-                document.body.style.overflow = '';
-            }
-        });
-
-        // Загрузить ещё (демо)
-        document.getElementById('loadMoreNews')?.addEventListener('click', () => {
-            alert('Это демо-версия. В полной версии здесь будут старые новости.');
-        });
-    </script>
+      });
+    });
+  </script>
 </body>
 </html>

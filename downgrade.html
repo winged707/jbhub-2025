@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Откат iOS — Jailbreak Hub 2026</title>
+  <meta name="description" content="Пошаговый гайд по откату iOS с 18 на 17/16 для iPhone XS–17 Pro Max. Статус подписей, требования, DFU/Recovery, частые ошибки и FAQ.">
+  <meta property="og:title" content="Откат iOS — Jailbreak Hub 2026">
+  <meta property="og:description" content="Безопасный downgrade iOS. Проверка подписей, подготовка, восстановление через iTunes/Finder и решения ошибок.">
+  <meta property="og:type" content="website">
+  <meta name="theme-color" content="#0b0b12">
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔓</text></svg>">
+</head>
+<body>
+  <div class="preloader"><div class="preloader-icon">🔓</div><div class="preloader-text">JB HUB</div></div>
+  <div class="scroll-progress"></div>
+  <!-- HEADER -->
+  <header class="header">
+    <div class="container header-inner">
+      <a href="index.html" class="logo">🔓 JB Hub</a>
+      <nav class="nav">
+        <a href="index.html">Главная</a>
+        <a href="models.html">Модели</a>
+        <a href="tutorials.html">Гайды</a>
+        <a href="tweaks.html">Твики</a>
+        <div class="nav-dropdown">
+          <button class="nav-dropdown-btn">Ещё ▾</button>
+          <div class="nav-dropdown-content">
+            <a href="about.html">📖 О проекте</a>
+            <a href="news.html">📰 Новости</a>
+            <a href="timeline.html">📜 История JB</a>
+            <a href="stats.html">📊 Статистика</a>
+            <a href="downgrade.html">🔄 Откат</a>
+            <a href="bypass.html">🛡️ Обход детекта</a>
+            <a href="backup.html">💾 Бэкап</a>
+            <a href="simulator.html">🎮 Симулятор</a>
+            <a href="changelog.html" class="active">📋 Changelog</a>
+          </div>
+        </div>
+      </nav>
+      <div class="header-actions">
+        <div class="search-container"><span class="search-icon">🔍</span><input type="text" class="search-input" placeholder="Поиск..."></div>
+      </div>
+    </div>
+  </header>
+
+  <div class="mobile-nav" id="mobileNav">
+    <a href="index.html">Главная</a><a href="models.html">Модели</a><a href="tutorials.html">Гайды</a><a href="tweaks.html">Твики</a>
+    <a href="about.html">📖 О проекте</a><a href="news.html">📰 Новости</a><a href="timeline.html">📜 История</a>
+    <a href="stats.html">📊 Статистика</a><a href="downgrade.html" class="active">🔄 Откат</a><a href="bypass.html">🛡️ Обход детекта</a><a href="backup.html">💾 Бэкап</a>
+  </div>
+
+  <main>
+    <section class="section">
+      <div class="container">
+        <h1 class="section-title">🔄 Откат iOS</h1>
+        <p class="section-subtitle">Откат с iOS 18 на iOS 17/16 для iPhone XS — 17 Pro/Pro Max. Только проверенные шаги и актуальные статусы подписей.</p>
+
+        <div class="glass-card" style="border-color:rgba(255,69,58,0.3); background:rgba(255,69,58,0.05); margin-bottom:40px;">
+          <h3 style="color:#ff453a; margin-bottom:10px;">⚠️ КРИТИЧЕСКИ ВАЖНО</h3>
+          <p style="color:var(--text-soft); line-height:1.6;">Этот гайд <strong>ТОЛЬКО</strong> для iPhone XS — 17 Pro/Pro Max! Для старых моделей см. другие разделы.<br>
+          Откат возможен <strong>ТОЛЬКО</strong> если Apple подписывает целевую версию. На <strong>Апрель 2026</strong> iOS 18 НЕ подписывается. Проверяйте статус на <a href="https://ipsw.me/" target="_blank" rel="noopener" style="color:var(--accent); text-decoration:underline;">ipsw.me</a>.</p>
+        </div>
+
+        <h2 class="section-title" style="font-size:28px; margin-bottom:24px;">📱 Поддерживаемые устройства</h2>
+        <div class="grid-3" style="margin-bottom:50px;">
+          <div class="glass-card"><h3>iPhone XS / XS Max</h3><p>A12 Bionic</p><span class="badge badge-green">iOS 17.7 ✅</span></div>
+          <div class="glass-card"><h3>iPhone XR</h3><p>A12 Bionic</p><span class="badge badge-green">iOS 17.7 ✅</span></div>
+          <div class="glass-card"><h3>iPhone 11 / 11 Pro</h3><p>A13 Bionic</p><span class="badge badge-green">iOS 17.7 ✅</span></div>
+          <div class="glass-card"><h3>iPhone 12 / 12 Pro</h3><p>A14 Bionic</p><span class="badge badge-green">iOS 17.7 ✅</span></div>
+          <div class="glass-card"><h3>iPhone 13 / 13 Pro</h3><p>A15 Bionic</p><span class="badge badge-green">iOS 17.7 ✅</span></div>
+          <div class="glass-card"><h3>iPhone 14 / 14 Pro</h3><p>A15/A16 Bionic</p><span class="badge badge-green">iOS 17.7 ✅</span></div>
+          <div class="glass-card"><h3>iPhone 15 / 15 Pro</h3><p>A16/A17 Bionic</p><span class="badge badge-orange">iOS 17.5 ⚠️</span></div>
+          <div class="glass-card"><h3>iPhone 16 / 16 Pro</h3><p>A18 Bionic</p><span class="badge badge-orange">iOS 17.6 ⚠️</span></div>
+          <div class="glass-card"><h3>iPhone 17 Pro / Max</h3><p>A19 Bionic</p><span class="badge badge-red">Уточняйте ❌</span></div>
+        </div>
+
+        <h2 class="section-title" style="font-size:28px; margin-bottom:24px;">📊 Статус подписей (Апрель 2026)</h2>
+        <div class="grid-2" style="margin-bottom:50px;">
+          <div class="glass-card"><h3>iOS 18.0–18.2</h3><p>Последняя версия</p><span class="badge badge-red">❌ Не подписывается</span></div>
+          <div class="glass-card"><h3>iOS 17.7</h3><p>Стабильная версия</p><span class="badge badge-green">✅ Подписывается</span></div>
+          <div class="glass-card"><h3>iOS 17.6</h3><p>Для iPhone 16</p><span class="badge badge-orange">⚠️ Ограниченно</span></div>
+          <div class="glass-card"><h3>iOS 17.5</h3><p>Для iPhone 15</p><span class="badge badge-orange">⚠️ Ограниченно</span></div>
+          <div class="glass-card"><h3>iOS 16.7 и ниже</h3><p>Старые версии</p><span class="badge badge-red">❌ Не подписывается</span></div>
+          <div class="glass-card" style="display:flex; align-items:center; justify-content:center;"><a href="https://ipsw.me/" target="_blank" rel="noopener" class="btn btn-primary">Проверить актуальный статус →</a></div>
+        </div>
+
+        <h2 class="section-title" style="font-size:28px; margin-bottom:24px;">📋 Что понадобится</h2>
+        <div class="grid-3" style="margin-bottom:50px;">
+          <div class="glass-card"><h3>📱 Устройство</h3><ul style="padding-left:18px; color:var(--text-soft); line-height:1.7;"><li>iPhone XS–17 Pro Max</li><li>Заряд 50%+</li><li>Отключить Find My iPhone</li><li>Отключить пароль</li><li>Face ID будет сброшен</li></ul></div>
+          <div class="glass-card"><h3>💻 Компьютер</h3><ul style="padding-left:18px; color:var(--text-soft); line-height:1.7;"><li>Windows 10/11 или macOS Catalina+</li><li>iTunes / Finder</li><li>Оригинальный кабель</li><li>Стабильный интернет (5ГБ+)</li><li>3uTools (опционально)</li></ul></div>
+          <div class="glass-card"><h3>📥 Файлы</h3><ul style="padding-left:18px; color:var(--text-soft); line-height:1.7;"><li>IPSW iOS 17.7 (ipsw.me)</li><li>Резервная копия данных</li><li>SHSH blobs (если есть)</li></ul></div>
+        </div>
+
+        <h2 class="section-title" style="font-size:28px; margin-bottom:24px;">📝 Пошаговая инструкция</h2>
+        <div class="glass-card" style="margin-bottom:40px;">
+          <ol style="padding-left:20px; color:var(--text-soft); line-height:1.8;">
+            <li><strong style="color:var(--text);">Сделайте резервную копию</strong><br>Подключите iPhone → iTunes/Finder → "Создать копию сейчас".<br><span style="color:var(--accent); font-size:13px;">💡 Совет: используйте зашифрованную копию для сохранения паролей и Health.</span></li>
+            <li><strong style="color:var(--text);">Скачайте IPSW файл</strong><br>Зайдите на <a href="https://ipsw.me/" target="_blank" rel="noopener" style="color:var(--accent);">ipsw.me</a> → выберите устройство → скачайте зелёную (подписываемую) версию.<br><span style="color:#ff9f0a; font-size:13px;">⚠️ Важно: для iPhone 15/16/17 проверяйте индивидуальную совместимость!</span></li>
+            <li><strong style="color:var(--text);">Отключите защиту</strong><br>Find My iPhone: Настройки → Имя → Локатор → Выкл.<br>Пароль: Настройки → Face ID и код-пароль → Выкл.<br><span style="color:#ff453a; font-size:13px;">⚠️ Критично: без этого откат НЕ начнётся!</span></li>
+            <li><strong style="color:var(--text);">Войдите в Recovery Mode</strong><br>Vol Up → Vol Down → Держите Side Button до экрана восстановления (~10 сек).<br><span style="color:var(--accent); font-size:13px;">💡 Если не вышло — перезагрузите и повторите.</span></li>
+            <li><strong style="color:var(--text);">Восстановите через iTunes/Finder</strong><br>Shift (Win) / Option (Mac) + "Восстановить iPhone" → выберите IPSW → подтвердите.<br><span style="color:#ff9f0a; font-size:13px;">⏱ Время: 20–40 мин. Не отключайте кабель!</span></li>
+            <li><strong style="color:var(--text);">Настройте устройство</strong><br>Пройдите начальную настройку → "Восстановить из копии" → дождитесь завершения.<br><span style="color:var(--accent); font-size:13px;">💡 Face ID нужно настроить заново.</span></li>
+          </ol>
+        </div>
+
+        <h2 class="section-title" style="font-size:28px; margin-bottom:24px;">⚠️ Особенности для новых моделей</h2>
+        <div class="grid-2" style="margin-bottom:50px;">
+          <div class="glass-card"><h3>iPhone 15 / 15 Pro</h3><ul style="padding-left:18px; color:var(--text-soft); line-height:1.7;"><li>⚠️ Откат только до iOS 17.5</li><li>⚠️ Требуется точная модель IPSW</li><li>⚠️ eSIM может сброситься</li><li>✅ Dynamic Island сохраняется</li></ul></div>
+          <div class="glass-card"><h3>iPhone 16 / 16 Pro</h3><ul style="padding-left:18px; color:var(--text-soft); line-height:1.7;"><li>⚠️ Откат только до iOS 17.6</li><li>⚠️ Ограниченная поддержка твиков</li><li>⚠️ Camera Control может требовать iOS 18</li><li>✅ A18 чип совместим</li></ul></div>
+          <div class="glass-card"><h3>iPhone 17 Pro / Max</h3><ul style="padding-left:18px; color:var(--text-soft); line-height:1.7;"><li>❌ Статус уточняйте</li><li>⚠️ A19 может иметь ограничения</li><li>⚠️ Проверьте ipsw.me</li><li>⚠️ Возможны проблемы совместимости</li></ul></div>
+          <div class="glass-card"><h3>Все модели XS–14</h3><ul style="padding-left:18px; color:var(--text-soft); line-height:1.7;"><li>✅ Откат до iOS 17.7 доступен</li><li>✅ Полная совместимость твиков</li><li>✅ Face ID работает после отката</li><li>✅ Минимальные риски</li></ul></div>
+        </div>
+
+        <h2 class="section-title" style="font-size:28px; margin-bottom:24px;">❓ Частые проблемы & FAQ</h2>
+        <div class="grid-2">
+          <div class="glass-card"><h3>❌ Ошибка 3194</h3><p>Apple не подписывает версию. Выберите другую (проверьте ipsw.me).</p></div>
+          <div class="glass-card"><h3>❌ Ошибка 4013</h3><p>Проблема с кабелем. Используйте оригинальный и другой порт.</p></div>
+          <div class="glass-card"><h3>❌ Ошибка 9</h3><p>Проблема с подключением. Перезагрузите ПК, смените USB-порт.</p></div>
+          <div class="glass-card"><h3>❌ Find My не отключается</h3><p>Нужен пароль Apple ID. Без этого откат невозможен.</p></div>
+          <div class="glass-card"><h3>❌ Бесконечная перезагрузка</h3><p>Войдите в Recovery заново и восстановите через iTunes.</p></div>
+          <div class="glass-card"><h3>❌ Face ID не работает</h3><p>Настройте заново: Настройки → Face ID и код-пароль.</p></div>
+          <div class="glass-card"><h3>📉 Можно ли откатиться на любую iOS?</h3><p>Только на подписываемые Apple. Для XS–14 это 17.7.</p></div>
+          <div class="glass-card"><h3>🗑 Удалит ли откат данные?</h3><p>Да. Обязательно сделайте бэкап перед началом!</p></div>
+          <div class="glass-card"><h3>⏱ Сколько времени занимает?</h3><p>20–40 минут, зависит от интернета и объёма данных.</p></div>
+          <div class="glass-card"><h3>🔓 Пропадёт ли jailbreak?</h3><p>Да. Нужно будет сделать заново (если доступен).</p></div>
+          <div class="glass-card"><h3>💻 Можно ли без компьютера?</h3><p>Нет. Требуется iTunes (Win) или Finder (macOS).</p></div>
+          <div class="glass-card"><h3>👤 Работает ли Face ID после?</h3><p>Да, но настраивается заново. Из бэкапа не восстанавливается.</p></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p>© 2026 JB Hub — Premium Jailbreak Resource. Все права защищены.</p>
+      <p style="margin-top:8px; font-size:12px; color:var(--text-muted);">Последнее обновление: Апрель 2026 | Для iPhone XS — 17 Pro/Pro Max</p>
+      <p style="margin-top:4px; font-size:12px; color:var(--text-muted);">Только в образовательных целях. Не аффилировано с Apple Inc.</p>
+    </div>
+  </footer>
+
+  <script src="script.js" defer></script>
+</body>
+</html>

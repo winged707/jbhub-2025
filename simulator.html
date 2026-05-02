@@ -1,0 +1,953 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JB Hub — 3D Симулятор Jailbreak</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📱</text></svg>">
+  <style>
+    /* =========================================================
+       JB-HUB GRAND SIMULATOR v15.0 — PRODUCTION READY
+       3D Model, iOS UI, Boot Sequence, Simulation Engine
+       ========================================================= */
+    :root {
+      --sim-bg: #030712;
+      --sim-surface: #0f172a;
+      --sim-glass: rgba(15, 23, 42, 0.85);
+      --sim-border: rgba(100, 116, 139, 0.25);
+      --sim-text: #f8fafc;
+      --sim-dim: #64748b;
+      --sim-accent: #3b82f6;
+      --sim-success: #22c55e;
+      --sim-warning: #f59e0b;
+      --sim-danger: #ef4444;
+      --phone-w: 340px;
+      --phone-h: 720px;
+      --phone-depth: 8px;
+      --phone-radius: 46px;
+      --screen-radius: 38px;
+      --notch-w: 120px;
+      --notch-h: 32px;
+    }
+
+    .sim-app {
+      font-family: -apple-system, BlinkMacSystemFont, "Inter", "SF Pro Display", sans-serif;
+      background: radial-gradient(circle at 50% 40%, #0b1120, #020617);
+      color: var(--sim-text);
+      min-height: 100vh;
+      padding-top: 72px;
+      overflow-x: hidden;
+      perspective: 1400px;
+    }
+
+    .sim-container {
+      display: grid;
+      grid-template-columns: 320px 1fr 320px;
+      gap: 24px;
+      max-width: 1500px;
+      margin: 0 auto;
+      padding: 24px;
+      height: calc(100vh - 72px);
+      position: relative;
+      z-index: 1;
+    }
+
+    /* === PANELS === */
+    .panel {
+      background: var(--sim-glass);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      border: 1px solid var(--sim-border);
+      border-radius: 20px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      overflow-y: auto;
+      max-height: calc(100vh - 120px);
+      scrollbar-width: thin;
+      scrollbar-color: var(--sim-surface) transparent;
+    }
+    .panel::-webkit-scrollbar { width: 4px; }
+    .panel::-webkit-scrollbar-track { background: transparent; }
+    .panel::-webkit-scrollbar-thumb { background: var(--sim-surface); border-radius: 2px; }
+
+    .panel-title {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      color: var(--sim-accent);
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--sim-border);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* === 3D STAGE === */
+    .stage {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    .phone-3d {
+      transform-style: preserve-3d;
+      transition: transform 0.08s linear;
+      cursor: grab;
+      position: relative;
+    }
+    .phone-3d:active { cursor: grabbing; }
+
+    .phone-body {
+      position: relative;
+      transform-style: preserve-3d;
+      width: var(--phone-w);
+      height: var(--phone-h);
+    }
+
+    .face {
+      position: absolute;
+      backface-visibility: hidden;
+      border-radius: var(--phone-radius);
+    }
+
+    .face.front {
+      width: 100%; height: 100%;
+      background: #000;
+      border: 3px solid #1e293b;
+      box-shadow:
+        inset 0 0 0 1px rgba(255,255,255,0.05),
+        0 40px 80px rgba(0,0,0,0.85),
+        0 0 0 1px rgba(255,255,255,0.08);
+      transform: translateZ(calc(var(--phone-depth) / 2));
+      overflow: hidden;
+    }
+
+    .face.back {
+      width: 100%; height: 100%;
+      background: linear-gradient(145deg, #1a1c23, #0f1117);
+      border: 3px solid #1e293b;
+      transform: rotateY(180deg) translateZ(calc(var(--phone-depth) / 2));
+      display: flex;
+      align-items: flex-start;
+      justify-content: flex-start;
+      padding: 20px;
+    }
+    .face.back .cam-module {
+      width: 70px; height: 70px;
+      background: #111;
+      border-radius: 16px;
+      border: 2px solid #222;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      padding: 10px;
+    }
+    .cam-lens {
+      width: 22px; height: 22px;
+      background: radial-gradient(circle at 30% 30%, #444, #111);
+      border-radius: 50%;
+      border: 2px solid #555;
+      box-shadow: inset 0 0 4px rgba(0,0,0,0.8);
+    }
+
+    .face.left, .face.right, .face.top, .face.bottom {
+      background: linear-gradient(90deg, #1e293b, #2a2d3a, #1e293b);
+    }
+    .face.left { width: var(--phone-depth); height: 100%; transform: rotateY(-90deg) translateZ(calc(var(--phone-depth) / 2)); left: calc(var(--phone-depth) / -2); }
+    .face.right { width: var(--phone-depth); height: 100%; transform: rotateY(90deg) translateZ(calc(var(--phone-w) - var(--phone-depth) / 2)); right: calc(var(--phone-depth) / -2); }
+    .face.top { width: 100%; height: var(--phone-depth); transform: rotateX(90deg) translateZ(calc(var(--phone-depth) / 2)); top: calc(var(--phone-depth) / -2); }
+    .face.bottom { width: 100%; height: var(--phone-depth); transform: rotateX(-90deg) translateZ(calc(var(--phone-h) - var(--phone-depth) / 2)); bottom: calc(var(--phone-depth) / -2); }
+
+    /* Physical Buttons */
+    .phys-btn {
+      position: absolute;
+      background: linear-gradient(180deg, #2a2d3a, #1a1c23);
+      border-radius: 4px;
+      z-index: 20;
+      cursor: pointer;
+      transition: background 0.15s, transform 0.1s;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.1), 0 2px 4px rgba(0,0,0,0.5);
+    }
+    .phys-btn:hover { background: #3a3d4a; }
+    .phys-btn:active { transform: scale(0.95); background: var(--sim-accent); }
+    .phys-btn-power { right: calc(var(--phone-depth) / -2 - 6px); top: 160px; width: 6px; height: 70px; }
+    .phys-btn-vol-up { left: calc(var(--phone-depth) / -2 - 6px); top: 130px; width: 6px; height: 35px; }
+    .phys-btn-vol-down { left: calc(var(--phone-depth) / -2 - 6px); top: 180px; width: 6px; height: 35px; }
+    .phys-btn-silent { left: calc(var(--phone-depth) / -2 - 6px); top: 90px; width: 6px; height: 24px; background: #222; }
+
+    /* === SCREEN LAYERS === */
+    .screen {
+      width: 100%; height: 100%;
+      position: relative;
+      overflow: hidden;
+      transition: all 0.4s ease;
+    }
+
+    /* OFF STATE */
+    .screen.state-off {
+      background: #000;
+    }
+    .screen.state-off::after {
+      content: '';
+      position: absolute; inset: 0;
+      background: radial-gradient(circle at 50% 50%, rgba(255,255,255,0.03), transparent 70%);
+      pointer-events: none;
+    }
+
+    /* APPLE BOOT */
+    .screen.state-apple {
+      background: #000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .screen.state-apple .apple-logo {
+      width: 72px; height: 72px;
+      background: #fff;
+      mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 170 170'%3E%3Cpath d='M150.37 130.25c-2.45 5.66-5.35 10.87-8.71 15.66-4.58 6.53-8.33 11.05-11.22 13.56-4.48 4.12-9.28 6.23-14.42 6.35-3.69 0-8.14-1.05-13.32-3.18-5.2-2.12-9.97-3.17-14.34-3.17-4.58 0-9.49 1.05-14.74 3.17-5.26 2.13-9.5 3.24-12.74 3.35-4.93.21-9.84-1.96-14.74-6.52-3.13-2.73-7.05-7.41-11.77-14.04-5.05-7.08-9.2-15.29-12.45-24.65-3.47-10.11-5.21-19.9-5.21-29.38 0-10.86 2.35-20.22 7.04-28.06 3.69-6.3 8.6-11.27 14.76-14.94 6.15-3.66 12.8-5.55 19.97-5.73 3.91 0 9.05 1.21 15.43 3.59 6.36 2.39 10.45 3.6 12.24 3.6 1.34 0 5.87-1.42 13.56-4.24 7.27-2.62 13.41-3.7 18.44-3.27 13.63 1.1 23.87 6.46 30.68 16.1-12.19 7.39-18.22 17.73-18.1 31 .11 10.33 3.86 18.94 11.23 25.77 3.34 3.17 7.07 5.63 11.22 7.4-.9 2.61-1.86 5.11-2.88 7.51zM119.11 7.24c0 8.1-2.96 15.67-8.86 22.67-7.12 8.32-15.73 13.13-25.07 12.37a30.6 30.6 0 0 1-.19-3.07c0-7.78 3.39-16.1 9.4-22.9 3-3.44 6.82-6.31 11.45-8.6 4.62-2.26 8.99-3.5 13.1-3.71.12 1.08.17 2.16.17 3.24z' fill='white'/%3E%3C/svg%3E") center/contain no-repeat;
+      -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 170 170'%3E%3Cpath d='M150.37 130.25c-2.45 5.66-5.35 10.87-8.71 15.66-4.58 6.53-8.33 11.05-11.22 13.56-4.48 4.12-9.28 6.23-14.42 6.35-3.69 0-8.14-1.05-13.32-3.18-5.2-2.12-9.97-3.17-14.34-3.17-4.58 0-9.49 1.05-14.74 3.17-5.26 2.13-9.5 3.24-12.74 3.35-4.93.21-9.84-1.96-14.74-6.52-3.13-2.73-7.05-7.41-11.77-14.04-5.05-7.08-9.2-15.29-12.45-24.65-3.47-10.11-5.21-19.9-5.21-29.38 0-10.86 2.35-20.22 7.04-28.06 3.69-6.3 8.6-11.27 14.76-14.94 6.15-3.66 12.8-5.55 19.97-5.73 3.91 0 9.05 1.21 15.43 3.59 6.36 2.39 10.45 3.6 12.24 3.6 1.34 0 5.87-1.42 13.56-4.24 7.27-2.62 13.41-3.7 18.44-3.27 13.63 1.1 23.87 6.46 30.68 16.1-12.19 7.39-18.22 17.73-18.1 31 .11 10.33 3.86 18.94 11.23 25.77 3.34 3.17 7.07 5.63 11.22 7.4-.9 2.61-1.86 5.11-2.88 7.51zM119.11 7.24c0 8.1-2.96 15.67-8.86 22.67-7.12 8.32-15.73 13.13-25.07 12.37a30.6 30.6 0 0 1-.19-3.07c0-7.78 3.39-16.1 9.4-22.9 3-3.44 6.82-6.31 11.45-8.6 4.62-2.26 8.99-3.5 13.1-3.71.12 1.08.17 2.16.17 3.24z' fill='white'/%3E%3C/svg%3E") center/contain no-repeat;
+      animation: pulse-logo 2.5s ease-in-out infinite;
+    }
+    @keyframes pulse-logo { 0%,100%{transform:scale(1);opacity:1} 50%{transform:scale(1.04);opacity:0.85} }
+
+    /* LOCK SCREEN */
+    .screen.state-lock {
+      background: linear-gradient(160deg, #0f172a 0%, #1e1b4b 50%, #0f172a 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      position: relative;
+    }
+    .lock-notch {
+      position: absolute; top: 12px; left: 50%; transform: translateX(-50%);
+      width: var(--notch-w); height: var(--notch-h);
+      background: #000; border-radius: 20px; z-index: 10;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.5);
+    }
+    .lock-status-bar {
+      position: absolute; top: 16px; left: 0; width: 100%;
+      display: flex; justify-content: space-between; padding: 0 24px;
+      font-size: 13px; font-weight: 600; color: rgba(255,255,255,0.9);
+      z-index: 5;
+    }
+    .lock-time {
+      margin-top: 90px;
+      font-size: 76px;
+      font-weight: 200;
+      letter-spacing: -1px;
+      color: #fff;
+      text-shadow: 0 4px 20px rgba(0,0,0,0.6);
+      line-height: 1;
+    }
+    .lock-date {
+      font-size: 19px;
+      font-weight: 500;
+      color: rgba(255,255,255,0.9);
+      margin-top: 6px;
+      text-shadow: 0 2px 8px rgba(0,0,0,0.5);
+    }
+    .lock-bottom {
+      margin-top: auto;
+      margin-bottom: 36px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      z-index: 5;
+    }
+    .lock-flashlight, .lock-camera {
+      width: 48px; height: 48px;
+      background: rgba(255,255,255,0.15);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 20px;
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255,255,255,0.2);
+    }
+    .lock-bottom-row { display: flex; justify-content: space-between; width: 80%; margin-top: 12px; }
+    .lock-hint {
+      font-size: 13px;
+      color: rgba(255,255,255,0.7);
+      animation: swipe-hint 2.5s infinite;
+    }
+    @keyframes swipe-hint { 0%,100%{transform:translateY(0);opacity:0.6} 50%{transform:translateY(-8px);opacity:1} }
+    .lock-home-bar {
+      width: 110px; height: 4px;
+      background: rgba(255,255,255,0.5);
+      border-radius: 2px;
+      margin-top: 4px;
+    }
+
+    /* HOME SCREEN */
+    .screen.state-home {
+      background: linear-gradient(135deg, #0f172a, #1e293b, #0f172a);
+      display: flex;
+      flex-direction: column;
+      padding: 50px 16px 16px;
+    }
+    .home-status-bar {
+      display: flex; justify-content: space-between; padding: 0 12px 12px;
+      font-size: 13px; font-weight: 600; color: #fff;
+    }
+    .home-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px 12px;
+      padding: 12px;
+    }
+    .app-icon {
+      width: 100%; aspect-ratio: 1;
+      background: rgba(255,255,255,0.1);
+      border-radius: 14px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 26px;
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255,255,255,0.15);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+      transition: transform 0.2s;
+    }
+    .app-icon:active { transform: scale(0.92); }
+    .home-dock {
+      margin-top: auto;
+      background: rgba(255,255,255,0.12);
+      border-radius: 24px;
+      padding: 12px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255,255,255,0.1);
+    }
+
+    /* SPECIAL STATES */
+    .screen.state-dfu { background: #000; display: flex; align-items: center; justify-content: center; }
+    .screen.state-dfu::after { content: '⚫ DFU'; color: #fff; font-size: 16px; font-weight: 600; letter-spacing: 1px; }
+    
+    .screen.state-recovery { background: #000; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; }
+    .screen.state-recovery .rec-icon { font-size: 48px; }
+    .screen.state-recovery .rec-text { color: #fff; font-size: 14px; text-align: center; }
+    
+    .screen.state-jb { background: #000; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; }
+    .screen.state-jb .jb-icon { font-size: 56px; animation: glow 2s infinite; }
+    @keyframes glow { 0%,100%{filter:drop-shadow(0 0 8px rgba(34,197,94,0.6))} 50%{filter:drop-shadow(0 0 16px rgba(34,197,94,1))} }
+    .screen.state-jb .jb-text { color: var(--sim-success); font-size: 18px; font-weight: 700; }
+    
+    .screen.state-bootloop { background: #000; display: flex; align-items: center; justify-content: center; }
+    .screen.state-bootloop .bl-text { color: var(--sim-danger); font-size: 16px; font-weight: 600; animation: shake 0.6s infinite; }
+    @keyframes shake { 0%,100%{transform:translateX(0)} 25%{transform:translateX(-3px)} 75%{transform:translateX(3px)} }
+
+    /* Reflection */
+    .phone-reflection {
+      width: 70%; height: 36px;
+      background: radial-gradient(ellipse, rgba(59,130,246,0.15), transparent 70%);
+      margin-top: 16px;
+      filter: blur(10px);
+      transform: scaleY(0.4);
+    }
+
+    .stage-hint {
+      position: absolute; bottom: -8px; left: 50%; transform: translateX(-50%);
+      font-size: 11px; color: var(--sim-dim); text-align: center; pointer-events: none; white-space: nowrap;
+    }
+
+    /* === UI CONTROLS === */
+    .ctrl-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
+    .ctrl-btn {
+      padding: 12px 8px; background: var(--sim-surface); border: 1px solid var(--sim-border);
+      color: var(--sim-text); border-radius: 12px; cursor: pointer; font-size: 12px; font-weight: 600;
+      transition: all 0.2s; text-align: center; font-family: inherit;
+    }
+    .ctrl-btn:hover { background: var(--sim-border); transform: translateY(-1px); }
+    .ctrl-btn:active { transform: scale(0.96); }
+    .ctrl-btn.primary { grid-column: span 3; background: linear-gradient(135deg, var(--sim-accent), #8b5cf6); border: none; color: #fff; font-weight: 700; letter-spacing: 0.5px; }
+    .ctrl-btn.primary:hover { box-shadow: 0 4px 20px rgba(59,130,246,0.4); }
+    .ctrl-btn.secondary { grid-column: span 3; }
+
+    .form-group { margin-bottom: 12px; }
+    .form-label { display: block; font-size: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: 1.5px; color: var(--sim-dim); margin-bottom: 6px; }
+    .form-select {
+      width: 100%; padding: 10px 12px; background: #020617; border: 1px solid var(--sim-border);
+      color: #fff; border-radius: 10px; outline: none; font-family: inherit; font-size: 13px;
+      -webkit-appearance: none; appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath d='M6 8L1 3h10z' fill='%2364748b'/%3E%3C/svg%3E");
+      background-repeat: no-repeat; background-position: right 12px center; padding-right: 32px;
+    }
+    .form-select:focus { border-color: var(--sim-accent); box-shadow: 0 0 0 3px rgba(59,130,246,0.15); }
+
+    .toggle-row { display: flex; justify-content: space-between; align-items: center; padding: 8px 0; border-bottom: 1px solid rgba(100,116,139,0.15); }
+    .toggle-label { font-size: 12px; }
+    .toggle-switch {
+      width: 36px; height: 20px; background: var(--sim-border); border-radius: 10px; position: relative; cursor: pointer; transition: background 0.3s; flex-shrink: 0;
+    }
+    .toggle-switch.on { background: var(--sim-accent); }
+    .toggle-switch::after {
+      content: ''; position: absolute; top: 2px; left: 2px; width: 16px; height: 16px;
+      background: #fff; border-radius: 50%; transition: transform 0.3s;
+    }
+    .toggle-switch.on::after { transform: translateX(16px); }
+
+    /* === TERMINAL & STATS === */
+    .terminal {
+      flex: 1; background: #000; border: 1px solid var(--sim-border); border-radius: 12px;
+      padding: 12px; font-family: 'SF Mono', 'Fira Code', 'Consolas', monospace; font-size: 11px; line-height: 1.6;
+      overflow-y: auto; color: #06b6d4; min-height: 180px;
+    }
+    .log-line { margin-bottom: 3px; padding-left: 8px; border-left: 2px solid transparent; animation: log-in 0.3s ease; }
+    @keyframes log-in { from{opacity:0;transform:translateX(-8px)} to{opacity:1;transform:translateX(0)} }
+    .log-info { border-left-color: #06b6d4; color: #06b6d4; }
+    .log-success { border-left-color: #22c55e; color: #22c55e; }
+    .log-warning { border-left-color: #f59e0b; color: #f59e0b; }
+    .log-error { border-left-color: #ef4444; color: #ef4444; }
+    .log-dim { border-left-color: var(--sim-dim); color: var(--sim-dim); }
+
+    .progress-wrap { background: rgba(255,255,255,0.05); border-radius: 8px; height: 6px; overflow: hidden; margin-top: 4px; }
+    .progress-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--sim-accent), #22c55e); transition: width 0.4s ease; box-shadow: 0 0 10px rgba(59,130,246,0.4); }
+    .progress-info { display: flex; justify-content: space-between; font-size: 11px; color: var(--sim-dim); margin-top: 6px; }
+
+    .stat-row { display: flex; justify-content: space-between; padding: 6px 0; border-bottom: 1px solid rgba(100,116,139,0.1); font-size: 12px; }
+    .stat-key { color: var(--sim-dim); }
+    .stat-val { color: var(--sim-text); font-weight: 600; font-family: monospace; }
+
+    /* === RESPONSIVE === */
+    @media (max-width: 1100px) {
+      .sim-container { grid-template-columns: 1fr; grid-template-rows: auto 1fr auto; height: auto; }
+      .panel { max-height: none; }
+      .phone-3d { transform: scale(0.85); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="header">
+    <div class="container header-inner">
+      <a href="index.html" class="logo">🔓 JB Hub</a>
+      <nav class="nav">
+        <a href="index.html">Главная</a>
+        <a href="models.html">Модели</a>
+        <a href="tutorials.html">Гайды</a>
+        <a href="tweaks.html">Твики</a>
+        <div class="nav-dropdown">
+          <button class="nav-dropdown-btn">Ещё ▾</button>
+          <div class="nav-dropdown-content">
+            <a href="about.html">📖 О проекте</a>
+            <a href="news.html">📰 Новости</a>
+            <a href="timeline.html">📜 История JB</a>
+            <a href="stats.html">📊 Статистика</a>
+            <a href="downgrade.html">🔄 Откат</a>
+            <a href="bypass.html">🛡️ Обход детекта</a>
+            <a href="backup.html">💾 Бэкап</a>
+            <a href="simulator.html">🎮 Симулятор</a>
+            <a href="changelog.html" class="active">📋 Changelog</a>
+          </div>
+        </div>
+      </nav>
+      <div class="header-actions">
+        <div class="search-container"><span class="search-icon">🔍</span><input type="text" class="search-input" placeholder="Поиск..."></div>
+      </div>
+    </div>
+  </header>
+
+<main class="sim-app">
+  <div class="sim-container">
+    <!-- LEFT: SETTINGS -->
+    <div class="panel">
+      <div class="panel-title"><span>⚙️</span> Конфигурация</div>
+      <div class="form-group">
+        <label class="form-label">Операция</label>
+        <select class="form-select" id="selOp">
+          <option value="dfu">Вход в DFU Mode</option>
+          <option value="recovery">Recovery Mode</option>
+          <option value="pwndfu">PwnDFU (checkm8)</option>
+          <option value="jailbreak">Jailbreak (Rootless)</option>
+          <option value="restore">Factory Restore</option>
+          <option value="backup">Создание бэкапа</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Скорость</label>
+        <select class="form-select" id="selSpeed">
+          <option value="1">Реальное время (1x)</option>
+          <option value="0.5">Быстро (2x)</option>
+          <option value="0.2">Турбо (5x)</option>
+          <option value="0">Мгновенно</option>
+        </select>
+      </div>
+      <div class="panel-title" style="margin-top:8px;"><span>🔘</span> Дополнительно</div>
+      <div class="toggle-row">
+        <span class="toggle-label">Подробный лог</span>
+        <div class="toggle-switch on" data-key="verbose" onclick="toggle(this)"></div>
+      </div>
+      <div class="toggle-row">
+        <span class="toggle-label">Авто-фикс ошибок</span>
+        <div class="toggle-switch" data-key="autofix" onclick="toggle(this)"></div>
+      </div>
+      <div class="toggle-row">
+        <span class="toggle-label">Обход проверок</span>
+        <div class="toggle-switch" data-key="bypass" onclick="toggle(this)"></div>
+      </div>
+      <div class="toggle-row">
+        <span class="toggle-label">Экспорт лога</span>
+        <div class="toggle-switch on" data-key="export" onclick="toggle(this)"></div>
+      </div>
+
+      <div class="panel-title" style="margin-top:8px;"><span>🎮</span> Управление</div>
+      <div class="ctrl-grid">
+        <button class="ctrl-btn" onclick="press('volUp')">Vol +</button>
+        <button class="ctrl-btn" onclick="press('power')">Power</button>
+        <button class="ctrl-btn" onclick="press('volDown')">Vol -</button>
+        <button class="ctrl-btn primary" id="btnStart" onclick="startProc()">▶ ЗАПУСТИТЬ ПРОЦЕСС</button>
+        <button class="ctrl-btn secondary" onclick="resetSim()">🔄 СБРОСИТЬ</button>
+      </div>
+    </div>
+
+    <!-- CENTER: 3D PHONE -->
+    <div class="panel" style="background:transparent;border:none;max-height:none;overflow:visible;">
+      <div class="stage" id="stage">
+        <div class="phone-3d" id="phone3d">
+          <div class="phone-body" id="phoneBody">
+            <div class="face front">
+              <div class="screen state-off" id="screen">
+                <div class="lock-notch" id="notch" style="display:none;"></div>
+                <div class="lock-status-bar" id="statusBar" style="display:none;">
+                  <span>9:41</span>
+                  <span>📶 🔋 100%</span>
+                </div>
+                <div class="lock-time" id="lockTime" style="display:none;">09:41</div>
+                <div class="lock-date" id="lockDate" style="display:none;"></div>
+                <div class="lock-bottom" id="lockBottom" style="display:none;">
+                  <div class="lock-bottom-row">
+                    <div class="lock-flashlight">🔦</div>
+                    <div class="lock-camera">📷</div>
+                  </div>
+                  <div class="lock-hint">Свайп вверх для разблокировки</div>
+                  <div class="lock-home-bar"></div>
+                </div>
+                <div class="screen state-home" id="homeScreen" style="display:none;">
+                  <div class="home-status-bar">
+                    <span>9:41</span>
+                    <span>📶 🔋 100%</span>
+                  </div>
+                  <div class="home-grid">
+                    <div class="app-icon">📞</div><div class="app-icon">💬</div><div class="app-icon">🌐</div><div class="app-icon">📷</div>
+                    <div class="app-icon">⚙️</div><div class="app-icon">🎵</div><div class="app-icon">📅</div><div class="app-icon">🗺️</div>
+                    <div class="app-icon">📁</div><div class="app-icon">🎮</div><div class="app-icon">📊</div><div class="app-icon">🔓</div>
+                  </div>
+                  <div class="home-dock">
+                    <div class="app-icon">📞</div><div class="app-icon">💬</div><div class="app-icon">🌐</div><div class="app-icon">🎵</div>
+                  </div>
+                </div>
+                <div id="jbUI" style="display:none;text-align:center;">
+                  <div class="jb-icon">🔓</div>
+                  <div class="jb-text">Jailbreak Complete</div>
+                  <div style="color:var(--sim-dim);font-size:13px;margin-top:4px;">Rootless • Sileo • 100%</div>
+                </div>
+                <div id="blUI" style="display:none;text-align:center;">
+                  <div class="bl-text">⚠️ BOOTLOOP DETECTED</div>
+                </div>
+                <div id="recUI" style="display:none;text-align:center;">
+                  <div class="rec-icon">🔌</div>
+                  <div class="rec-text">Recovery Mode<br><span style="font-size:12px;opacity:0.7;">Подключите к iTunes/Finder</span></div>
+                </div>
+              </div>
+            </div>
+            <div class="face back">
+              <div class="cam-module" id="camModule">
+                <div class="cam-lens"></div><div class="cam-lens"></div><div class="cam-lens"></div>
+                <div style="width:12px;height:12px;background:#f5f5f5;border-radius:50%;position:absolute;right:8px;top:8px;"></div>
+              </div>
+            </div>
+            <div class="face left"></div>
+            <div class="face right"></div>
+            <div class="face top"></div>
+            <div class="face bottom"></div>
+            <div class="phys-btn phys-btn-power" onclick="press('power')"></div>
+            <div class="phys-btn phys-btn-vol-up" onclick="press('volUp')"></div>
+            <div class="phys-btn phys-btn-vol-down" onclick="press('volDown')"></div>
+            <div class="phys-btn phys-btn-silent"></div>
+          </div>
+        </div>
+        <div class="phone-reflection"></div>
+        <div class="stage-hint">🖱️ Зажми и тяни для вращения • Нажми Power для включения</div>
+      </div>
+    </div>
+
+    <!-- RIGHT: TERMINAL & STATS -->
+    <div class="panel">
+      <div class="panel-title"><span>📟</span> Терминал</div>
+      <div class="terminal" id="terminal">
+        <div class="log-line log-dim">[00:00:00] 🔓 JB Hub Grand Simulator v15.0 Loaded</div>
+        <div class="log-line log-dim">[00:00:00] 3D Engine initialized. GPU acceleration active.</div>
+        <div class="log-line log-info">[00:00:00] Device ready. Нажмите Power для загрузки.</div>
+      </div>
+
+      <div class="panel-title" style="margin-top:8px;"><span>📊</span> Прогресс</div>
+      <div class="progress-wrap"><div class="progress-fill" id="progFill"></div></div>
+      <div class="progress-info">
+        <span id="progText">Ожидание запуска...</span>
+        <span id="progPct">0%</span>
+      </div>
+
+      <div class="panel-title" style="margin-top:8px;"><span>📈</span> Статистика</div>
+      <div class="stat-row"><span class="stat-key">Выполнено операций</span><span class="stat-val" id="statOps">0</span></div>
+      <div class="stat-row"><span class="stat-key">Успешность</span><span class="stat-val" style="color:var(--sim-success);" id="statSuccess">100%</span></div>
+      <div class="stat-row"><span class="stat-key">Ошибок</span><span class="stat-val" style="color:var(--sim-danger);" id="statErrors">0</span></div>
+      <div class="stat-row"><span class="stat-key">Время сессии</span><span class="stat-val" id="statTime">00:00</span></div>
+
+      <div class="ctrl-grid" style="margin-top:auto;">
+        <button class="ctrl-btn" style="grid-column:span 3;font-size:11px;" onclick="clearTerminal()">🗑️ Очистить лог</button>
+        <button class="ctrl-btn" style="grid-column:span 3;font-size:11px;" onclick="exportLog()">💾 Экспорт лога</button>
+      </div>
+    </div>
+  </div>
+</main>
+
+<script src="script.js" defer></script>
+<script>
+  /* =========================================================
+     JB-HUB GRAND SIMULATOR ENGINE v15.0
+     Production-Ready | Russian UI | 3D Interactive | iOS Realism
+     ========================================================= */
+  (function() {
+    'use strict';
+
+    // === DOM REFS ===
+    const $ = id => document.getElementById(id);
+    const phone3d = $('phone3d');
+    const screen = $('screen');
+    const notch = $('notch');
+    const statusBar = $('statusBar');
+    const lockTime = $('lockTime');
+    const lockDate = $('lockDate');
+    const lockBottom = $('lockBottom');
+    const homeScreen = $('homeScreen');
+    const jbUI = $('jbUI');
+    const blUI = $('blUI');
+    const recUI = $('recUI');
+    const terminal = $('terminal');
+    const progFill = $('progFill');
+    const progPct = $('progPct');
+    const progText = $('progText');
+    const statOps = $('statOps');
+    const statSuccess = $('statSuccess');
+    const statErrors = $('statErrors');
+    const statTime = $('statTime');
+
+    // === STATE MACHINE ===
+    const state = {
+      power: 'off', // off | booting | locked | unlocked | running | dfu | recovery | jb | bootloop
+      rotX: -12,
+      rotY: 25,
+      dragging: false,
+      lastX: 0,
+      lastY: 0,
+      ops: 0,
+      success: 0,
+      errors: 0,
+      startTime: Date.now(),
+      toggles: { verbose: true, autofix: false, bypass: false, export: true }
+    };
+
+    // === DATE INIT ===
+    const now = new Date();
+    const days = ['Воскресенье','Понедельник','Вторник','Среда','Четверг','Пятница','Суббота'];
+    const months = ['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'];
+    lockDate.textContent = `${days[now.getDay()]}, ${now.getDate()} ${months[now.getMonth()]}`;
+
+    // === 3D ROTATION (MOUSE & TOUCH) ===
+    phone3d.addEventListener('mousedown', e => {
+      state.dragging = true;
+      state.lastX = e.clientX;
+      state.lastY = e.clientY;
+      e.preventDefault();
+    });
+    phone3d.addEventListener('touchstart', e => {
+      state.dragging = true;
+      state.lastX = e.touches[0].clientX;
+      state.lastY = e.touches[0].clientY;
+      e.preventDefault();
+    }, { passive: false });
+
+    document.addEventListener('mousemove', e => {
+      if (!state.dragging || state.power === 'running') return;
+      const dx = e.clientX - state.lastX;
+      const dy = e.clientY - state.lastY;
+      state.rotY += dx * 0.4;
+      state.rotX -= dy * 0.4;
+      state.rotX = Math.max(-55, Math.min(55, state.rotX));
+      phone3d.style.transform = `rotateY(${state.rotY}deg) rotateX(${state.rotX}deg)`;
+      state.lastX = e.clientX;
+      state.lastY = e.clientY;
+    });
+    document.addEventListener('touchmove', e => {
+      if (!state.dragging || state.power === 'running') return;
+      const dx = e.touches[0].clientX - state.lastX;
+      const dy = e.touches[0].clientY - state.lastY;
+      state.rotY += dx * 0.4;
+      state.rotX -= dy * 0.4;
+      state.rotX = Math.max(-55, Math.min(55, state.rotX));
+      phone3d.style.transform = `rotateY(${state.rotY}deg) rotateX(${state.rotX}deg)`;
+      state.lastX = e.touches[0].clientX;
+      state.lastY = e.touches[0].clientY;
+    }, { passive: false });
+
+    document.addEventListener('mouseup', () => state.dragging = false);
+    document.addEventListener('touchend', () => state.dragging = false);
+
+    // === TOGGLE SWITCHES ===
+    window.toggle = function(el) {
+      el.classList.toggle('on');
+      const key = el.dataset.key;
+      state.toggles[key] = el.classList.contains('on');
+      log(`⚙️ Настройка: ${key} → ${state.toggles[key] ? 'ВКЛ' : 'ВЫКЛ'}`, 'dim');
+    };
+
+    // === SCREEN STATE RENDERER ===
+    function setScreen(st) {
+      // Hide all layers
+      screen.className = 'screen';
+      notch.style.display = 'none';
+      statusBar.style.display = 'none';
+      lockTime.style.display = 'none';
+      lockDate.style.display = 'none';
+      lockBottom.style.display = 'none';
+      homeScreen.style.display = 'none';
+      jbUI.style.display = 'none';
+      blUI.style.display = 'none';
+      recUI.style.display = 'none';
+
+      switch(st) {
+        case 'off':
+          screen.classList.add('state-off');
+          state.power = 'off';
+          break;
+        case 'apple':
+          screen.classList.add('state-apple');
+          state.power = 'booting';
+          setTimeout(() => { if(state.power === 'booting') setScreen('locked'); }, 2800);
+          break;
+        case 'locked':
+          screen.classList.add('state-lock');
+          notch.style.display = 'block';
+          statusBar.style.display = 'flex';
+          lockTime.style.display = 'block';
+          lockDate.style.display = 'block';
+          lockBottom.style.display = 'flex';
+          state.power = 'locked';
+          break;
+        case 'home':
+          screen.classList.add('state-home');
+          homeScreen.style.display = 'flex';
+          state.power = 'unlocked';
+          break;
+        case 'dfu':
+          screen.classList.add('state-dfu');
+          state.power = 'dfu';
+          break;
+        case 'recovery':
+          screen.classList.add('state-recovery');
+          recUI.style.display = 'block';
+          state.power = 'recovery';
+          break;
+        case 'jb':
+          screen.classList.add('state-jb');
+          jbUI.style.display = 'block';
+          state.power = 'jb';
+          break;
+        case 'bootloop':
+          screen.classList.add('state-bootloop');
+          blUI.style.display = 'block';
+          state.power = 'bootloop';
+          break;
+      }
+    }
+
+    // === UNLOCK HANDLER ===
+    screen.addEventListener('click', () => {
+      if (state.power !== 'locked') return;
+      log('🔓 Разблокировка устройства...', 'info');
+      setScreen('home');
+    });
+
+    // === LOGGING ===
+    function log(msg, type = 'dim') {
+      const t = new Date().toLocaleTimeString('ru-RU', { hour12: false });
+      const line = document.createElement('div');
+      line.className = `log-line log-${type}`;
+      line.textContent = `[${t}] ${msg}`;
+      terminal.appendChild(line);
+      terminal.scrollTop = terminal.scrollHeight;
+    }
+
+    window.clearTerminal = function() {
+      terminal.innerHTML = '';
+      log('🗑️ Консоль очищена.', 'dim');
+    };
+
+    window.exportLog = function() {
+      const text = Array.from(terminal.children).map(l => l.textContent).join('\n');
+      const blob = new Blob([text], { type: 'text/plain' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `jb-sim-log-${Date.now()}.txt`;
+      a.click();
+      log('💾 Лог успешно экспортирован.', 'success');
+    };
+
+    // === PHYSICAL BUTTONS ===
+    window.press = function(btn) {
+      if (btn === 'power') {
+        if (state.power === 'off') {
+          log('⏻ Включение устройства...', 'info');
+          setScreen('apple');
+        } else if (state.power === 'locked' || state.power === 'unlocked') {
+          log('⏻ Выключение устройства...', 'warning');
+          setScreen('off');
+        } else if (state.power === 'running') {
+          log('⚠️ Нельзя выключить во время процесса!', 'error');
+        }
+      } else {
+        log(`🔘 Нажата кнопка: ${btn}`, state.power === 'running' ? 'warning' : 'info');
+      }
+    };
+
+    // === SIMULATION ENGINE ===
+    window.startProc = async function() {
+      if (state.power === 'running') return;
+      if (state.power === 'off') { log('❌ Включите устройство (Power)!', 'error'); return; }
+
+      state.power = 'running';
+      state.ops++;
+      statOps.textContent = state.ops;
+      state.startTime = Date.now();
+
+      const op = $('selOp').value;
+      const speed = parseFloat($('selSpeed').value);
+      const speedMult = speed === 0 ? 0.05 : speed;
+
+      log(`▶ Запуск процесса: ${op.toUpperCase()}`, 'success');
+      log(`📱 Устройство: iPhone 15 Pro (A17 Pro)`, 'dim');
+      log(`⚡ Скорость: ${speed === 0 ? 'Мгновенно' : speed + 'x'}`, 'dim');
+
+      // Boot to apple first if not already
+      if (state.power === 'locked' || state.power === 'unlocked') {
+        log('🔄 Перезагрузка для процесса...', 'info');
+        setScreen('apple');
+        await new Promise(r => setTimeout(r, 3000 * speedMult));
+      }
+
+      const steps = {
+        dfu: [
+          { m: '📋 Инициализация DFU протокола...', d: 1200 },
+          { m: '⌨️ Нажмите VOL+ затем VOL- быстро', d: 1500 },
+          { m: '⌨️ Зажмите POWER (3 секунды)', d: 3000 },
+          { m: '⌨️ Отпустите POWER, держите VOL- (10 сек)', d: 8000 },
+          { m: '🔍 Определение USB handshake...', d: 1000 },
+          { m: '✅ DFU Mode Activated!', d: 500, s: 'dfu' }
+        ],
+        recovery: [
+          { m: '📋 Загрузка recoveryOS...', d: 1200 },
+          { m: '⌨️ Нажмите VOL+ затем VOL-', d: 1500 },
+          { m: '⌨️ Зажмите POWER до появления кабеля', d: 8000 },
+          { m: '✅ Recovery Mode Activated!', d: 500, s: 'recovery' }
+        ],
+        pwndfu: [
+          { m: '🔬 Загрузка эксплойта checkm8...', d: 2000 },
+          { m: '💉 Внедрение payload в BootROM...', d: 3000 },
+          { m: '🔓 Обход Secure Boot...', d: 4000 },
+          { m: '📡 PwnDFU сессия установлена', d: 1000 },
+          { m: '✅ Устройство готово к прошивке!', d: 500, s: 'dfu' }
+        ],
+        jailbreak: [
+          { m: '🔧 Загрузка фреймворка эксплойта...', d: 1500 },
+          { m: '💉 Внедрение в ядро системы...', d: 3000 },
+          { m: '🛡️ Обход AMFI / KPP...', d: 4000 },
+          { m: '📦 Установка Sileo/Cydia...', d: 3000 },
+          { m: '🔄 Настройка rootless-окружения...', d: 2000 },
+          { m: '🚀 Перезапуск SpringBoard...', d: 2000 },
+          { m: '✅ Jailbreak Successful!', d: 500, s: 'jb' }
+        ],
+        restore: [
+          { m: '⚠️ Erasing NAND Flash...', d: 2000 },
+          { m: '📥 Downloading IPSW firmware...', d: 5000 },
+          { m: '✅ Verifying Apple signature...', d: 2000 },
+          { m: '📡 Restoring baseband...', d: 3000 },
+          { m: '✅ Factory Reset Complete!', d: 500, s: 'home' }
+        ],
+        backup: [
+          { m: '🔌 Подключение к устройству...', d: 1000 },
+          { m: '📂 Чтение файловой системы...', d: 3000 },
+          { m: '📦 Архивация пользовательских данных...', d: 5000 },
+          { m: '🗜️ Сжатие архива...', d: 3000 },
+          { m: '✅ Проверка целостности...', d: 2000 },
+          { m: '✅ Backup Created Successfully!', d: 500 }
+        ]
+      };
+
+      const seq = steps[op];
+      for (let i = 0; i < seq.length; i++) {
+        if (state.power !== 'running') break;
+        const step = seq[i];
+        const pct = ((i + 1) / seq.length) * 100;
+        progFill.style.width = pct + '%';
+        progPct.textContent = Math.round(pct) + '%';
+        progText.textContent = step.m;
+
+        if (state.toggles.verbose) log(step.m, step.s ? 'success' : 'info');
+        if (step.s) setScreen(step.s);
+
+        const delay = step.d * speedMult;
+        await new Promise(r => setTimeout(r, delay));
+      }
+
+      if (state.power === 'running') {
+        state.success++;
+        statSuccess.textContent = Math.round((state.success / state.ops) * 100) + '%';
+        log('🎉 Процесс завершён успешно!', 'success');
+        progText.textContent = 'Готово';
+      }
+
+      state.power = 'running'; // Keep state until manual reset/unlock
+      // Auto return to home if not special state
+      if (!['dfu','recovery','jb','bootloop'].includes(state.power)) {
+        setTimeout(() => { if(state.power === 'running') setScreen('home'); }, 1500);
+      }
+    };
+
+    window.resetSim = function() {
+      state.power = 'off';
+      state.ops = 0;
+      state.success = 0;
+      statOps.textContent = '0';
+      statSuccess.textContent = '100%';
+      progFill.style.width = '0%';
+      progPct.textContent = '0%';
+      progText.textContent = 'Ожидание...';
+      setScreen('off');
+      log('🔄 Симулятор сброшен. Готов к новой операции.', 'dim');
+    };
+
+    // === SESSION TIMER ===
+    setInterval(() => {
+      const sec = Math.floor((Date.now() - state.startTime) / 1000);
+      const m = String(Math.floor(sec / 60)).padStart(2, '0');
+      const s = String(sec % 60).padStart(2, '0');
+      statTime.textContent = `${m}:${s}`;
+    }, 1000);
+
+    // === INIT ===
+    log('📱 3D Engine loaded. Drag to rotate. Press Power to boot.', 'dim');
+  })();
+</script>
+
+</body>
+</html>

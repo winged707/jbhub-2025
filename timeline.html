@@ -1,333 +1,122 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-    <meta charset="UTF-8">
-    <title>История Jailbreak — JB Hub 2025</title>
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>История Jailbreak — JB Hub</title>
+  <meta name="description" content="Интерактивный таймлайн эволюции jailbreak: от iPhone 2G до rootless-эры. Фильтры по эпохам, факты и ключевые эксплойты.">
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-
-    <div class="preloader">
-        <div class="preloader-icon">🔓</div>
-        <div class="preloader-text">JB Hub</div>
+  <header class="header">
+    <div class="container header-inner">
+      <a href="index.html" class="logo">🔓 JB Hub</a>
+      <nav class="nav">
+        <a href="index.html">Главная</a>
+        <a href="models.html">Модели</a>
+        <a href="tutorials.html">Гайды</a>
+        <a href="tweaks.html">Твики</a>
+        <div class="nav-dropdown">
+          <button class="nav-dropdown-btn">Ещё ▾</button>
+          <div class="nav-dropdown-content">
+            <a href="about.html">📖 О проекте</a>
+            <a href="news.html">📰 Новости</a>
+            <a href="timeline.html" class="active">📜 История JB</a>
+            <a href="stats.html">📊 Статистика</a>
+            <a href="downgrade.html">🔄 Откат</a>
+            <a href="bypass.html">🛡️ Обход детекта</a>
+            <a href="backup.html">💾 Бэкап</a>
+            <a href="simulator.html">🎮 Симулятор</a>
+            <a href="changelog.html">📋 Changelog</a>
+          </div>
+        </div>
+      </nav>
+      <div class="header-actions">
+        <div class="search-container"><span class="search-icon">🔍</span><input type="text" class="search-input" placeholder="Поиск..."></div>
+      </div>
     </div>
+  </header>
 
-       <header class="header">
-        <div class="container header-inner">
-            <a href="index.html" class="logo">🔓 JB <span>Hub</span></a>
-            <nav class="nav">
-                <a href="index.html">Главная</a>
-                <a href="models.html">Модели</a>
-                <a href="tutorials.html">Гайды</a>
-                <a href="tweaks.html">Твики</a>
-                <div class="nav-dropdown">
-                    <button class="nav-dropdown-btn">Ещё <span style="font-size:10px;margin-left:4px;">▼</span></button>
-                    <div class="nav-dropdown-content">
-                        <a href="about.html">📖 О проекте</a>
-                        <a href="news.html">📰 Новости</a>
-                        <a href="timeline.html">📜 История</a>
-                        <a href="stats.html">📊 Статистика</a>
-                        <a href="bypass.html">🛡️ Обход детекта</a>
-                        <a href="backup.html" class="active">💾 Бэкап</a>
-                    </div>
-                </div>
-                <a href="index.html#repos">Репо</a>
-            </nav>
+  <main>
+    <section class="section" style="padding-top: 140px;">
+      <div class="container">
+        <div style="text-align: center; margin-bottom: 50px;">
+          <div class="hero-badge">📜 TIMELINE</div>
+          <h1 class="section-title">Эволюция Jailbreak</h1>
+          <p class="section-subtitle">От первого эксплойта до rootless-архитектуры. Выберите эпоху или просмотрите всю историю.</p>
         </div>
-    </header>
 
-    <section class="hero">
-        <div class="container">
-            <div class="hero-badge">📜 Timeline</div>
-            <h1>История <span>Jailbreak</span></h1>
-            <p class="hero-subtitle">Путешествие от iPhone 2G до современных rootless-решений</p>
+        <div class="timeline-filters">
+          <button class="tl-filter active" data-era="all">Все эпохи</button>
+          <button class="tl-filter" data-era="legacy">2007–2012</button>
+          <button class="tl-filter" data-era="classic">2013–2016</button>
+          <button class="tl-filter" data-era="modern">2017–2020</button>
+          <button class="tl-filter" data-era="latest">2021–2026</button>
         </div>
+
+        <div class="timeline">
+          <div class="tl-item" data-era="legacy">
+            <div class="tl-dot"></div>
+            <div class="tl-year">2007</div>
+            <div class="tl-title">Рождение jailbreak</div>
+            <div class="tl-desc">Первый эксплойт для iPhone 2G. Команда iPhone Dev Team открывает доступ к файловой системе. Cydia ещё не существует, но сторонние приложения уже устанавливаются.</div>
+          </div>
+          <div class="tl-item" data-era="legacy">
+            <div class="tl-dot"></div>
+            <div class="tl-year">2008</div>
+            <div class="tl-title">Появление Cydia</div>
+            <div class="tl-desc">Jay Freeman (saurik) выпускает Cydia. Начинается эра пакетных менеджеров, репозиториев и твиков. JB становится массовым явлением.</div>
+          </div>
+          <div class="tl-item" data-era="legacy">
+            <div class="tl-dot"></div>
+            <div class="tl-year">2010</div>
+            <div class="tl-title">redsn0w и tethered-эра</div>
+            <div class="tl-desc">Популярность tethered-джейлбрейков. После перезагрузки требуется подключение к ПК. Комьюнити учится жить с ограничениями ради кастомизации.</div>
+          </div>
+          <div class="tl-item" data-era="classic">
+            <div class="tl-dot"></div>
+            <div class="tl-year">2013</div>
+            <div class="tl-title">evasi0n и iOS 7</div>
+            <div class="tl-desc">Первый untethered JB для iOS 7. 7 миллионов загрузок за неделю. Apple начинает активно закрывать уязвимости и усиливать песочницу.</div>
+          </div>
+          <div class="tl-item" data-era="classic">
+            <div class="tl-dot"></div>
+            <div class="tl-year">2015</div>
+            <div class="tl-title">Pangu и TaiG</div>
+            <div class="tl-desc">Китайские команды выпускают стабильные инструменты для iOS 8–9. JB становится глобальным. Появляются первые серьёзные твики для приватности.</div>
+          </div>
+          <div class="tl-item" data-era="modern">
+            <div class="tl-dot"></div>
+            <div class="tl-year">2019</div>
+            <div class="tl-title">checkra1n и checkm8</div>
+            <div class="tl-desc">Аппаратный эксплойт в BootROM. Неустраним обновлениями iOS. Поддержка A5–A11. JB становится стабильным, предсказуемым и независимым от патчей Apple.</div>
+          </div>
+          <div class="tl-item" data-era="modern">
+            <div class="tl-dot"></div>
+            <div class="tl-year">2020</div>
+            <div class="tl-title">unc0ver и Odyssey</div>
+            <div class="tl-desc">Расцвет semi-untethered инструментов. AltStore позволяет устанавливать JB без ПК. Sileo заменяет Cydia как современный пакетный менеджер.</div>
+          </div>
+          <div class="tl-item" data-era="latest">
+            <div class="tl-dot"></div>
+            <div class="tl-year">2022</div>
+            <div class="tl-title">Эра Rootless</div>
+            <div class="tl-desc">Dopamine и palera1n внедряют rootless-архитектуру. Система остаётся целостной, твики работают в изолированном пространстве. Безопасность и кастомизация находят баланс.</div>
+          </div>
+          <div class="tl-item" data-era="latest">
+            <div class="tl-dot"></div>
+            <div class="tl-year">2024–2026</div>
+            <div class="tl-title">TrollStore и sideloading</div>
+            <div class="tl-desc">Рост легальной установки IPA без JB. Apple смягчает политику под давлением регуляторов. JB смещается в сторону глубокой кастомизации и локальных AI-инструментов.</div>
+          </div>
+        </div>
+      </div>
     </section>
+  </main>
 
-    <!-- ФИЛЬТРЫ ПО ЭПОХАМ -->
-    <section class="section" style="padding-top:0;">
-        <div class="container">
-            <div class="news-filters" style="display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-bottom:60px;">
-                <button class="tweak-filter-btn active" data-filter="all">Все эпохи</button>
-                <button class="tweak-filter-btn" data-filter="classic">Классика (2007–2012)</button>
-                <button class="tweak-filter-btn" data-filter="golden">Золотая эра (2013–2016)</button>
-                <button class="tweak-filter-btn" data-filter="modern">Современность (2017–2025)</button>
-            </div>
-        </div>
-    </section>
-
-    <!-- TIMELINE -->
-    <section class="section" style="padding-top:0;">
-        <div class="container">
-            <div class="timeline-container" style="position:relative;max-width:900px;margin:0 auto;">
-
-                <!-- ЛИНИЯ -->
-                <div style="position:absolute;left:50%;transform:translateX(-50%);width:2px;height:100%;background:linear-gradient(180deg, var(--accent), var(--accent-2));"></div>
-
-                <!-- 2007 -->
-                <div class="timeline-item" data-era="classic" style="display:flex;justify-content:flex-end;padding-right:40px;margin-bottom:60px;position:relative;">
-                    <div style="position:absolute;left:50%;transform:translateX(-50%);width:20px;height:20px;border-radius:50%;background:var(--accent);border:4px solid var(--bg);z-index:1;"></div>
-                    <div class="glass-card" style="width:100%;max-width:400px;">
-                        <div style="font-size:32px;margin-bottom:12px;">📱</div>
-                        <div style="color:var(--accent);font-weight:700;margin-bottom:8px;">2007</div>
-                        <h3 style="margin-bottom:12px;">Выход iPhone 2G</h3>
-                        <p style="color:var(--text-soft);line-height:1.6;">
-                            Стив Джобс представляет первый iPhone. iOS (тогда iPhone OS) ещё не имеет App Store. 
-                            Эра jailbreak начинается практически сразу.
-                        </p>
-                    </div>
-                </div>
-
-                <!-- 2008 -->
-                <div class="timeline-item" data-era="classic" style="display:flex;justify-content:flex-start;padding-left:40px;margin-bottom:60px;position:relative;">
-                    <div style="position:absolute;left:50%;transform:translateX(-50%);width:20px;height:20px;border-radius:50%;background:var(--accent);border:4px solid var(--bg);z-index:1;"></div>
-                    <div class="glass-card" style="width:100%;max-width:400px;">
-                        <div style="font-size:32px;margin-bottom:12px;">🔓</div>
-                        <div style="color:var(--accent);font-weight:700;margin-bottom:8px;">2008</div>
-                        <h3 style="margin-bottom:12px;">Первые jailbreak-инструменты</h3>
-                        <p style="color:var(--text-soft);line-height:1.6;">
-                            Появляются первые инструменты для взлома: jailbreakme.com (через Safari), 
-                            PwnageTool и redsn0w. Cydia становится главным магазином твиков.
-                        </p>
-                    </div>
-                </div>
-
-                <!-- 2010 -->
-                <div class="timeline-item" data-era="classic" style="display:flex;justify-content:flex-end;padding-right:40px;margin-bottom:60px;position:relative;">
-                    <div style="position:absolute;left:50%;transform:translateX(-50%);width:20px;height:20px;border-radius:50%;background:var(--accent);border:4px solid var(--bg);z-index:1;"></div>
-                    <div class="glass-card" style="width:100%;max-width:400px;">
-                        <div style="font-size:32px;margin-bottom:12px;">👑</div>
-                        <div style="color:var(--accent);font-weight:700;margin-bottom:8px;">2010</div>
-                        <h3 style="margin-bottom:12px;">Золотая эра redsn0w</h3>
-                        <p style="color:var(--text-soft);line-height:1.6;">
-                            redsn0w становится самым популярным инструментом. Поддержка iPhone 3G, 3GS, 4. 
-                            Появляется untethered jailbreak для iOS 4.
-                        </p>
-                    </div>
-                </div>
-
-                <!-- 2013 -->
-                <div class="timeline-item" data-era="golden" style="display:flex;justify-content:flex-start;padding-left:40px;margin-bottom:60px;position:relative;">
-                    <div style="position:absolute;left:50%;transform:translateX(-50%);width:20px;height:20px;border-radius:50%;background:var(--accent-2);border:4px solid var(--bg);z-index:1;"></div>
-                    <div class="glass-card" style="width:100%;max-width:400px;">
-                        <div style="font-size:32px;margin-bottom:12px;">🎯</div>
-                        <div style="color:var(--accent-2);font-weight:700;margin-bottom:8px;">2013</div>
-                        <h3 style="margin-bottom:12px;">evasi0n — 1 клик</h3>
-                        <p style="color:var(--text-soft);line-height:1.6;">
-                            evasi0n революционизирует jailbreak — одна кнопка для взлома iOS 6. 
-                            Более 7 миллионов загрузок за первую неделю.
-                        </p>
-                    </div>
-                </div>
-
-                <!-- 2014 -->
-                <div class="timeline-item" data-era="golden" style="display:flex;justify-content:flex-end;padding-right:40px;margin-bottom:60px;position:relative;">
-                    <div style="position:absolute;left:50%;transform:translateX(-50%);width:20px;height:20px;border-radius:50%;background:var(--accent-2);border:4px solid var(--bg);z-index:1;"></div>
-                    <div class="glass-card" style="width:100%;max-width:400px;">
-                        <div style="font-size:32px;margin-bottom:12px;">🐼</div>
-                        <div style="color:var(--accent-2);font-weight:700;margin-bottom:8px;">2014</div>
-                        <h3 style="margin-bottom:12px;">Pangu для iOS 7</h3>
-                        <p style="color:var(--text-soft);line-height:1.6;">
-                            Китайская команда Pangu выпускает неожиданный jailbreak для iOS 7.1. 
-                            Первый крупный инструмент после evasi0n.
-                        </p>
-                    </div>
-                </div>
-
-                <!-- 2015 -->
-                <div class="timeline-item" data-era="golden" style="display:flex;justify-content:flex-start;padding-left:40px;margin-bottom:60px;position:relative;">
-                    <div style="position:absolute;left:50%;transform:translateX(-50%);width:20px;height:20px;border-radius:50%;background:var(--accent-2);border:4px solid var(--bg);z-index:1;"></div>
-                    <div class="glass-card" style="width:100%;max-width:400px;">
-                        <div style="font-size:32px;margin-bottom:12px;">🐯</div>
-                        <div style="color:var(--accent-2);font-weight:700;margin-bottom:8px;">2015</div>
-                        <h3 style="margin-bottom:12px;">TaiG для iOS 8</h3>
-                        <p style="color:var(--text-soft);line-height:1.6;">
-                            TaiG становится главным инструментом для iOS 8. Только Windows, 
-                            но очень стабильный и быстрый untethered jailbreak.
-                        </p>
-                    </div>
-                </div>
-
-                <!-- 2017 -->
-                <div class="timeline-item" data-era="modern" style="display:flex;justify-content:flex-end;padding-right:40px;margin-bottom:60px;position:relative;">
-                    <div style="position:absolute;left:50%;transform:translateX(-50%);width:20px;height:20px;border-radius:50%;background:#34c759;border:4px solid var(--bg);z-index:1;"></div>
-                    <div class="glass-card" style="width:100%;max-width:400px;">
-                        <div style="font-size:32px;margin-bottom:12px;">♟️</div>
-                        <div style="color:#34c759;font-weight:700;margin-bottom:8px;">2017</div>
-                        <h3 style="margin-bottom:12px;">checkra1n анонсирован</h3>
-                        <p style="color:var(--text-soft);line-height:1.6;">
-                            Команда checkra1n намекает на эксплойт аппаратного уровня. 
-                            Позже это станет checkm8 — неустранимая уязвимость.
-                        </p>
-                    </div>
-                </div>
-
-                <!-- 2019 -->
-                <div class="timeline-item" data-era="modern" style="display:flex;justify-content:flex-start;padding-left:40px;margin-bottom:60px;position:relative;">
-                    <div style="position:absolute;left:50%;transform:translateX(-50%);width:20px;height:20px;border-radius:50%;background:#34c759;border:4px solid var(--bg);z-index:1;"></div>
-                    <div class="glass-card" style="width:100%;max-width:400px;">
-                        <div style="font-size:32px;margin-bottom:12px;">💎</div>
-                        <div style="color:#34c759;font-weight:700;margin-bottom:8px;">2019</div>
-                        <h3 style="margin-bottom:12px;">checkm8 эксплойт</h3>
-                        <p style="color:var(--text-soft);line-height:1.6;">
-                            checkra1n выпускается публично. Аппаратная уязвимость в A5-A11, 
-                            которую Apple не может исправить. checkra1n будет работать вечно.
-                        </p>
-                    </div>
-                </div>
-
-                <!-- 2020 -->
-                <div class="timeline-item" data-era="modern" style="display:flex;justify-content:flex-end;padding-right:40px;margin-bottom:60px;position:relative;">
-                    <div style="position:absolute;left:50%;transform:translateX(-50%);width:20px;height:20px;border-radius:50%;background:#34c759;border:4px solid var(--bg);z-index:1;"></div>
-                    <div class="glass-card" style="width:100%;max-width:400px;">
-                        <div style="font-size:32px;margin-bottom:12px;">🔓</div>
-                        <div style="color:#34c759;font-weight:700;margin-bottom:8px;">2020</div>
-                        <h3 style="margin-bottom:12px;">unc0ver для iOS 13–14</h3>
-                        <p style="color:var(--text-soft);line-height:1.6;">
-                            unc0ver становится самым популярным инструментом для современных iOS. 
-                            Semi-untethered, установка через AltStore.
-                        </p>
-                    </div>
-                </div>
-
-                <!-- 2021 -->
-                <div class="timeline-item" data-era="modern" style="display:flex;justify-content:flex-start;padding-left:40px;margin-bottom:60px;position:relative;">
-                    <div style="position:absolute;left:50%;transform:translateX(-50%);width:20px;height:20px;border-radius:50%;background:#34c759;border:4px solid var(--bg);z-index:1;"></div>
-                    <div class="glass-card" style="width:100%;max-width:400px;">
-                        <div style="font-size:32px;margin-bottom:12px;">♉</div>
-                        <div style="color:#34c759;font-weight:700;margin-bottom:8px;">2021</div>
-                        <h3 style="margin-bottom:12px;">Taurine и Odyssey</h3>
-                        <p style="color:var(--text-soft);line-height:1.6;">
-                            Новые инструменты для iOS 13 и 14 с поддержкой Sileo и libhooker. 
-                            Эра Cydia постепенно заканчивается.
-                        </p>
-                    </div>
-                </div>
-
-                <!-- 2022 -->
-                <div class="timeline-item" data-era="modern" style="display:flex;justify-content:flex-end;padding-right:40px;margin-bottom:60px;position:relative;">
-                    <div style="position:absolute;left:50%;transform:translateX(-50%);width:20px;height:20px;border-radius:50%;background:#34c759;border:4px solid var(--bg);z-index:1;"></div>
-                    <div class="glass-card" style="width:100%;max-width:400px;">
-                        <div style="font-size:32px;margin-bottom:12px;">🍐</div>
-                        <div style="color:#34c759;font-weight:700;margin-bottom:8px;">2022</div>
-                        <h3 style="margin-bottom:12px;">palera1n для iOS 15</h3>
-                        <p style="color:var(--text-soft);line-height:1.6;">
-                            Первый стабильный jailbreak для iOS 15 на устройствах A8-A11. 
-                            Использует checkm8 + новый эксплойт.
-                        </p>
-                    </div>
-                </div>
-
-                <!-- 2023 -->
-                <div class="timeline-item" data-era="modern" style="display:flex;justify-content:flex-start;padding-left:40px;margin-bottom:60px;position:relative;">
-                    <div style="position:absolute;left:50%;transform:translateX(-50%);width:20px;height:20px;border-radius:50%;background:#34c759;border:4px solid var(--bg);z-index:1;"></div>
-                    <div class="glass-card" style="width:100%;max-width:400px;">
-                        <div style="font-size:32px;margin-bottom:12px;">💊</div>
-                        <div style="color:#34c759;font-weight:700;margin-bottom:8px;">2023</div>
-                        <h3 style="margin-bottom:12px;">Dopamine — Rootless эра</h3>
-                        <p style="color:var(--text-soft);line-height:1.6;">
-                            Dopamine представляет rootless jailbreak для iOS 15–16. 
-                            Новый стандарт безопасности — системный раздел не изменяется.
-                        </p>
-                    </div>
-                </div>
-
-                <!-- 2024 -->
-                <div class="timeline-item" data-era="modern" style="display:flex;justify-content:flex-end;padding-right:40px;margin-bottom:60px;position:relative;">
-                    <div style="position:absolute;left:50%;transform:translateX(-50%);width:20px;height:20px;border-radius:50%;background:#34c759;border:4px solid var(--bg);z-index:1;"></div>
-                    <div class="glass-card" style="width:100%;max-width:400px;">
-                        <div style="font-size:32px;margin-bottom:12px;">🔄</div>
-                        <div style="color:#34c759;font-weight:700;margin-bottom:8px;">2024</div>
-                        <h3 style="margin-bottom:12px;">TrollStore + JB комбо</h3>
-                        <p style="color:var(--text-soft);line-height:1.6;">
-                            TrollStore становится популярным способом установки IPA без компьютера. 
-                            Идеальное дополнение к jailbreak для подписи приложений.
-                        </p>
-                    </div>
-                </div>
-
-                <!-- 2025 -->
-                <div class="timeline-item" data-era="modern" style="display:flex;justify-content:flex-start;padding-left:40px;margin-bottom:60px;position:relative;">
-                    <div style="position:absolute;left:50%;transform:translateX(-50%);width:20px;height:20px;border-radius:50%;background:#34c759;border:4px solid var(--bg);z-index:1;"></div>
-                    <div class="glass-card" style="width:100%;max-width:400px;">
-                        <div style="font-size:32px;margin-bottom:12px;">🚀</div>
-                        <div style="color:#34c759;font-weight:700;margin-bottom:8px;">2025</div>
-                        <h3 style="margin-bottom:12px;">JB Hub 2025</h3>
-                        <p style="color:var(--text-soft);line-height:1.6;">
-                            Запуск Jailbreak Hub 2025 — полной базы знаний о jailbreak. 
-                            От iPhone 2G до iPhone 11, от redsn0w до Dopamine.
-                        </p>
-                    </div>
-                </div>
-
-            </div>
-        </div>
-    </section>
-
-    <!-- СТАТИСТИКА -->
-    <section class="section">
-        <div class="container">
-            <h2 class="section-title">📊 В цифрах</h2>
-            <div class="grid-3">
-                <div class="glass-card counter-card" style="text-align:center;">
-                    <div class="counter-number" data-target="18">0</div>
-                    <div class="counter-label">Лет jailbreak</div>
-                </div>
-                <div class="glass-card counter-card" style="text-align:center;">
-                    <div class="counter-number" data-target="50">0</div>
-                    <div class="counter-label">Крупных инструментов</div>
-                </div>
-                <div class="glass-card counter-card" style="text-align:center;">
-                    <div class="counter-number" data-target="100">0</div>
-                    <div class="counter-label">Миллионов пользователей</div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <footer class="footer">
-        <div class="container">
-            <p>JB Hub 2025 — Только в образовательных целях</p>
-        </div>
-    </footer>
-
-    <script src="script.js"></script>
-    <script>
-        // Фильтры эпох
-        document.querySelectorAll('[data-filter]').forEach(btn => {
-            btn.addEventListener('click', () => {
-                document.querySelectorAll('[data-filter]').forEach(b => b.classList.remove('active'));
-                btn.classList.add('active');
-                const filter = btn.dataset.filter;
-                document.querySelectorAll('.timeline-item').forEach(item => {
-                    item.style.display = filter === 'all' || item.dataset.era === filter ? '' : 'none';
-                });
-            });
-        });
-
-        // Анимация счётчиков
-        const counters = document.querySelectorAll('.counter-number');
-        let counted = false;
-        const counterObs = new IntersectionObserver(entries => {
-            if (entries[0].isIntersecting && !counted) {
-                counted = true;
-                counters.forEach(counter => {
-                    const target = parseInt(counter.dataset.target || '0');
-                    let current = 0;
-                    const step = Math.ceil(target / 40);
-                    const timer = setInterval(() => {
-                        current += step;
-                        if (current >= target) {
-                            current = target;
-                            clearInterval(timer);
-                        }
-                        counter.textContent = current + '+';
-                    }, 40);
-                });
-            }
-        });
-        if (counters.length) counterObs.observe(counters[0]);
-    </script>
+  <footer class="footer">
+    <div class="container"><p>© 2026 JB Hub — Только в образовательных целях</p></div>
+  </footer>
+  <script src="script.js"></script>
 </body>
 </html>

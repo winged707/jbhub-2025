@@ -1,256 +1,1290 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="ru" dir="ltr">
 <head>
-    <meta charset="UTF-8">
-    <title>О проекте — Jailbreak Hub 2025</title>
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="style.css">
+  <!-- =========================================
+       META & SEO CONFIGURATION
+       ========================================= -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="theme-color" content="#0b0b12">
+  <meta name="color-scheme" content="dark">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="format-detection" content="telephone=no">
+  
+  <!-- SEO & Open Graph -->
+  <title>О проекте — Jailbreak Hub 2026</title>
+  <meta name="description" content="Jailbreak Hub — образовательная платформа о jailbreak iOS. Миссия, архитектура, безопасность, дорожная карта, команда и принципы работы. 2026 Edition.">
+  <meta name="keywords" content="jailbreak hub, о проекте, jailbreak ios, безопасность, гайды, твики, rootless, dopamine, palera1n, checkra1n, образовательный ресурс">
+  <meta name="author" content="Andrei (Winged707)">
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+  <link rel="canonical" href="https://jbhub.dev/about.html">
+  
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="О проекте — Jailbreak Hub 2026">
+  <meta property="og:description" content="Структурированная база знаний, гайды, статусы подписей и планы развития JB Hub. Безопасно, бесплатно, прозрачно.">
+  <meta property="og:url" content="https://jbhub.dev/about.html">
+  <meta property="og:site_name" content="Jailbreak Hub">
+  <meta property="og:locale" content="ru_RU">
+  
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="О проекте — Jailbreak Hub 2026">
+  <meta name="twitter:description" content="Образовательная платформа о jailbreak iOS. Миссия, архитектура, безопасность и дорожная карта.">
+  
+  <!-- Favicon -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔓</text></svg>">
+  <link rel="apple-touch-icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔓</text></svg>">
+  
+  <!-- Preconnect & Performance -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="dns-prefetch" href="https://t.me">
+  <link rel="dns-prefetch" href="https://github.com">
+  
+  <!-- External Styles -->
+  <link rel="stylesheet" href="style.css">
+  
+  <!-- JSON-LD Structured Data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "name": "Jailbreak Hub",
+    "url": "https://jbhub.dev",
+    "description": "Образовательная платформа о jailbreak iOS. Миссия, архитектура, безопасность и дорожная карта.",
+    "author": {
+      "@type": "Person",
+      "name": "Andrei",
+      "url": "https://winged707.github.io/Winged-Portfolio/"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "Jailbreak Hub",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔓</text></svg>"
+      }
+    },
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": "https://jbhub.dev/about.html"
+    }
+  }
+  </script>
+
+  <!-- =========================================
+       CRITICAL CSS (Above-the-fold & Core System)
+       ========================================= -->
+  <style>
+    /* =========================================
+       CSS VARIABLES & DESIGN TOKENS
+       ========================================= */
+    :root {
+      /* Colors */
+      --bg-primary: #0b0b12;
+      --bg-secondary: #11111a;
+      --bg-tertiary: #161622;
+      --surface-glass: rgba(255, 255, 255, 0.03);
+      --surface-glass-hover: rgba(255, 255, 255, 0.06);
+      --border-subtle: rgba(255, 255, 255, 0.08);
+      --border-accent: rgba(79, 140, 255, 0.25);
+      --border-warning: rgba(255, 159, 10, 0.25);
+      --border-success: rgba(52, 199, 89, 0.25);
+      
+      /* Typography */
+      --text-primary: #ffffff;
+      --text-secondary: rgba(255, 255, 255, 0.75);
+      --text-tertiary: rgba(255, 255, 255, 0.45);
+      --text-accent: #4f8cff;
+      --text-warning: #ff9f0a;
+      --text-success: #34c759;
+      
+      /* Spacing */
+      --space-xs: 4px;
+      --space-sm: 8px;
+      --space-md: 16px;
+      --space-lg: 24px;
+      --space-xl: 32px;
+      --space-2xl: 48px;
+      --space-3xl: 64px;
+      --space-4xl: 96px;
+      
+      /* Radius */
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --radius-xl: 20px;
+      --radius-2xl: 24px;
+      --radius-full: 9999px;
+      
+      /* Shadows */
+      --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.2);
+      --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.35);
+      --shadow-lg: 0 16px 48px rgba(0, 0, 0, 0.5);
+      --shadow-glow: 0 0 24px rgba(79, 140, 255, 0.15);
+      
+      /* Transitions */
+      --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+      --ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
+      --duration-fast: 0.15s;
+      --duration-normal: 0.25s;
+      --duration-slow: 0.4s;
+      --duration-slower: 0.6s;
+      
+      /* Layout */
+      --container-max: 1200px;
+      --container-padding: 24px;
+      --header-height: 72px;
+      --z-base: 1;
+      --z-dropdown: 100;
+      --z-sticky: 200;
+      --z-overlay: 1000;
+      --z-modal: 2000;
+      --z-toast: 3000;
+      --z-preloader: 9999;
+    }
+
+    /* =========================================
+       RESET & BASE STYLES
+       ========================================= */
+    *, *::before, *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+    
+    html {
+      scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
+      text-size-adjust: 100%;
+      font-size: 16px;
+    }
+    
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      overflow-x: hidden;
+      min-height: 100vh;
+      text-rendering: optimizeLegibility;
+    }
+    
+    img, svg, video, canvas, audio, iframe, embed, object {
+      display: block;
+      max-width: 100%;
+      height: auto;
+    }
+    
+    a {
+      color: inherit;
+      text-decoration: none;
+      transition: color var(--duration-fast) var(--ease-out);
+    }
+    
+    button {
+      font: inherit;
+      cursor: pointer;
+      border: none;
+      background: none;
+      color: inherit;
+      padding: 0;
+    }
+    
+    ul, ol {
+      list-style: none;
+    }
+    
+    /* =========================================
+       UTILITY CLASSES
+       ========================================= */
+    .container {
+      width: 100%;
+      max-width: var(--container-max);
+      margin: 0 auto;
+      padding: 0 var(--container-padding);
+    }
+    
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+    
+    .text-center { text-align: center; }
+    .text-left { text-align: left; }
+    .text-right { text-align: right; }
+    
+    .flex { display: flex; }
+    .flex-col { flex-direction: column; }
+    .items-center { align-items: center; }
+    .justify-center { justify-content: center; }
+    .justify-between { justify-content: space-between; }
+    .gap-sm { gap: var(--space-sm); }
+    .gap-md { gap: var(--space-md); }
+    .gap-lg { gap: var(--space-lg); }
+    .flex-wrap { flex-wrap: wrap; }
+    
+    .grid { display: grid; }
+    .grid-cols-1 { grid-template-columns: repeat(1, 1fr); }
+    .grid-cols-2 { grid-template-columns: repeat(2, 1fr); }
+    .grid-cols-3 { grid-template-columns: repeat(3, 1fr); }
+    .gap-grid { gap: var(--space-lg); }
+    
+    .mt-sm { margin-top: var(--space-sm); }
+    .mt-md { margin-top: var(--space-md); }
+    .mt-lg { margin-top: var(--space-lg); }
+    .mt-xl { margin-top: var(--space-xl); }
+    .mt-2xl { margin-top: var(--space-2xl); }
+    .mt-3xl { margin-top: var(--space-3xl); }
+    .mb-sm { margin-bottom: var(--space-sm); }
+    .mb-md { margin-bottom: var(--space-md); }
+    .mb-lg { margin-bottom: var(--space-lg); }
+    .mb-xl { margin-bottom: var(--space-xl); }
+    .mb-2xl { margin-bottom: var(--space-2xl); }
+    
+    .p-sm { padding: var(--space-sm); }
+    .p-md { padding: var(--space-md); }
+    .p-lg { padding: var(--space-lg); }
+    .p-xl { padding: var(--space-xl); }
+    .p-2xl { padding: var(--space-2xl); }
+    
+    .rounded-sm { border-radius: var(--radius-sm); }
+    .rounded-md { border-radius: var(--radius-md); }
+    .rounded-lg { border-radius: var(--radius-lg); }
+    .rounded-xl { border-radius: var(--radius-xl); }
+    .rounded-2xl { border-radius: var(--radius-2xl); }
+    
+    .font-bold { font-weight: 700; }
+    .font-extrabold { font-weight: 800; }
+    .font-black { font-weight: 900; }
+    
+    .text-sm { font-size: 0.875rem; }
+    .text-base { font-size: 1rem; }
+    .text-lg { font-size: 1.125rem; }
+    .text-xl { font-size: 1.25rem; }
+    .text-2xl { font-size: 1.5rem; }
+    .text-3xl { font-size: 1.875rem; }
+    .text-4xl { font-size: 2.25rem; }
+    
+    .text-secondary { color: var(--text-secondary); }
+    .text-tertiary { color: var(--text-tertiary); }
+    .text-accent { color: var(--text-accent); }
+    .text-warning { color: var(--text-warning); }
+    .text-success { color: var(--text-success); }
+    
+    .bg-glass { background: var(--surface-glass); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); }
+    .border-subtle { border: 1px solid var(--border-subtle); }
+    .border-accent { border: 1px solid var(--border-accent); }
+    
+    .transition-fast { transition: all var(--duration-fast) var(--ease-out); }
+    .transition-normal { transition: all var(--duration-normal) var(--ease-out); }
+    .transition-slow { transition: all var(--duration-slow) var(--ease-out); }
+    
+    .hover-lift:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); }
+    .hover-glow:hover { box-shadow: var(--shadow-glow); border-color: var(--border-accent); }
+    
+    /* =========================================
+       ANIMATIONS & KEYFRAMES
+       ========================================= */
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    
+    @keyframes slideUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    
+    @keyframes scaleIn {
+      from { opacity: 0; transform: scale(0.95); }
+      to { opacity: 1; transform: scale(1); }
+    }
+    
+    @keyframes pulseGlow {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(79, 140, 255, 0.2); }
+      50% { box-shadow: 0 0 0 12px rgba(79, 140, 255, 0); }
+    }
+    
+    @keyframes shimmer {
+      0% { background-position: -200% 0; }
+      100% { background-position: 200% 0; }
+    }
+    
+    .animate-fade { animation: fadeIn var(--duration-slow) var(--ease-out) forwards; }
+    .animate-slide { animation: slideUp var(--duration-slower) var(--ease-out) forwards; }
+    .animate-scale { animation: scaleIn var(--duration-normal) var(--ease-out) forwards; }
+    
+    /* Staggered animation delays */
+    .delay-100 { animation-delay: 0.1s; }
+    .delay-200 { animation-delay: 0.2s; }
+    .delay-300 { animation-delay: 0.3s; }
+    .delay-400 { animation-delay: 0.4s; }
+    .delay-500 { animation-delay: 0.5s; }
+    .delay-600 { animation-delay: 0.6s; }
+    
+    /* =========================================
+       COMPONENT: EXPANDABLE TEXT
+       ========================================= */
+    .expandable-wrapper {
+      position: relative;
+      overflow: hidden;
+      transition: max-height var(--duration-slower) var(--ease-in-out);
+    }
+    
+    .expandable-content {
+      transition: opacity var(--duration-normal) var(--ease-out);
+    }
+    
+    .expandable-mask {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 120px;
+      background: linear-gradient(to bottom, transparent, var(--bg-primary));
+      pointer-events: none;
+      transition: opacity var(--duration-normal) var(--ease-out);
+    }
+    
+    .expandable-wrapper.expanded .expandable-mask {
+      opacity: 0;
+      pointer-events: none;
+    }
+    
+    .expand-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      padding: var(--space-sm) var(--space-md);
+      margin-top: var(--space-md);
+      background: var(--surface-glass);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-full);
+      color: var(--text-accent);
+      font-size: 0.875rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all var(--duration-fast) var(--ease-out);
+    }
+    
+    .expand-toggle:hover {
+      background: var(--surface-glass-hover);
+      border-color: var(--border-accent);
+      transform: translateY(-1px);
+    }
+    
+    .expand-toggle:focus-visible {
+      outline: 2px solid var(--text-accent);
+      outline-offset: 2px;
+    }
+    
+    .expand-icon {
+      transition: transform var(--duration-normal) var(--ease-out);
+    }
+    
+    .expandable-wrapper.expanded .expand-icon {
+      transform: rotate(180deg);
+    }
+    
+    /* =========================================
+       COMPONENT: GLASS CARD (FIXED)
+       ========================================= */
+    .glass-card {
+      position: relative;
+      background: var(--surface-glass);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-xl);
+      padding: var(--space-xl);
+      transition: all var(--duration-normal) var(--ease-out);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    
+    .glass-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      padding: 1px;
+      background: linear-gradient(135deg, rgba(79, 140, 255, 0.15), rgba(168, 85, 247, 0.15));
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity var(--duration-normal) var(--ease-out);
+    }
+    
+    .glass-card:hover::before {
+      opacity: 1;
+    }
+    
+    .glass-card:hover {
+      transform: translateY(-6px);
+      border-color: var(--border-accent);
+      box-shadow: var(--shadow-lg);
+    }
+    
+    .card-header {
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+      margin-bottom: var(--space-sm);
+    }
+    
+    .card-icon {
+      width: 48px;
+      height: 48px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(79, 140, 255, 0.1);
+      border: 1px solid var(--border-accent);
+      border-radius: var(--radius-md);
+      font-size: 1.5rem;
+      flex-shrink: 0;
+    }
+    
+    .card-title {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      line-height: 1.3;
+    }
+    
+    .card-body {
+      color: var(--text-secondary);
+      font-size: 0.9375rem;
+      line-height: 1.65;
+      flex-grow: 1;
+    }
+    
+    .card-footer {
+      margin-top: auto;
+      padding-top: var(--space-md);
+      border-top: 1px solid var(--border-subtle);
+    }
+    
+    /* =========================================
+       COMPONENT: BADGES & STATUS
+       ========================================= */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: var(--radius-full);
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      white-space: nowrap;
+    }
+    
+    .badge-active { background: rgba(52, 199, 89, 0.12); color: var(--text-success); border: 1px solid var(--border-success); }
+    .badge-planned { background: rgba(79, 140, 255, 0.12); color: var(--text-accent); border: 1px solid var(--border-accent); }
+    .badge-research { background: rgba(168, 85, 247, 0.12); color: #bf5af2; border: 1px solid rgba(168, 85, 247, 0.25); }
+    .badge-warning { background: rgba(255, 159, 10, 0.12); color: var(--text-warning); border: 1px solid var(--border-warning); }
+    
+    /* =========================================
+       COMPONENT: FAQ ACCORDION
+       ========================================= */
+    .faq-item {
+      background: var(--surface-glass);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      margin-bottom: var(--space-md);
+      overflow: hidden;
+      transition: border-color var(--duration-fast) var(--ease-out);
+    }
+    
+    .faq-item:hover {
+      border-color: var(--border-accent);
+    }
+    
+    .faq-trigger {
+      width: 100%;
+      padding: var(--space-lg);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      background: transparent;
+      color: var(--text-primary);
+      font-size: 1rem;
+      font-weight: 600;
+      text-align: left;
+      cursor: pointer;
+      transition: background var(--duration-fast) var(--ease-out);
+    }
+    
+    .faq-trigger:hover {
+      background: var(--surface-glass-hover);
+    }
+    
+    .faq-trigger:focus-visible {
+      outline: 2px solid var(--text-accent);
+      outline-offset: -2px;
+    }
+    
+    .faq-icon {
+      width: 24px;
+      height: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      background: rgba(79, 140, 255, 0.1);
+      color: var(--text-accent);
+      font-size: 1.25rem;
+      transition: transform var(--duration-normal) var(--ease-out);
+      flex-shrink: 0;
+    }
+    
+    .faq-item[aria-expanded="true"] .faq-icon {
+      transform: rotate(45deg);
+    }
+    
+    .faq-panel {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height var(--duration-slower) var(--ease-in-out), padding var(--duration-normal) var(--ease-out);
+      padding: 0 var(--space-lg);
+    }
+    
+    .faq-item[aria-expanded="true"] .faq-panel {
+      max-height: 500px;
+      padding: 0 var(--space-lg) var(--space-lg);
+    }
+    
+    .faq-content {
+      color: var(--text-secondary);
+      font-size: 0.9375rem;
+      line-height: 1.65;
+    }
+    
+    /* =========================================
+       COMPONENT: ROADMAP PHASE
+       ========================================= */
+    .roadmap-phase {
+      background: var(--surface-glass);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-xl);
+      padding: var(--space-xl);
+      transition: all var(--duration-normal) var(--ease-out);
+    }
+    
+    .roadmap-phase:hover {
+      border-color: var(--border-accent);
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-md);
+    }
+    
+    .phase-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      margin-bottom: var(--space-lg);
+      padding-bottom: var(--space-md);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+    
+    .phase-title {
+      font-size: 1.125rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    
+    .roadmap-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    
+    .roadmap-item {
+      position: relative;
+      padding-left: var(--space-lg);
+      color: var(--text-secondary);
+      font-size: 0.875rem;
+      line-height: 1.5;
+    }
+    
+    .roadmap-item::before {
+      content: "▹";
+      position: absolute;
+      left: 0;
+      color: var(--text-accent);
+      font-weight: 700;
+    }
+    
+    /* =========================================
+       RESPONSIVE BREAKPOINTS
+       ========================================= */
+    @media (max-width: 1024px) {
+      .grid-cols-3 { grid-template-columns: repeat(2, 1fr); }
+      .container { padding: 0 var(--space-lg); }
+    }
+    
+    @media (max-width: 768px) {
+      :root { --header-height: 64px; }
+      .grid-cols-2, .grid-cols-3 { grid-template-columns: 1fr; }
+      .glass-card { padding: var(--space-lg); }
+      .card-header { flex-direction: column; align-items: flex-start; gap: var(--space-sm); }
+      .phase-header { flex-direction: column; align-items: flex-start; }
+      .text-4xl { font-size: 1.875rem; }
+      .text-3xl { font-size: 1.5rem; }
+    }
+    
+    @media (max-width: 480px) {
+      .container { padding: 0 var(--space-md); }
+      .glass-card { padding: var(--space-md); border-radius: var(--radius-lg); }
+      .expand-toggle { width: 100%; justify-content: center; }
+    }
+    
+    /* =========================================
+       ACCESSIBILITY & PREFERENCES
+       ========================================= */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+    
+    @media (prefers-contrast: high) {
+      :root {
+        --border-subtle: rgba(255, 255, 255, 0.25);
+        --text-secondary: rgba(255, 255, 255, 0.9);
+        --text-tertiary: rgba(255, 255, 255, 0.7);
+      }
+    }
+    
+    /* Focus visible polyfill behavior */
+    :focus-visible {
+      outline: 2px solid var(--text-accent);
+      outline-offset: 2px;
+    }
+    
+    /* Print styles */
+    @media print {
+      body { background: #fff; color: #000; }
+      .glass-card { background: #f5f5f5; border: 1px solid #ccc; box-shadow: none; backdrop-filter: none; }
+      .expandable-mask, .expand-toggle, .preloader, .scroll-progress { display: none !important; }
+    }
+  </style>
 </head>
+
 <body>
+  <!-- =========================================
+       PRELOADER & SCROLL PROGRESS
+       ========================================= -->
+  <div class="preloader" id="preloader" role="status" aria-label="Загрузка страницы">
+    <div class="preloader-icon">🔓</div>
+    <div class="preloader-text">JB HUB</div>
+  </div>
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
 
-    <div class="preloader">
-        <div class="preloader-icon">🔓</div>
-        <div class="preloader-text">JB Hub</div>
+  <!-- =========================================
+       HEADER & NAVIGATION
+       ========================================= -->
+  <header class="header" id="header">
+    <div class="container header-inner">
+      <a href="index.html" class="logo" aria-label="Jailbreak Hub - Главная">🔓 JB Hub</a>
+      
+      <button class="burger" id="burger" aria-label="Открыть меню" aria-expanded="false" aria-controls="mobileNav">
+        <span></span><span></span><span></span>
+      </button>
+      
+    <!-- HEADER -->
+  <header class="header">
+    <div class="container header-inner">
+      <a href="index.html" class="logo">🔓 JB Hub</a>
+      <nav class="nav">
+        <a href="index.html">Главная</a>
+        <a href="models.html">Модели</a>
+        <a href="tutorials.html">Гайды</a>
+        <a href="tweaks.html">Твики</a>
+        <div class="nav-dropdown">
+          <button class="nav-dropdown-btn">Ещё ▾</button>
+          <div class="nav-dropdown-content">
+            <a href="about.html">📖 О проекте</a>
+            <a href="news.html">📰 Новости</a>
+            <a href="timeline.html">📜 История JB</a>
+            <a href="stats.html">📊 Статистика</a>
+            <a href="downgrade.html">🔄 Откат</a>
+            <a href="bypass.html">🛡️ Обход детекта</a>
+            <a href="backup.html">💾 Бэкап</a>
+            <a href="simulator.html">🎮 Симулятор</a>
+            <a href="changelog.html" class="active">📋 Changelog</a>
+          </div>
+        </div>
+      </nav>
+      <div class="header-actions">
+        <div class="search-container"><span class="search-icon">🔍</span><input type="text" class="search-input" placeholder="Поиск..."></div>
+      </div>
     </div>
+  </header>
 
-      <header class="header">
-        <div class="container header-inner">
-            <a href="index.html" class="logo">🔓 JB <span>Hub</span></a>
-            <nav class="nav">
-                <a href="index.html">Главная</a>
-                <a href="models.html">Модели</a>
-                <a href="tutorials.html">Гайды</a>
-                <a href="tweaks.html">Твики</a>
-                <div class="nav-dropdown">
-                    <button class="nav-dropdown-btn">Ещё <span style="font-size:10px;margin-left:4px;">▼</span></button>
-                    <div class="nav-dropdown-content">
-                        <a href="about.html">📖 О проекте</a>
-                        <a href="news.html">📰 Новости</a>
-                        <a href="timeline.html">📜 История</a>
-                        <a href="stats.html">📊 Статистика</a>
-                        <a href="bypass.html">🛡️ Обход детекта</a>
-                        <a href="backup.html" class="active">💾 Бэкап</a>
-                    </div>
-                </div>
-                <a href="index.html#repos">Репо</a>
-            </nav>
-        </div>
-    </header>
+  <!-- Mobile Navigation Overlay -->
+  <div class="mobile-nav" id="mobileNav" aria-hidden="true" role="dialog" aria-label="Мобильное меню">
+    <a href="index.html">Главная</a>
+    <a href="models.html">Модели</a>
+    <a href="tutorials.html">Гайды</a>
+    <a href="tweaks.html">Твики</a>
+    <a href="about.html" class="active">📖 О проекте</a>
+    <a href="news.html">📰 Новости</a>
+    <a href="timeline.html">📜 История</a>
+    <a href="stats.html">📊 Статистика</a>
+    <a href="downgrade.html">🔄 Откат</a>
+    <a href="bypass.html">🛡️ Обход детекта</a>
+    <a href="backup.html">💾 Бэкап</a>
+  </div>
 
-    <section class="hero">
-        <div class="container">
-            <div class="hero-badge">ℹ️ About Us</div>
-            <h1>О <span>Проекте</span></h1>
-            <p class="hero-subtitle">Всё, что нужно знать о Jailbreak Hub 2025</p>
-        </div>
+  <!-- =========================================
+       MAIN CONTENT
+       ========================================= -->
+  <main id="mainContent">
+    <!-- Hero Section -->
+    <section class="about-hero" aria-labelledby="aboutHeroTitle">
+      <div class="container">
+        <h1 id="aboutHeroTitle" class="text-4xl font-black text-center mb-md animate-fade">О проекте Jailbreak Hub</h1>
+        <p class="text-lg text-secondary text-center max-w-3xl mx-auto animate-fade delay-100">
+          Образовательная платформа, созданная для структурирования, сохранения и безопасного распространения знаний о модификации iOS. Мы объединяем техническую точность, прозрачную методологию и уважение к пользовательскому выбору.
+        </p>
+        <div class="about-divider mx-auto mt-lg animate-fade delay-200"></div>
+      </div>
     </section>
 
-    <!-- ЧТО ТАКОЕ JB HUB -->
-    <section class="section">
-        <div class="container">
-            <div class="glass-card" style="padding:40px;margin-bottom:30px;">
-                <h2 style="margin-bottom:20px;">🔓 Что такое JB Hub?</h2>
-                <p style="color:var(--text-soft);line-height:1.8;margin-bottom:20px;">
-                    <strong>Jailbreak Hub 2025</strong> — это премиальная база знаний о jailbreak для устройств iPhone. 
-                    Мы собрали всю информацию в одном месте: от классических инструментов эпохи iOS 6 до современных 
-                    rootless-решений для iOS 17.
+    <div class="container">
+      <!-- =========================================
+           EXPANDABLE ABOUT SECTION
+           ========================================= -->
+      <section class="mb-3xl" aria-labelledby="aboutSummaryTitle">
+        <div class="glass-card p-2xl">
+          <h2 id="aboutSummaryTitle" class="text-2xl font-bold mb-md">🔓 Что такое JB Hub?</h2>
+          
+          <div class="expandable-wrapper" id="aboutExpandable" data-state="collapsed">
+            <div class="expandable-content">
+              <p class="text-base text-secondary mb-md">
+                <strong class="text-primary">Jailbreak Hub</strong> — это не просто сайт, а масштабная образовательная инициатива, возникшая из простой, но важной потребности: навести порядок в хаосе. Экосистема jailbreak долгое время существовала в виде разрозненных форумов, устаревших гайдов и противоречивых инструкций. Мы решили создать единый, технически выверенный и безопасный ресурс, где каждый шаг проверен, каждая версия iOS учтена, а каждый риск озвучен заранее.
+              </p>
+              <p class="text-base text-secondary mb-md">
+                Мы не продаём инструменты, не распространяем пиратский контент и не призываем к нарушению лицензионных соглашений. Наша цель — образование. Мы объясняем, как работают эксплойты, почему одни решения требуют ПК, а другие работают на устройстве, и как минимизировать риски при работе с системными разделами iOS.
+              </p>
+              
+              <!-- Hidden full content -->
+              <div class="expandable-full" aria-hidden="true">
+                <p class="text-base text-secondary mb-md">
+                  Проект построен на принципах производительности, доступности и независимости. Мы используем чистый HTML5, CSS3 с переменными и glassmorphism-системой, и vanilla JavaScript без тяжёлых фреймворков. Это гарантирует мгновенную загрузку даже на старых устройствах и стабильную работу без интернета после первого визита. Все данные о прогрессе, избранных твиках и оценках хранятся локально через localStorage. Мы не собираем персональные данные, не используем трекеры и не передаём информацию третьим лицам. Ваша приватность — приоритет архитектуры.
                 </p>
-                <p style="color:var(--text-soft);line-height:1.8;">
-                    Наша миссия — сделать информацию о jailbreak доступной, структурированной и безопасной. 
-                    Мы не призываем к взлому устройств, а предоставляем образовательный ресурс для тех, 
-                    кто хочет изучить возможности своей техники глубже.
+                <p class="text-base text-secondary mb-md">
+                  База знаний обновляется вручную при каждом значимом событии: выходе нового инструмента, закрытии подписей Apple, изменении статусов совместимости или появлении критических патчей безопасности. Мы проверяем информацию по нескольким источникам: официальным репозиториям, GitHub-релизам, тестам комьюнити и личному опыту. Каждый гайд проходит трёхэтапную проверку: техническая корректность шагов, актуальность версий iOS/чипов, и наличие предупреждений о рисках. Если инструмент устарел или больше не поддерживается, мы честно указываем это в статусе.
                 </p>
+                <p class="text-base text-secondary mb-md">
+                  Мы верим, что право пользователя на изучение собственного устройства должно сопровождаться технической грамотностью и ответственностью. Jailbreak Hub сочетает современные веб-стандарты, минималистичный интерфейс в стиле Apple/Linear и глубокую техническую базу. Мы постоянно отслеживаем релизы инструментов вроде Dopamine, palera1n и checkra1n, обновляем статусы подписей iOS и адаптируем инструкции под новые патчи безопасности. Наша философия проста: знания должны быть свободными, но их применение — осознанным. Мы строим мост между кастомизацией и профессиональной IT-грамотностью, помогая каждому пользователю принимать взвешенные решения о своём устройстве.
+                </p>
+                <p class="text-base text-secondary mb-md">
+                  Комьюнити — это ядро проекта. Мы не просто публикуем информацию, мы создаём среду для обмена опытом, тестирования гипотез и коллективного решения проблем. Каждый комментарий, каждый отчёт об ошибке и каждый предложенный твик делает платформу точнее. Мы открыты к контрибьюциям, техническим коллаборациям и прозрачному диалогу. Jailbreak Hub — это живой архив, который растёт вместе с экосистемой iOS.
+                </p>
+              </div>
             </div>
-
-            <div class="grid-3">
-                <div class="glass-card">
-                    <div style="font-size:32px;margin-bottom:16px;">📚</div>
-                    <h3>База знаний</h3>
-                    <p style="color:var(--text-soft);margin-top:10px;">
-                        20+ моделей iPhone, 11 инструментов, 60+ твиков — всё в одном месте с подробными гайдами.
-                    </p>
-                </div>
-                <div class="glass-card">
-                    <div style="font-size:32px;margin-bottom:16px;">🛡️</div>
-                    <h3>Безопасность</h3>
-                    <p style="color:var(--text-soft);margin-top:10px;">
-                        Только проверенные источники, официальные сайты инструментов и предупреждения о рисках.
-                    </p>
-                </div>
-                <div class="glass-card">
-                    <div style="font-size:32px;margin-bottom:16px;">🔄</div>
-                    <h3>Актуальность</h3>
-                    <p style="color:var(--text-soft);margin-top:10px;">
-                        Регулярные обновления базы при выходе новых инструментов и закрытии подписей iOS.
-                    </p>
-                </div>
-            </div>
+            
+            <div class="expandable-mask" aria-hidden="true"></div>
+          </div>
+          
+          <button class="expand-toggle" id="expandBtn" aria-expanded="false" aria-controls="aboutExpandable">
+            <span class="expand-label">Читать полностью</span>
+            <span class="expand-icon" aria-hidden="true">↓</span>
+          </button>
         </div>
-    </section>
+      </section>
 
-    <!-- КОМАНДА -->
-    <section class="section">
-        <div class="container">
-            <h2 class="section-title">👥 Команда</h2>
-            <div class="section-subtitle">Кто стоит за проектом</div>
-
-            <div class="grid-3">
-                <div class="glass-card" style="text-align:center;">
-                    <div style="font-size:48px;margin-bottom:16px;">👨‍</div>
-                    <h3>Разработчик</h3>
-                    <p style="color:var(--text-soft);margin-top:10px;">Создание сайта, архитектура, дизайн</p>
-                </div>
-                <div class="glass-card" style="text-align:center;">
-                    <div style="font-size:48px;margin-bottom:16px;">🔬</div>
-                    <h3>Исследователь</h3>
-                    <p style="color:var(--text-soft);margin-top:10px;">Тестирование инструментов, проверка совместимости</p>
-                </div>
-                <div class="glass-card" style="text-align:center;">
-                    <div style="font-size:48px;margin-bottom:16px;">📝</div>
-                    <h3>Редактор</h3>
-                    <p style="color:var(--text-soft);margin-top:10px;">Написание гайдов, переводы, контент</p>
-                </div>
-            </div>
+      <!-- =========================================
+           MISSION & ARCHITECTURE GRID
+           ========================================= -->
+      <section class="grid grid-cols-3 gap-grid mb-3xl" aria-labelledby="missionGridTitle">
+        <h2 id="missionGridTitle" class="sr-only">Миссия и Архитектура</h2>
+        
+        <div class="glass-card animate-slide delay-100">
+          <div class="card-header">
+            <div class="card-icon" aria-hidden="true">🎯</div>
+            <h3 class="card-title">Миссия и Философия</h3>
+          </div>
+          <div class="card-body">
+            <p>Сделать jailbreak-знания структурированными, безопасными и доступными для каждого уровня подготовки. Мы фокусируемся на образовательной ценности, а не на призывах к взлому.</p>
+          </div>
         </div>
-    </section>
-
-    <!-- ДИСКЛЕЙМЕР (ВАЖНО!) -->
-    <section class="section">
-        <div class="container">
-            <div class="glass-card" style="border-color:rgba(255,69,58,0.3);background:rgba(255,69,58,0.05);">
-                <h2 style="color:#ff453a;margin-bottom:20px;">⚠️ Важное предупреждение</h2>
-                <div style="color:var(--text-soft);line-height:1.8;">
-                    <p style="margin-bottom:16px;">
-                        <strong>Jailbreak Hub 2025</strong> создан исключительно в <strong>образовательных целях</strong>. 
-                        Мы не несём ответственности за любые действия, которые вы совершаете со своим устройством.
-                    </p>
-                    <p style="margin-bottom:16px;">
-                        <strong>Возможные риски:</strong>
-                    </p>
-                    <ul style="padding-left:20px;margin-bottom:16px;">
-                        <li>Потеря гарантии на устройство</li>
-                        <li>Возможность повреждения системы (brick)</li>
-                        <li>Потеря данных при неправильных действиях</li>
-                        <li>Нестабильная работа некоторых приложений</li>
-                        <li>Блокировка со стороны банковских приложений</li>
-                    </ul>
-                    <p style="margin-bottom:16px;">
-                        <strong>Перед началом:</strong>
-                    </p>
-                    <ul style="padding-left:20px;">
-                        <li>Сделайте полную резервную копию в iCloud или iTunes</li>
-                        <li>Проверьте совместимость вашей версии iOS</li>
-                        <li>Внимательно читайте каждый шаг гайда</li>
-                        <li>Не прерывайте процесс jailbreak</li>
-                    </ul>
-                </div>
-            </div>
+        
+        <div class="glass-card animate-slide delay-200">
+          <div class="card-header">
+            <div class="card-icon" aria-hidden="true">🏗</div>
+            <h3 class="card-title">Архитектура и Технологии</h3>
+          </div>
+          <div class="card-body">
+            <p>Чистый стек: HTML5, CSS3 Variables, Vanilla JS. Без фреймворков, без трекеров, без сбора данных. localStorage для прогресса. Мгновенная загрузка и офлайн-готовность.</p>
+          </div>
         </div>
-    </section>
-
-    <!-- FAQ -->
-    <section class="section">
-        <div class="container">
-            <h2 class="section-title">❓ Частые вопросы</h2>
-            <div class="section-subtitle">Ответы на популярные вопросы</div>
-
-            <div class="glass-card" style="padding:0;overflow:hidden;">
-                <div class="faq-item" style="border-bottom:1px solid var(--border);">
-                    <button class="faq-question" style="width:100%;padding:20px;display:flex;justify-content:space-between;align-items:center;background:none;border:none;color:var(--text);cursor:pointer;">
-                        <span>Это бесплатно?</span>
-                        <span style="font-size:20px;">+</span>
-                    </button>
-                    <div class="faq-answer" style="display:none;padding:0 20px 20px;color:var(--text-soft);">
-                        Да, весь контент на сайте полностью бесплатный. Некоторые инструменты и твики могут быть платными — это зависит от их разработчиков.
-                    </div>
-                </div>
-
-                <div class="faq-item" style="border-bottom:1px solid var(--border);">
-                    <button class="faq-question" style="width:100%;padding:20px;display:flex;justify-content:space-between;align-items:center;background:none;border:none;color:var(--text);cursor:pointer;">
-                        <span>Безопасно ли делать jailbreak?</span>
-                        <span style="font-size:20px;">+</span>
-                    </button>
-                    <div class="faq-answer" style="display:none;padding:0 20px 20px;color:var(--text-soft);">
-                        При правильном выполнении всех шагов — да. Однако всегда есть риски. Обязательно делайте бэкап перед началом.
-                    </div>
-                </div>
-
-                <div class="faq-item" style="border-bottom:1px solid var(--border);">
-                    <button class="faq-question" style="width:100%;padding:20px;display:flex;justify-content:space-between;align-items:center;background:none;border:none;color:var(--text);cursor:pointer;">
-                        <span>Можно ли откатить jailbreak?</span>
-                        <span style="font-size:20px;">+</span>
-                    </button>
-                    <div class="faq-answer" style="display:none;padding:0 20px 20px;color:var(--text-soft);">
-                        Да, через восстановление в iTunes/Finder. Устройство вернётся к заводским настройкам без jailbreak.
-                    </div>
-                </div>
-
-                <div class="faq-item">
-                    <button class="faq-question" style="width:100%;padding:20px;display:flex;justify-content:space-between;align-items:center;background:none;border:none;color:var(--text);cursor:pointer;">
-                        <span>Как связаться с вами?</span>
-                        <span style="font-size:20px;">+</span>
-                    </button>
-                    <div class="faq-answer" style="display:none;padding:0 20px 20px;color:var(--text-soft);">
-                        Через форму обратной связи внизу страницы или через GitHub (ссылка в футере).
-                    </div>
-                </div>
-            </div>
+        
+        <div class="glass-card animate-slide delay-300">
+          <div class="card-header">
+            <div class="card-icon" aria-hidden="true">🔄</div>
+            <h3 class="card-title">Актуальность и Методология</h3>
+          </div>
+          <div class="card-body">
+            <p>Ручная проверка каждого гайда. Трёхэтапный контроль: техническая точность, совместимость iOS/чипов, предупреждения о рисках. Честные статусы для устаревших инструментов.</p>
+          </div>
         </div>
-    </section>
+      </section>
 
-    <!-- КОНТАКТЫ -->
-    <section class="section">
-        <div class="container">
-            <h2 class="section-title">📬 Контакты</h2>
-            <div class="section-subtitle">Свяжитесь с нами</div>
-
-            <div class="grid-3">
-                <a href="mailto:contact@jbhub.dev" class="glass-card" style="text-align:center;text-decoration:none;">
-                    <div style="font-size:32px;margin-bottom:16px;">📧</div>
-                    <h3 style="color:var(--text);">Email</h3>
-                    <p style="color:var(--text-soft);margin-top:10px;">contact@jbhub.dev</p>
-                </a>
-                <a href="#" class="glass-card" style="text-align:center;text-decoration:none;">
-                    <div style="font-size:32px;margin-bottom:16px;">💬</div>
-                    <h3 style="color:var(--text);">Telegram</h3>
-                    <p style="color:var(--text-soft);margin-top:10px;">@jbhub</p>
-                </a>
-                <a href="#" class="glass-card" style="text-align:center;text-decoration:none;">
-                    <div style="font-size:32px;margin-bottom:16px;">🐙</div>
-                    <h3 style="color:var(--text);">GitHub</h3>
-                    <p style="color:var(--text-soft);margin-top:10px;">github.com/jbhub</p>
-                </a>
+      <!-- =========================================
+           CREATOR & TEAM SECTION
+           ========================================= -->
+      <section class="glass-card p-2xl mb-3xl animate-slide delay-400" aria-labelledby="creatorTitle">
+        <div class="grid grid-cols-2 gap-xl items-center">
+          <div class="flex flex-col items-center justify-center text-center">
+            <div class="creator-avatar mb-md" aria-hidden="true">👨‍💻</div>
+            <h2 id="creatorTitle" class="text-2xl font-bold mb-sm">Создатель проекта</h2>
+            <p class="text-secondary mb-md">Андрей, 13 лет. Приднестровье.</p>
+            <div class="flex flex-wrap gap-sm justify-center mb-md">
+              <span class="badge badge-planned">🤖 AI & Automation</span>
+              <span class="badge badge-planned">🌐 Web Development</span>
+              <span class="badge badge-planned">🎨 UI/UX Design</span>
+              <span class="badge badge-planned">📱 iOS Research</span>
+              <span class="badge badge-planned">🔒 Privacy-First</span>
             </div>
-        </div>
-    </section>
-
-    <footer class="footer">
-        <div class="container">
-            <p>JB Hub 2025 — Только в образовательных целях</p>
-            <p style="margin-top:10px;color:var(--text-muted);font-size:13px;">
-                Все торговые марки принадлежат их владельцам. Мы не аффилированы с Apple Inc.
+            <a href="https://winged707.github.io/Winged-Portfolio/" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+              🌐 Открыть портфолио →
+            </a>
+          </div>
+          <div class="card-body">
+            <p class="mb-md">
+              Jailbreak Hub — мой флагманский образовательный проект, где я сочетаю современные стандарты вёрстки, минималистичный UI и глубокую техническую базу. Я занимаюсь AI-разработкой, веб-архитектурой и исследованием мобильных экосистем.
             </p>
+            <p class="mb-md">
+              Моя цель — создать ресурс, который не просто даёт инструкции, а объясняет принципы работы системы, учит цифровой гигиене и помогает принимать осознанные решения. Каждый компонент сайта оптимизирован для скорости, доступности и независимости от внешних сервисов.
+            </p>
+            <p>
+              Я открыт к сотрудничеству, техническим коллаборациям и обратной связи. Проект развивается благодаря комьюнити, и каждый вклад делает его точнее.
+            </p>
+          </div>
         </div>
-    </footer>
+      </section>
 
-    <script src="script.js"></script>
-    <script>
-        // FAQ Accordion
-        document.querySelectorAll('.faq-question').forEach(btn => {
-            btn.addEventListener('click', () => {
-                const answer = btn.nextElementSibling;
-                const icon = btn.querySelector('span:last-child');
-                const isHidden = answer.style.display === 'none' || answer.style.display === '';
-                
-                document.querySelectorAll('.faq-answer').forEach(a => a.style.display = 'none');
-                document.querySelectorAll('.faq-question span:last-child').forEach(i => i.textContent = '+');
-                
-                if (isHidden) {
-                    answer.style.display = 'block';
-                    icon.textContent = '−';
-                }
-            });
+      <!-- =========================================
+           SAFETY MANIFESTO
+           ========================================= -->
+      <section class="glass-card p-2xl mb-3xl border-warning animate-slide delay-500" aria-labelledby="safetyTitle">
+        <div class="card-header">
+          <div class="card-icon" style="background: rgba(255,159,10,0.1); border-color: var(--border-warning);" aria-hidden="true">⚠️</div>
+          <h2 id="safetyTitle" class="card-title text-warning">Манифест безопасности</h2>
+        </div>
+        <div class="card-body">
+          <p class="mb-md">
+            Jailbreak Hub создан исключительно в образовательных целях. Мы не несём ответственности за действия, которые вы совершаете со своим устройством. Модификация iOS всегда сопряжена с техническими рисками, и мы обязаны озвучить их до начала любых действий.
+          </p>
+          <div class="grid grid-cols-2 gap-md mt-lg">
+            <ul class="roadmap-list">
+              <li class="roadmap-item">Потеря официальной гарантии производителя</li>
+              <li class="roadmap-item">Риск нестабильной работы системы или bootloop</li>
+              <li class="roadmap-item">Потеря данных при пропуске шага бэкапа</li>
+            </ul>
+            <ul class="roadmap-list">
+              <li class="roadmap-item">Блокировка со стороны банковских и DRM-приложений</li>
+              <li class="roadmap-item">Необходимость ручного восстановления через DFU/Recovery</li>
+              <li class="roadmap-item">Важность чтения каждого шага без пропусков</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================================
+           ROADMAP SECTION
+           ========================================= -->
+      <section class="mb-3xl" aria-labelledby="roadmapTitle">
+        <h2 id="roadmapTitle" class="text-3xl font-black text-center mb-sm">🗺️ Дорожная карта 2026–2027</h2>
+        <p class="text-secondary text-center mb-2xl">Детальный план развития платформы, разделённый на стратегические фазы</p>
+        
+        <div class="grid grid-cols-2 gap-grid">
+          <div class="roadmap-phase animate-slide delay-100">
+            <div class="phase-header">
+              <h3 class="phase-title">🌐 Платформа и UX</h3>
+              <span class="badge badge-active">В работе</span>
+            </div>
+            <ul class="roadmap-list">
+              <li class="roadmap-item">Полный PWA-режим с офлайн-кешем гайдов и твиков</li>
+              <li class="roadmap-item">Система тем (тёмная / светлая) с авто-переключением по ОС</li>
+              <li class="roadmap-item">Мультиязычность: RU, EN, UK с переключателем без перезагрузки</li>
+              <li class="roadmap-item">Умный поиск с fuzzy-логикой, тегами и историей запросов</li>
+              <li class="roadmap-item">Адаптивные PDF-экспорты с QR-кодами на гайды</li>
+              <li class="roadmap-item">Оптимизация Lighthouse >95 по Performance, A11y, SEO, Best Practices</li>
+              <li class="roadmap-item">Плавные переходы между страницами через View Transitions API</li>
+              <li class="roadmap-item">Голосовой поиск и навигация для мобильных устройств</li>
+            </ul>
+          </div>
+          
+          <div class="roadmap-phase animate-slide delay-200">
+            <div class="phase-header">
+              <h3 class="phase-title">📚 Контент и База знаний</h3>
+              <span class="badge badge-planned">Q3 2026</span>
+            </div>
+            <ul class="roadmap-list">
+              <li class="roadmap-item">Расширение матрицы совместимости до iPhone 15/16/17</li>
+              <li class="roadmap-item">Гайды по TrollStore, sideloading и управлению подписями</li>
+              <li class="roadmap-item">Раздел «Архитектура iOS» для новичков: от ядра до SpringBoard</li>
+              <li class="roadmap-item">Видео-инструкции с таймкодами и синхронизацией с текстом</li>
+              <li class="roadmap-item">База ошибок iTunes/Finder/3uTools с пошаговыми решениями</li>
+              <li class="roadmap-item">История эксплойтов: от iPhone OS 1 до iOS 18 (технический разбор)</li>
+              <li class="roadmap-item">Сравнительные таблицы твиков по версиям iOS и менеджерам</li>
+            </ul>
+          </div>
+          
+          <div class="roadmap-phase animate-slide delay-300">
+            <div class="phase-header">
+              <h3 class="phase-title">🛡️ Безопасность и Аналитика</h3>
+              <span class="badge badge-planned">Q4 2026</span>
+            </div>
+            <ul class="roadmap-list">
+              <li class="roadmap-item">Автоматический парсер статусов подписей ipsw.me (без бэкенда)</li>
+              <li class="roadmap-item">Калькулятор рисков с учётом модели, iOS и типа jailbreak</li>
+              <li class="roadmap-item">Интерактивные чек-листы пре-джейла с сохранением в localStorage</li>
+              <li class="roadmap-item">Мониторинг закрытия эксплойтов и патчей безопасности Apple</li>
+              <li class="roadmap-item">База bypass-решений для банков, игр и DRM-сервисов</li>
+              <li class="roadmap-item">Интеграция с API статусов подписей и уведомлений о патчах</li>
+              <li class="roadmap-item">Система предупреждений о критических обновлениях iOS</li>
+            </ul>
+          </div>
+          
+          <div class="roadmap-phase animate-slide delay-400">
+            <div class="phase-header">
+              <h3 class="phase-title">👥 Комьюнити и Масштабирование</h3>
+              <span class="badge badge-research">Исследование</span>
+            </div>
+            <ul class="roadmap-list">
+              <li class="roadmap-item">Система комментариев с премодерацией и защитой от спама</li>
+              <li class="roadmap-item">Рейтинги инструментов и твиков от реальных пользователей</li>
+              <li class="roadmap-item">Форма «Сообщить об ошибке в гайде» с привязкой к шагу</li>
+              <li class="roadmap-item">Telegram-бот с уведомлениями о релизах и закрытии подписей</li>
+              <li class="roadmap-item">Ежемесячные дайджесты изменений и технических разборов</li>
+              <li class="roadmap-item">Открытый GitHub-репозиторий сайта для контрибьюторов</li>
+              <li class="roadmap-item">CI/CD пайплайн для авто-деплоя и проверки линтерами</li>
+              <li class="roadmap-item">Партнёрства с авторами твиков, репо и исследователями</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================================
+           FAQ ACCORDION SECTION
+           ========================================= -->
+      <section class="mb-3xl" aria-labelledby="faqTitle">
+        <h2 id="faqTitle" class="text-3xl font-black text-center mb-2xl">❓ Частые вопросы</h2>
+        
+        <div class="faq-list">
+          <div class="faq-item" aria-expanded="false">
+            <button class="faq-trigger" aria-controls="faq1">
+              <span>Это бесплатный проект?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div id="faq1" class="faq-panel" role="region">
+              <div class="faq-content">
+                <p>Да, полностью. Jailbreak Hub не содержит платных подписок, рекламы или скрытых монетизаций. Некоторые инструменты и твики могут быть платными — это решение их разработчиков, а не наша политика. Мы предоставляем исключительно образовательный контент.</p>
+              </div>
+            </div>
+          </div>
+          
+          <div class="faq-item" aria-expanded="false">
+            <button class="faq-trigger" aria-controls="faq2">
+              <span>Безопасно ли делать jailbreak?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div id="faq2" class="faq-panel" role="region">
+              <div class="faq-content">
+                <p>При строгом соблюдении инструкций — да. Однако модификация системы всегда несёт риски: от потери гарантии до нестабильной работы приложений. Мы минимизируем риски через чек-листы, предупреждения и актуальные статусы совместимости. Бэкап обязателен.</p>
+              </div>
+            </div>
+          </div>
+          
+          <div class="faq-item" aria-expanded="false">
+            <button class="faq-trigger" aria-controls="faq3">
+              <span>Можно ли откатить jailbreak?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div id="faq3" class="faq-panel" role="region">
+              <div class="faq-content">
+                <p>Да. Восстановление через iTunes/Finder в режиме Recovery или DFU полностью удаляет jailbreak и возвращает устройство к заводской iOS. Данные восстанавливаются из резервной копии, если она была создана заранее.</p>
+              </div>
+            </div>
+          </div>
+          
+          <div class="faq-item" aria-expanded="false">
+            <button class="faq-trigger" aria-controls="faq4">
+              <span>Почему нет почты для связи?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div id="faq4" class="faq-panel" role="region">
+              <div class="faq-content">
+                <p>Мы сознательно отказались от email в пользу открытых и прозрачных каналов: Telegram для оперативной связи, GitHub для технических вопросов и контрибьюций, и портфолио создателя для знакомства с другими проектами. Это ускоряет обратную связь и сохраняет фокус на комьюнити.</p>
+              </div>
+            </div>
+          </div>
+          
+          <div class="faq-item" aria-expanded="false">
+            <button class="faq-trigger" aria-controls="faq5">
+              <span>Как я могу помочь проекту?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div id="faq5" class="faq-panel" role="region">
+              <div class="faq-content">
+                <p>Сообщайте об устаревших данных, предлагайте новые твики для базы, делитесь опытом обхода детекта в комментариях, или отправляйте pull-реквесты в GitHub-репозиторий. Каждая проверка, каждый тест и каждый отзыв делают платформу точнее.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================================
+           CONTACTS SECTION
+           ========================================= -->
+      <section class="glass-card p-2xl text-center mb-3xl animate-slide delay-600" aria-labelledby="contactsTitle">
+        <h2 id="contactsTitle" class="text-2xl font-bold mb-sm">📬 Контакты и Связь</h2>
+        <p class="text-secondary mb-lg">Открыт к сотрудничеству, фидбэку и техническим коллаборациям. Выбирайте удобный канал.</p>
+        <div class="flex flex-wrap justify-center gap-md">
+          <a href="https://t.me/JailBreaksHUB" target="_blank" rel="noopener noreferrer" class="contact-chip">💬 Telegram: @JailBreaksHUB</a>
+          <a href="https://github.com/winged707" target="_blank" rel="noopener noreferrer" class="contact-chip">🐙 GitHub: @winged707</a>
+          <a href="https://winged707.github.io/Winged-Portfolio/" target="_blank" rel="noopener noreferrer" class="contact-chip">🌐 Портфолио создателя</a>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- =========================================
+       FOOTER
+       ========================================= -->
+  <footer class="footer" role="contentinfo">
+    <div class="container">
+      <p>© 2026 JB Hub — Premium Jailbreak Resource. Все права защищены.</p>
+      <p class="mt-sm text-tertiary text-sm">Только в образовательных целях. Не аффилировано с Apple Inc.</p>
+    </div>
+  </footer>
+
+  <!-- =========================================
+       EXTERNAL SCRIPTS
+       ========================================= -->
+  <script src="script.js" defer></script>
+
+  <!-- =========================================
+       PAGE-SPECIFIC JAVASCRIPT
+       ========================================= -->
+  <script>
+    /**
+     * =========================================
+     * ABOUT PAGE CONTROLLER
+     * Handles: Expandable text, FAQ accordion,
+     * Scroll reveal, State persistence, A11y
+     * =========================================
+     */
+    document.addEventListener("DOMContentLoaded", () => {
+      "use strict";
+
+      // =========================================
+      // UTILITY: Safe DOM Query
+      // =========================================
+      const qs = (sel, ctx = document) => ctx?.querySelector(sel) || null;
+      const qsa = (sel, ctx = document) => Array.from(ctx?.querySelectorAll(sel) || []);
+
+      // =========================================
+      // MODULE: Expandable Text Controller
+      // =========================================
+      const initExpandable = () => {
+        const wrapper = qs("#aboutExpandable");
+        const btn = qs("#expandBtn");
+        const fullContent = qs(".expandable-full", wrapper);
+        const mask = qs(".expandable-mask", wrapper);
+        const label = qs(".expand-label", btn);
+
+        if (!wrapper || !btn || !fullContent) return;
+
+        // Restore state from localStorage
+        const savedState = localStorage.getItem("jb:about_expanded");
+        if (savedState === "true") {
+          expandContent();
+        }
+
+        btn.addEventListener("click", () => {
+          const isExpanded = wrapper.dataset.state === "expanded";
+          if (isExpanded) {
+            collapseContent();
+          } else {
+            expandContent();
+          }
         });
-    </script>
+
+        function expandContent() {
+          wrapper.dataset.state = "expanded";
+          wrapper.classList.add("expanded");
+          fullContent.setAttribute("aria-hidden", "false");
+          btn.setAttribute("aria-expanded", "true");
+          label.textContent = "Свернуть";
+          localStorage.setItem("jb:about_expanded", "true");
+          
+          // Smooth scroll to reveal more if needed
+          setTimeout(() => {
+            wrapper.scrollIntoView({ behavior: "smooth", block: "nearest" });
+          }, 300);
+        }
+
+        function collapseContent() {
+          wrapper.dataset.state = "collapsed";
+          wrapper.classList.remove("expanded");
+          fullContent.setAttribute("aria-hidden", "true");
+          btn.setAttribute("aria-expanded", "false");
+          label.textContent = "Читать полностью";
+          localStorage.setItem("jb:about_expanded", "false");
+        }
+      };
+
+      // =========================================
+      // MODULE: FAQ Accordion Controller
+      // =========================================
+      const initFAQ = () => {
+        const items = qsa(".faq-item");
+        if (!items.length) return;
+
+        items.forEach(item => {
+          const trigger = qs(".faq-trigger", item);
+          const panel = qs(".faq-panel", item);
+          if (!trigger || !panel) return;
+
+          trigger.addEventListener("click", () => {
+            const isExpanded = item.getAttribute("aria-expanded") === "true";
+            
+            // Close all others (optional accordion behavior)
+            items.forEach(other => {
+              if (other !== item) {
+                other.setAttribute("aria-expanded", "false");
+                qs(".faq-trigger", other)?.setAttribute("aria-expanded", "false");
+              }
+            });
+
+            // Toggle current
+            item.setAttribute("aria-expanded", !isExpanded);
+            trigger.setAttribute("aria-expanded", !isExpanded);
+          });
+
+          // Keyboard support
+          trigger.addEventListener("keydown", (e) => {
+            if (e.key === "Enter" || e.key === " ") {
+              e.preventDefault();
+              trigger.click();
+            }
+          });
+        });
+      };
+
+      // =========================================
+      // MODULE: Scroll Reveal Observer
+      // =========================================
+      const initScrollReveal = () => {
+        const targets = qsa(".animate-slide, .animate-fade");
+        if (!targets.length) return;
+
+        const observer = new IntersectionObserver((entries) => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("visible");
+              observer.unobserve(entry.target);
+            }
+          });
+        }, {
+          threshold: 0.12,
+          rootMargin: "0px 0px -40px 0px"
+        });
+
+        targets.forEach(el => observer.observe(el));
+      };
+
+      // =========================================
+      // MODULE: Preloader & Scroll Progress Sync
+      // =========================================
+      const initPreloaderSync = () => {
+        const preloader = qs("#preloader");
+        const scrollProgress = qs("#scrollProgress");
+
+        if (preloader) {
+          const hide = () => {
+            preloader.classList.add("hidden");
+            setTimeout(() => preloader.remove(), 600);
+          };
+          window.addEventListener("load", hide);
+          setTimeout(hide, 2500); // Fallback
+        }
+
+        if (scrollProgress) {
+          window.addEventListener("scroll", () => {
+            const total = document.documentElement.scrollHeight - window.innerHeight;
+            const pct = total > 0 ? (window.scrollY / total) * 100 : 0;
+            scrollProgress.style.width = `${pct}%`;
+          }, { passive: true });
+        }
+      };
+
+      // =========================================
+      // MODULE: Error Boundary & Fallbacks
+      // =========================================
+      const initErrorBoundary = () => {
+        window.addEventListener("error", (e) => {
+          console.warn("⚠️ JB Hub About Page Error:", e.message);
+          // Graceful degradation: ensure UI remains usable
+          const preloader = qs("#preloader");
+          if (preloader && !preloader.classList.contains("hidden")) {
+            preloader.classList.add("hidden");
+          }
+        });
+
+        // Ensure expandable works even if CSS fails
+        const wrapper = qs("#aboutExpandable");
+        if (wrapper) {
+          wrapper.style.transition = "max-height 0.6s ease";
+        }
+      };
+
+      // =========================================
+      // INITIALIZATION SEQUENCE
+      // =========================================
+      try {
+        initErrorBoundary();
+        initPreloaderSync();
+        initExpandable();
+        initFAQ();
+        initScrollReveal();
+        console.log("✅ About Page Controller Initialized");
+      } catch (err) {
+        console.error("❌ About Page Init Failed:", err);
+      }
+    });
+  </script>
 </body>
 </html>

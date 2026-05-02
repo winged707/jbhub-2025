@@ -1,295 +1,260 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-    <meta charset="UTF-8">
-    <title>Jailbreak Hub Pro — 2025 Edition</title>
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jailbreak Hub — База знаний по JB 2026</title>
+  <meta name="description" content="Полная база jailbreak инструментов, гайдов и твиков для iPhone от 2G до 11. Проверка совместимости, пошаговые инструкции, обход детекта и бэкап.">
+  <meta name="keywords" content="jailbreak, iphone, ios, checkra1n, unc0ver, dopamine, palera1n, твики, гайды, откат ios, бэкап, bypass">
+  <meta property="og:title" content="Jailbreak Hub — База знаний по JB 2026">
+  <meta property="og:description" content="Премиальный архив jailbreak инструментов, гайдов и моделей. От iPhone 2G до iPhone 11.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://jbhub.dev">
+  <meta name="theme-color" content="#0b0b12">
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔓</text></svg>">
 </head>
 <body>
-    
-    <!-- TELEGRAM POPUP -->
-<div class="modal-overlay" id="tgPopup">
-    <div class="tg-popup-content">
-        <button class="modal-close" id="tgPopupClose">&times;</button>
-        
-        <div style="text-align:center;">
-            <div style="font-size:64px;margin-bottom:20px;">📢</div>
-            <h2 style="margin-bottom:12px;">Присоединяйся к Telegram!</h2>
-            <p style="color:var(--text-soft);margin-bottom:24px;line-height:1.6;">
-                Подпишись на <strong>@JailBreaksHUB</strong> — свежие новости, 
-                обновления инструментов и эксклюзивные гайды!
-            </p>
-            
-            <a href="https://t.me/JailBreaksHUB" target="_blank" class="btn btn-primary" style="width:100%;margin-bottom:12px;">
-                ✈️ Подписаться
-            </a>
-            
-            <button class="btn btn-outline" id="tgPopupLater" style="width:100%;">
-                Позже
-            </button>
-            
-            <div style="margin-top:20px;color:var(--text-muted);font-size:12px;">
-                🔒 Мы не спамим. Только полезный контент.
-            </div>
+  <!-- Preloader & Scroll Progress -->
+  <div class="preloader">
+    <div class="preloader-icon">🔓</div>
+    <div class="preloader-text">JB HUB</div>
+  </div>
+  <div class="scroll-progress"></div>
+
+  <!-- HEADER -->
+  <header class="header">
+    <div class="container header-inner">
+      <a href="index.html" class="logo">🔓 JB Hub</a>
+      <nav class="nav">
+        <a href="index.html">Главная</a>
+        <a href="models.html">Модели</a>
+        <a href="tutorials.html">Гайды</a>
+        <a href="tweaks.html">Твики</a>
+        <div class="nav-dropdown">
+          <button class="nav-dropdown-btn">Ещё ▾</button>
+          <div class="nav-dropdown-content">
+            <a href="about.html">📖 О проекте</a>
+            <a href="news.html">📰 Новости</a>
+            <a href="timeline.html">📜 История JB</a>
+            <a href="stats.html">📊 Статистика</a>
+            <a href="downgrade.html">🔄 Откат</a>
+            <a href="bypass.html">🛡️ Обход детекта</a>
+            <a href="backup.html">💾 Бэкап</a>
+            <a href="simulator.html">🎮 Симулятор</a>
+            <a href="changelog.html" class="active">📋 Changelog</a>
+          </div>
         </div>
+      </nav>
+      <div class="header-actions">
+        <div class="search-container"><span class="search-icon">🔍</span><input type="text" class="search-input" placeholder="Поиск..."></div>
+      </div>
     </div>
+  </header>
+
+  <!-- Mobile Nav Overlay -->
+  <div class="mobile-nav" id="mobileNav">
+    <a href="index.html" class="active">Главная</a>
+    <a href="models.html">Модели</a>
+    <a href="tutorials.html">Гайды</a>
+    <a href="tweaks.html">Твики</a>
+    <a href="about.html">📖 О проекте</a>
+    <a href="news.html">📰 Новости</a>
+    <a href="timeline.html">📜 История</a>
+    <a href="stats.html">📊 Статистика</a>
+    <a href="downgrade.html">🔄 Откат</a>
+    <a href="bypass.html">🛡️ Обход детекта</a>
+    <a href="backup.html">💾 Бэкап</a>
+    <a href="simulator.html" class="active">🎮 Симулятор</a>
+  </div>
+
+  <main>
+    <!-- Premium Animated Background -->
+<div class="bg-orbs" aria-hidden="true">
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
 </div>
-
-    <!-- ПРЕЛОАДЕР -->
-    <div class="preloader">
-        <div class="preloader-icon">🔓</div>
-        <div class="preloader-text">JB Hub</div>
-    </div>
-
-    <!-- ФОН (ORBS) -->
-    <div class="bg">
-        <div class="orb orb-1"></div>
-        <div class="orb orb-2"></div>
-        <div class="orb orb-3"></div>
-    </div>
-    <div class="grid-bg"></div>
-
-    <!-- ШАПКА -->
-      <header class="header">
-        <div class="container header-inner">
-            <a href="index.html" class="logo">🔓 JB <span>Hub</span></a>
-            <nav class="nav">
-                <a href="index.html">Главная</a>
-                <a href="models.html">Модели</a>
-                <a href="tutorials.html">Гайды</a>
-                <a href="tweaks.html">Твики</a>
-                <div class="nav-dropdown">
-                    <button class="nav-dropdown-btn">Ещё <span style="font-size:10px;margin-left:4px;">▼</span></button>
-                    <div class="nav-dropdown-content">
-                        <a href="about.html">📖 О проекте</a>
-                        <a href="news.html">📰 Новости</a>
-                        <a href="timeline.html">📜 История</a>
-                        <a href="stats.html">📊 Статистика</a>
-                        <a href="bypass.html">🛡️ Обход детекта</a>
-                        <a href="backup.html" class="active">💾 Бэкап</a>
-                    </div>
-                </div>
-                <a href="index.html#repos">Репо</a>
-            </nav>
-        </div>
-    </header>
-
-    <!-- HERO (10/10) -->
+<div class="noise-overlay" aria-hidden="true"></div>
+    <!-- Hero -->
     <section class="hero">
-        <div class="container">
-            <div class="hero-badge">✨ Ultimate Jailbreak Archive 2025</div>
-            <h1><span>JB</span> Hub</h1>
-            <p class="hero-subtitle">
-                Премиальный архив jailbreak инструментов, гайдов и моделей. 
-                От классических iPhone 2G до современных решений на iPhone 11.
-            </p>
-            <div class="hero-buttons">
-                <a href="models.html" class="btn btn-primary">Выбрать модель</a>
-                <a href="tutorials.html" class="btn btn-outline">Смотреть гайды</a>
-            </div>
+      <div class="container">
+        <div class="hero-badge">✨ Ultimate Jailbreak Archive</div>
+        <h1><span>JB Hub</span></h1>
+        <p class="hero-subtitle">Премиальный архив jailbreak инструментов, гайдов и моделей. От классических iPhone 2G до современных решений на iPhone 11.</p>
+        <div class="row" style="justify-content:center; gap:16px; flex-wrap:wrap;">
+          <a href="models.html" class="btn btn-primary">Выбрать модель</a>
+          <a href="tutorials.html" class="btn btn-outline">Смотреть гайды</a>
         </div>
+      </div>
     </section>
 
-    <!-- СЧЁТЧИКИ -->
+    <!-- Counters -->
     <section class="section">
-        <div class="container">
-            <div class="counter-grid">
-                <div class="glass-card counter-card">
-                    <span class="counter-number" data-target="20">0</span>
-                    <span class="counter-label">Моделей iPhone</span>
-                </div>
-                <div class="glass-card counter-card">
-                    <span class="counter-number" data-target="11">0</span>
-                    <span class="counter-label">Инструментов</span>
-                </div>
-                <div class="glass-card counter-card">
-                    <span class="counter-number" data-target="60">0</span>
-                    <span class="counter-label">Полезных твиков</span>
-                </div>
-                <div class="glass-card counter-card">
-                    <span class="counter-number" data-target="8">0</span>
-                    <span class="counter-label">Репозиториев</span>
-                </div>
-            </div>
+      <div class="container">
+        <div class="counter-grid">
+          <div class="counter-card glass-card">
+            <div class="counter-number" data-target="20">0</div>
+            <div class="counter-label">Моделей iPhone</div>
+          </div>
+          <div class="counter-card glass-card">
+            <div class="counter-number" data-target="11">0</div>
+            <div class="counter-label">Инструментов</div>
+          </div>
+          <div class="counter-card glass-card">
+            <div class="counter-number" data-target="60">0</div>
+            <div class="counter-label">Полезных твиков</div>
+          </div>
+          <div class="counter-card glass-card">
+            <div class="counter-number" data-target="12">0</div>
+            <div class="counter-label">Репозиториев</div>
+          </div>
         </div>
+      </div>
     </section>
 
-    <!-- ИНСТРУМЕНТЫ -->
+    <!-- Tools -->
     <section class="section" id="tools">
-        <div class="container">
-            <h2 class="section-title">Jailbreak Инструменты</h2>
-            <div class="section-subtitle">Полная база актуальных и архивных утилит</div>
-            <div class="grid-3">
-                <div class="glass-card tool-card" data-tool="checkra1n"><h3>checkra1n</h3><p>Аппаратный JB (A5-A11).</p><span class="badge badge-blue">Semi-tethered</span></div>
-                <div class="glass-card tool-card" data-tool="unc0ver"><h3>unc0ver</h3><p>Самый стабильный для iOS 11-14.</p><span class="badge badge-purple">Semi-untethered</span></div>
-                <div class="glass-card tool-card" data-tool="Dopamine"><h3>Dopamine</h3><p>Rootless для iOS 15-16.</p><span class="badge badge-green">Rootless</span></div>
-                <div class="glass-card tool-card" data-tool="palera1n"><h3>palera1n</h3><p>iOS 15-17 для A8-A11.</p><span class="badge badge-blue">Semi-tethered</span></div>
-                <div class="glass-card tool-card" data-tool="Chimera"><h3>Chimera</h3><p>iOS 12 + Sileo.</p><span class="badge badge-purple">Semi-untethered</span></div>
-                <div class="glass-card tool-card" data-tool="Taurine"><h3>Taurine</h3><p>iOS 14 + libhooker.</p><span class="badge badge-purple">Semi-untethered</span></div>
-                <div class="glass-card tool-card" data-tool="Odyssey"><h3>Odyssey</h3><p>iOS 13 + Sileo.</p><span class="badge badge-purple">Semi-untethered</span></div>
-                <div class="glass-card tool-card" data-tool="Pangu"><h3>Pangu</h3><p>Легенда iOS 7-9.</p><span class="badge badge-orange">Untethered</span></div>
-                <div class="glass-card tool-card" data-tool="TaiG"><h3>TaiG</h3><p>Классика iOS 8.</p><span class="badge badge-orange">Untethered</span></div>
-                <div class="glass-card tool-card" data-tool="evasi0n"><h3>evasi0n</h3><p>iOS 6 - простота.</p><span class="badge badge-orange">Untethered</span></div>
-                <div class="glass-card tool-card" data-tool="redsn0w"><h3>redsn0w</h3><p>Legacy (IPSW/DFU).</p><span class="badge badge-orange">Tethered</span></div>
-            </div>
-        </div>
-    </section>
-
-    <!-- КАЛЬКУЛЯТОР -->
-    <section class="section" id="calculator">
-        <div class="container">
-            <h2 class="section-title">Калькулятор совместимости</h2>
-            <div class="section-subtitle">Мгновенная проверка доступных инструментов</div>
-            <div class="calc-inputs">
-                <div class="custom-select" id="calcSelect">
-                    <div class="select-trigger">Выберите модель</div>
-                    <div class="select-options">
-                        <div data-value="iPhone 2G">iPhone 2G</div><div data-value="iPhone 3G">iPhone 3G</div>
-                        <div data-value="iPhone 3GS">iPhone 3GS</div><div data-value="iPhone 4">iPhone 4</div>
-                        <div data-value="iPhone 4s">iPhone 4s</div><div data-value="iPhone 5">iPhone 5</div>
-                        <div data-value="iPhone 5s">iPhone 5s</div><div data-value="iPhone 6">iPhone 6</div>
-                        <div data-value="iPhone 6s">iPhone 6s</div><div data-value="iPhone 7">iPhone 7</div>
-                        <div data-value="iPhone 8">iPhone 8</div><div data-value="iPhone X">iPhone X</div>
-                        <div data-value="iPhone XR">iPhone XR</div><div data-value="iPhone 11">iPhone 11</div>
-                    </div>
-                </div>
-                <button class="btn btn-primary" id="calcBtn">Проверить</button>
-            </div>
-            <div id="calcResult"></div>
-        </div>
-    </section>
-
-    <!-- СРАВНЕНИЕ -->
-    <section class="section">
-        <div class="container">
-            <h2 class="section-title">Сравнить инструменты</h2>
-            <div class="section-subtitle">Выберите два инструмента для детального анализа</div>
-            <div class="calc-inputs">
-                <div class="custom-select" id="compareSelect1">
-                    <div class="select-trigger">Инструмент 1</div>
-                    <div class="select-options">
-                        <div data-value="checkra1n">checkra1n</div><div data-value="unc0ver">unc0ver</div>
-                        <div data-value="Dopamine">Dopamine</div><div data-value="palera1n">palera1n</div>
-                        <div data-value="Chimera">Chimera</div><div data-value="Taurine">Taurine</div>
-                        <div data-value="Odyssey">Odyssey</div><div data-value="Pangu">Pangu</div>
-                        <div data-value="TaiG">TaiG</div><div data-value="evasi0n">evasi0n</div><div data-value="redsn0w">redsn0w</div>
-                    </div>
-                </div>
-                <div class="custom-select" id="compareSelect2">
-                    <div class="select-trigger">Инструмент 2</div>
-                    <div class="select-options">
-                        <div data-value="checkra1n">checkra1n</div><div data-value="unc0ver">unc0ver</div>
-                        <div data-value="Dopamine">Dopamine</div><div data-value="palera1n">palera1n</div>
-                        <div data-value="Chimera">Chimera</div><div data-value="Taurine">Taurine</div>
-                        <div data-value="Odyssey">Odyssey</div><div data-value="Pangu">Pangu</div>
-                        <div data-value="TaiG">TaiG</div><div data-value="evasi0n">evasi0n</div><div data-value="redsn0w">redsn0w</div>
-                    </div>
-                </div>
-                <button class="btn btn-primary" id="compareBtn">Сравнить</button>
-            </div>
-            <div id="compareResult"></div>
-        </div>
-    </section>
-
-    <!-- РЕПОЗИТОРИИ -->
-    <section class="section" id="repos">
-    <div class="container">
-        <h2 class="section-title">Репозитории</h2>
-        <div class="section-subtitle">Проверенные источники для пакетных менеджеров</div>
-
+      <div class="container">
+        <h2 class="section-title">Jailbreak Инструменты</h2>
+        <p class="section-subtitle">Полная база актуальных и архивных утилит</p>
         <div class="grid-3">
-
-            <div class="glass-card">
-                <h3>BigBoss</h3>
-                <p class="repo-url">apt.thebigboss.org</p>
-                <button class="btn btn-outline repo-copy" data-url="http://apt.thebigboss.org/repofiles/cydia/">Копировать</button>
-            </div>
-
-            <div class="glass-card">
-                <h3>Chariz</h3>
-                <p class="repo-url">repo.chariz.com</p>
-                <button class="btn btn-outline repo-copy" data-url="https://repo.chariz.com/">Копировать</button>
-            </div>
-
-            <div class="glass-card">
-                <h3>Havoc</h3>
-                <p class="repo-url">havoc.app</p>
-                <button class="btn btn-outline repo-copy" data-url="https://havoc.app/">Копировать</button>
-            </div>
-
-            <div class="glass-card">
-                <h3>Packix</h3>
-                <p class="repo-url">repo.packix.com</p>
-                <button class="btn btn-outline repo-copy" data-url="https://repo.packix.com/">Копировать</button>
-            </div>
-
-            <div class="glass-card">
-                <h3>Procursus</h3>
-                <p class="repo-url">repo.procurs.us</p>
-                <button class="btn btn-outline repo-copy" data-url="https://repo.procurs.us/">Копировать</button>
-            </div>
-
-            <div class="glass-card">
-                <h3>Elucubratus</h3>
-                <p class="repo-url">apt.elucubratus.com</p>
-                <button class="btn btn-outline repo-copy" data-url="https://apt.elucubratus.com/">Копировать</button>
-            </div>
-
-            <div class="glass-card">
-                <h3>Limneos</h3>
-                <p class="repo-url">limneos.net/repo</p>
-                <button class="btn btn-outline repo-copy" data-url="https://limneos.net/repo/">Копировать</button>
-            </div>
-
-            <div class="glass-card">
-                <h3>Dynastic</h3>
-                <p class="repo-url">repo.dynastic.co</p>
-                <button class="btn btn-outline repo-copy" data-url="https://repo.dynastic.co/">Копировать</button>
-            </div>
-
-            <div class="glass-card">
-                <h3>Twickd</h3>
-                <p class="repo-url">repo.twickd.com</p>
-                <button class="btn btn-outline repo-copy" data-url="https://repo.twickd.com/">Копировать</button>
-            </div>
-
-            <div class="glass-card">
-                <h3>SparkDev</h3>
-                <p class="repo-url">repo.sparkdev.me</p>
-                <button class="btn btn-outline repo-copy" data-url="https://repo.sparkdev.me/">Копировать</button>
-            </div>
-
-            <div class="glass-card">
-                <h3>AltStore</h3>
-                <p class="repo-url">altstore.io</p>
-                <button class="btn btn-outline repo-copy" data-url="https://altstore.io/">Копировать</button>
-            </div>
-
-            <div class="glass-card">
-                <h3>Sileo</h3>
-                <p class="repo-url">getsileo.app</p>
-                <button class="btn btn-outline repo-copy" data-url="https://getsileo.app/">Копировать</button>
-            </div>
-
+          <div class="glass-card"><h3>checkra1n</h3><p>Аппаратный JB (A5-A11).</p><span class="badge badge-blue">Semi-tethered</span></div>
+          <div class="glass-card"><h3>unc0ver</h3><p>Самый стабильный для iOS 11-14.</p><span class="badge badge-green">Semi-untethered</span></div>
+          <div class="glass-card"><h3>Dopamine</h3><p>Rootless для iOS 15-16.</p><span class="badge badge-purple">Rootless</span></div>
+          <div class="glass-card"><h3>palera1n</h3><p>iOS 15-17 для A8-A11.</p><span class="badge badge-blue">Semi-tethered</span></div>
+          <div class="glass-card"><h3>Chimera</h3><p>iOS 12 + Sileo.</p><span class="badge badge-green">Semi-untethered</span></div>
+          <div class="glass-card"><h3>Taurine</h3><p>iOS 14 + libhooker.</p><span class="badge badge-green">Semi-untethered</span></div>
+          <div class="glass-card"><h3>Odyssey</h3><p>iOS 13 + Sileo.</p><span class="badge badge-green">Semi-untethered</span></div>
+          <div class="glass-card"><h3>Pangu</h3><p>Легенда iOS 7-9.</p><span class="badge badge-orange">Untethered</span></div>
+          <div class="glass-card"><h3>TaiG</h3><p>Классика iOS 8.</p><span class="badge badge-orange">Untethered</span></div>
+          <div class="glass-card"><h3>evasi0n</h3><p>iOS 6 - простота.</p><span class="badge badge-orange">Untethered</span></div>
+          <div class="glass-card"><h3>redsn0w</h3><p>Legacy (IPSW/DFU).</p><span class="badge badge-red">Tethered</span></div>
         </div>
+      </div>
+    </section>
+
+    <!-- Calculator -->
+    <section class="section">
+      <div class="container">
+        <h2 class="section-title">Калькулятор совместимости</h2>
+        <p class="section-subtitle">Мгновенная проверка доступных инструментов</p>
+        <div class="calc-inputs">
+          <div class="custom-select" id="calcSelect">
+            <div class="select-trigger">Выберите модель</div>
+            <div class="select-options">
+              <div data-value="iPhone 2G">iPhone 2G</div>
+              <div data-value="iPhone 3G">iPhone 3G</div>
+              <div data-value="iPhone 3GS">iPhone 3GS</div>
+              <div data-value="iPhone 4">iPhone 4</div>
+              <div data-value="iPhone 4s">iPhone 4s</div>
+              <div data-value="iPhone 5">iPhone 5</div>
+              <div data-value="iPhone 5s">iPhone 5s</div>
+              <div data-value="iPhone 6">iPhone 6</div>
+              <div data-value="iPhone 6s">iPhone 6s</div>
+              <div data-value="iPhone 7">iPhone 7</div>
+              <div data-value="iPhone 8">iPhone 8</div>
+              <div data-value="iPhone X">iPhone X</div>
+              <div data-value="iPhone XR">iPhone XR</div>
+              <div data-value="iPhone 11">iPhone 11</div>
+            </div>
+          </div>
+          <button class="btn btn-primary" id="calcBtn">Проверить</button>
+        </div>
+        <div id="calcResult" class="calc-result"></div>
+      </div>
+    </section>
+
+    <!-- Compare -->
+    <section class="section">
+      <div class="container">
+        <h2 class="section-title">Сравнить инструменты</h2>
+        <p class="section-subtitle">Выберите два инструмента для детального анализа</p>
+        <div class="compare-selects">
+          <div class="custom-select" id="compareSelect1">
+            <div class="select-trigger">Инструмент 1</div>
+            <div class="select-options">
+              <div data-value="checkra1n">checkra1n</div>
+              <div data-value="unc0ver">unc0ver</div>
+              <div data-value="Dopamine">Dopamine</div>
+              <div data-value="palera1n">palera1n</div>
+              <div data-value="Chimera">Chimera</div>
+              <div data-value="Taurine">Taurine</div>
+              <div data-value="Odyssey">Odyssey</div>
+              <div data-value="Pangu">Pangu</div>
+              <div data-value="TaiG">TaiG</div>
+              <div data-value="evasi0n">evasi0n</div>
+              <div data-value="redsn0w">redsn0w</div>
+            </div>
+          </div>
+          <div class="custom-select" id="compareSelect2">
+            <div class="select-trigger">Инструмент 2</div>
+            <div class="select-options">
+              <div data-value="checkra1n">checkra1n</div>
+              <div data-value="unc0ver">unc0ver</div>
+              <div data-value="Dopamine">Dopamine</div>
+              <div data-value="palera1n">palera1n</div>
+              <div data-value="Chimera">Chimera</div>
+              <div data-value="Taurine">Taurine</div>
+              <div data-value="Odyssey">Odyssey</div>
+              <div data-value="Pangu">Pangu</div>
+              <div data-value="TaiG">TaiG</div>
+              <div data-value="evasi0n">evasi0n</div>
+              <div data-value="redsn0w">redsn0w</div>
+            </div>
+          </div>
+          <button class="btn btn-primary" id="compareBtn">Сравнить</button>
+        </div>
+        <div id="compareResult" class="compare-result"></div>
+      </div>
+    </section>
+
+    <!-- Repos -->
+    <section class="section" id="repos">
+      <div class="container">
+        <h2 class="section-title">Репозитории</h2>
+        <p class="section-subtitle">Проверенные источники для пакетных менеджеров</p>
+        <div class="grid-3">
+          <div class="glass-card"><h3>BigBoss</h3><p>apt.thebigboss.org</p><button class="btn btn-outline btn-mini repo-copy" data-url="http://apt.thebigboss.org/repofiles/cydia/">Копировать</button></div>
+          <div class="glass-card"><h3>Chariz</h3><p>repo.chariz.com</p><button class="btn btn-outline btn-mini repo-copy" data-url="https://repo.chariz.com/">Копировать</button></div>
+          <div class="glass-card"><h3>Havoc</h3><p>havoc.app</p><button class="btn btn-outline btn-mini repo-copy" data-url="https://havoc.app/">Копировать</button></div>
+          <div class="glass-card"><h3>Packix</h3><p>repo.packix.com</p><button class="btn btn-outline btn-mini repo-copy" data-url="https://repo.packix.com/">Копировать</button></div>
+          <div class="glass-card"><h3>Procursus</h3><p>repo.procurs.us</p><button class="btn btn-outline btn-mini repo-copy" data-url="https://repo.procurs.us/">Копировать</button></div>
+          <div class="glass-card"><h3>Elucubratus</h3><p>apt.elucubratus.com</p><button class="btn btn-outline btn-mini repo-copy" data-url="https://apt.elucubratus.com/">Копировать</button></div>
+          <div class="glass-card"><h3>Limneos</h3><p>limneos.net/repo</p><button class="btn btn-outline btn-mini repo-copy" data-url="https://limneos.net/repo/">Копировать</button></div>
+          <div class="glass-card"><h3>Dynastic</h3><p>repo.dynastic.co</p><button class="btn btn-outline btn-mini repo-copy" data-url="https://repo.dynastic.co/">Копировать</button></div>
+          <div class="glass-card"><h3>Twickd</h3><p>repo.twickd.com</p><button class="btn btn-outline btn-mini repo-copy" data-url="https://repo.twickd.com/">Копировать</button></div>
+          <div class="glass-card"><h3>SparkDev</h3><p>repo.sparkdev.me</p><button class="btn btn-outline btn-mini repo-copy" data-url="https://repo.sparkdev.me/">Копировать</button></div>
+          <div class="glass-card"><h3>AltStore</h3><p>altstore.io</p><button class="btn btn-outline btn-mini repo-copy" data-url="https://altstore.io/">Копировать</button></div>
+          <div class="glass-card"><h3>Sileo</h3><p>getsileo.app</p><button class="btn btn-outline btn-mini repo-copy" data-url="https://getsileo.app/">Копировать</button></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <p>© 2026 JB Hub — Premium Jailbreak Resource. Все права защищены.</p>
+      <p style="margin-top:8px; font-size:12px; color:var(--text-muted);">Только в образовательных целях. Не аффилировано с Apple Inc.</p>
     </div>
-</section>
+  </footer>
 
-    <footer class="footer">
-        <div class="container">
-            <p>JB Hub 2025 — Premium Jailbreak Resource. Все права защищены.</p>
-        </div>
-    </footer>
-
-    <!-- МОДАЛКА (ОБЯЗАТЕЛЬНО) -->
-    <div class="modal-overlay" id="modal">
-        <div class="modal-content">
-            <button class="modal-close" id="modalClose">&times;</button>
-            <div id="modalBody"></div>
-        </div>
+  <!-- Telegram Popup -->
+  <div class="modal-overlay" id="tgPopup">
+    <div class="tg-popup-content">
+      <button class="modal-close" id="tgPopupClose">×</button>
+      <div style="text-align:center; margin-bottom:20px; font-size:32px;">📢</div>
+      <h3 style="text-align:center; margin-bottom:12px;">Присоединяйся к Telegram!</h3>
+      <p style="text-align:center; color:var(--text-soft); margin-bottom:24px; line-height:1.5;">Подпишись на @JailBreaksHUB — свежие новости, обновления инструментов и эксклюзивные гайды!</p>
+      <div style="display:flex; gap:12px; justify-content:center; flex-wrap:wrap;">
+        <a href="https://t.me/JailBreaksHUB" target="_blank" rel="noopener" class="btn btn-primary">✈️ Подписаться</a>
+        <button class="btn btn-outline" id="tgPopupLater">Позже</button>
+      </div>
+      <p style="text-align:center; margin-top:16px; font-size:12px; color:var(--text-muted);">🔒 Мы не спамим. Только полезный контент.</p>
     </div>
+  </div>
 
-    <script src="script.js"></script>
+  <script src="script.js" defer></script>
 </body>
 </html>
